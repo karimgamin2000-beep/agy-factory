@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>agy-factory — Software Factory That Doesn't Produce AI Slop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">
+          <span>agy-factory</span>
+          <span class="badge">5-STEP BLUEPRINT</span>
+        </div>
+        <div class="nav-actions">
+          <button id="lang-toggle" class="btn" type="button">FR / EN</button>
+          <a
+            class="btn"
+            href="https://github.com/karimgamin2000-beep/agy-factory"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="badge" data-i18n="heroBadge">OPEN-SOURCE • ANTIGRAVITY (AGY) OPTIMIZED • HARNESS-AGNOSTIC</span>
+        <h1 data-i18n="heroTitle">
+          Build a <span>Software Factory</span><br />that doesn't produce AI Slop
+        </h1>
+        <p data-i18n="heroSub">
+          A zero-bloat Markdown + CLI kit that turns Antigravity (agy), Claude Code, Codex, and Cursor into a disciplined Build Line with isolated workers and read-only Jidoka inspectors.
+        </p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
+          <a class="btn btn-primary" href="#configurator" data-i18n="ctaConfigure">Configure Your Factory</a>
+          <a class="btn" href="#blueprint" data-i18n="ctaBlueprint">Explore 5-Step Blueprint</a>
+        </div>
+      </section>
+
+      <section id="blueprint" class="section">
+        <h2 class="section-title" data-i18n="bpTitle">5-Step Architecture Blueprint</h2>
+        <p class="section-sub" data-i18n="bpSub">
+          Designed for Google Antigravity (agy) subagents and compiled cleanly for every major coding agent.
+        </p>
+        <div class="blueprint-grid">
+          <article class="card">
+            <div class="card-step">01 / WORKERS</div>
+            <h3 data-i18n="step1Title">Isolated Workers</h3>
+            <p data-i18n="step1Desc">
+              Intake, Architect, Builder, and Verifier run in isolated context windows to prevent session compaction.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-step">02 / FACTORY LINES</div>
+            <h3 data-i18n="step2Title">Build Line</h3>
+            <p data-i18n="step2Desc">
+              Deterministic 5-stage flow: brief → plan → code → test → deploy. No skipped steps.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-step">03 / JIDOKA INSPECTORS</div>
+            <h3 data-i18n="step3Title">Read-Only Gates</h3>
+            <p data-i18n="step3Desc">
+              Slop Guard &amp; Security Guard run strictly read-only and stop the line on bloat, dead code, or missing proof.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-step">04 / MAIN AGENT PLUGIN</div>
+            <h3 data-i18n="step4Title">/factory-build</h3>
+            <p data-i18n="step4Desc">
+              One skill/command entry point that dispatches workers and returns a verified Factory Report.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-step">05 / TRIGGERS</div>
+            <h3 data-i18n="step5Title">On-Demand &amp; CI</h3>
+            <p data-i18n="step5Desc">
+              Trigger manually via /factory-build or automatically via GitHub Actions Jidoka validation.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="configurator" class="section">
+        <h2 class="section-title" data-i18n="cfgTitle">Interactive Factory Configurator</h2>
+        <p class="section-sub" data-i18n="cfgSub">
+          Pick your coding agent harness and Jidoka policies to generate your CLI command and policy file.
+        </p>
+
+        <div class="configurator">
+          <div class="card">
+            <div class="control-group">
+              <label class="group-label" data-i18n="cfgHarnessLabel">Target Harness(es)</label>
+              <div class="chip-grid" id="harness-chips">
+                <button type="button" class="chip active" data-harness="agy">Antigravity (agy)</button>
+                <button type="button" class="chip" data-harness="claude">Claude Code</button>
+                <button type="button" class="chip" data-harness="codex">Codex</button>
+                <button type="button" class="chip" data-harness="cursor">Cursor</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="group-label" data-i18n="cfgPoliciesLabel">Jidoka &amp; Security Policies</label>
+              <label class="toggle-row">
+                <span data-i18n="optSlop">Minimal diffs &amp; zero dead code (Slop Guard)</span>
+                <input type="checkbox" id="opt-slop" checked disabled />
+              </label>
+              <label class="toggle-row">
+                <span data-i18n="optSecurity">REVIEW.md + ShellPlan/Canary security module</span>
+                <input type="checkbox" id="opt-security" checked />
+              </label>
+            </div>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <button id="btn-download-policy" class="btn btn-primary" type="button" data-i18n="btnDownload">
+                Download factory.policy.yaml
+              </button>
+              <button id="btn-copy-cmd" class="btn" type="button" data-i18n="btnCopy">
+                Copy CLI Command
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cmd-bar">
+              <code id="cli-cmd">npx github:karimgamin2000-beep/agy-factory init --harness agy</code>
+            </div>
+
+            <div class="preview-tabs">
+              <button type="button" class="chip active" data-tab="tree" data-i18n="tabTree">Generated Files</button>
+              <button type="button" class="chip" data-tab="policy">factory.policy.yaml</button>
+            </div>
+
+            <div id="preview-output" class="code-box"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <span>agy-factory • MIT License • Non-commercial Open Source</span>
+      <a href="https://github.com/karimgamin2000-beep/agy-factory" target="_blank" rel="noopener noreferrer">
+        github.com/karimgamin2000-beep/agy-factory
+      </a>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

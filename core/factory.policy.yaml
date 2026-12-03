@@ -1,0 +1,38 @@
+# agy-factory Policy Configuration
+# Defines the "No AI Slop" rules, Jidoka gates, and optional security modules.
+
+version: 1
+mantra: "Build a software factory that doesn't produce AI Slop"
+primary_harness: agy
+supported_harnesses:
+  - agy
+  - claude
+  - codex
+  - cursor
+
+anti_slop:
+  minimal_diffs: true
+  forbid_dead_code: true
+  forbid_unused_dependencies: true
+  require_execution_proof: true
+
+jidoka:
+  enforce_read_only_inspectors: true
+  stop_line_on_failure: true
+  risk_tiered_review: true # Uses REVIEW.md
+
+security:
+  shellplan_canary:
+    enabled: true # Enabled by default; set to false to disable
+    typed_actions_only: true
+    forbid_raw_shell_concatenation: true
+    canary_leak_detection: true
+
+pipeline:
+  default_line: build-line
+  stages:
+    - brief
+    - plan
+    - code
+    - test
+    - deploy
