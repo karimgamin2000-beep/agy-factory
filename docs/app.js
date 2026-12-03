@@ -3,17 +3,28 @@ const I18N = {
     skipLink: 'Skip to main content',
     navBuildLine: 'Build Line',
     navArchitecture: 'Architecture',
+    navCommunity: 'Community',
     navDocs: 'Docs',
-    heroTitle: 'SOFTWARE FACTORY\nWITHOUT AI SLOP.',
+    heroTitle: 'Software Factory, <span class="hero-italic">Without AI Slop</span>',
     heroLead:
       'Open-source, zero-dependency kit that installs directly into any AI coding agent.',
-    ctaStart: 'INSTALL NOW',
-    ctaDocs: 'READ DOCS',
+    ctaStart: 'Get Started',
+    ctaGithub: 'View on GitHub',
+    qsTitle: 'Quick Start',
+    qsDocsLink: 'Read the full docs',
+    qsTabInstall: 'Install',
+    qsTabValidate: 'Validate',
+    qsTabBuild: 'Build',
     btnCopyShort: 'Copy',
     btnCopied: 'Copied',
     lineTitle: '5-Stage Build Line',
     lineSub:
       'Every /factory-build run moves sequentially through five isolated stages with a read-only Jidoka gate at the end.',
+    stageBrief: 'brief',
+    stagePlan: 'plan',
+    stageCode: 'code',
+    stageTest: 'test',
+    stageDeploy: 'deploy',
     archTitle: 'Workers & Read-Only Gates',
     archSub:
       'Workers operate in isolated context windows. Inspectors stay strictly read-only and stop the line on bloat or missing proof.',
@@ -23,48 +34,79 @@ const I18N = {
     workerVerifier: 'Runs tests and attaches real execution proof to the report.',
     inspSlop: 'Read-only gate halting the line on bloat, dead code, or unverified claims.',
     inspSec: 'Read-only gate enforcing REVIEW.md risk tiers and ShellPlan/Canary rules.',
-    ctaBannerTitle: 'Ready to build without AI Slop?',
-    ctaBannerBtn: 'START BUILDING',
-    footerTagline: 'Open-source, non-commercial (MIT)',
+    commTitle: 'Open source & License',
+    commSub:
+      'AGY-FACTORY is open source and built in the open. Star the repository, explore the docs, or inspect the MIT license.',
+    cardGhTitle: 'Star on GitHub',
+    cardGhDesc: 'Follow development, inspect workers, and contribute',
+    cardDocsTitle: 'Read the Docs',
+    cardDocsDesc: 'CLI quickstart, harness setup, and Jidoka gates',
+    cardLicenseTitle: 'MIT License',
+    cardLicenseDesc: 'Open-source, non-commercial — free to use and adapt',
+    footerLicense: 'License (MIT)',
     metaWorker: 'Worker / Gate',
     metaContext: 'Context Boundary',
     metaStop: 'Stop-the-Line Condition',
   },
   fr: {
     skipLink: 'Aller au contenu principal',
-    navBuildLine: 'Build Line',
+    navBuildLine: 'Chaîne de build',
     navArchitecture: 'Architecture',
-    navDocs: 'Docs',
-    heroTitle: 'USINE LOGICIELLE IA\nSANS AI SLOP.',
+    navCommunity: 'Communauté',
+    navDocs: 'Documentation',
+    heroTitle: 'Usine Logicielle, <span class="hero-italic">Sans Dérive IA</span>',
     heroLead:
-      'Kit open-source sans dépendance qui s’installe directement dans n’importe quel agent de code.',
-    ctaStart: 'INSTALLER',
-    ctaDocs: 'LIRE LA DOC',
+      'Kit open source sans dépendance qui s’installe directement dans n’importe quel agent de code IA.',
+    ctaStart: 'Démarrer',
+    ctaGithub: 'Voir sur GitHub',
+    qsTitle: 'Démarrage rapide',
+    qsDocsLink: 'Lire la documentation',
+    qsTabInstall: 'Installer',
+    qsTabValidate: 'Valider',
+    qsTabBuild: 'Construire',
     btnCopyShort: 'Copier',
     btnCopied: 'Copié',
-    lineTitle: 'Pipeline Build Line en 5 étapes',
+    lineTitle: 'Chaîne de production en 5 étapes',
     lineSub:
-      'Chaque exécution de /factory-build suit cinq étapes isolées avec une porte Jidoka en lecture seule à la fin.',
-    archTitle: 'Workers & Portes Read-Only',
+      'Chaque exécution de /factory-build suit cinq étapes isolées, avec un contrôle Jidoka en lecture seule à la fin.',
+    stageBrief: 'cadrage',
+    stagePlan: 'plan',
+    stageCode: 'code',
+    stageTest: 'tests',
+    stageDeploy: 'livraison',
+    archTitle: 'Agents & Contrôles en lecture seule',
     archSub:
-      'Les workers travaillent dans des contextes isolés. Les inspecteurs restent en lecture seule et arrêtent la ligne en cas de bloat.',
-    workerIntake: 'Transforme la demande en périmètre clair et critères d’acceptation.',
-    workerArchitect: 'Cartographie les diffs minimaux et les tests avant de coder.',
-    workerBuilder: 'Implémente strictement le plan. Zéro dépendance inutile ni code mort.',
-    workerVerifier: 'Exécute les tests et joint la preuve réelle au rapport.',
-    inspSlop: 'Porte read-only qui stoppe la ligne sur bloat, code mort ou preuve absente.',
-    inspSec: 'Porte read-only appliquant REVIEW.md et les règles ShellPlan/Canary.',
-    ctaBannerTitle: 'Prêt à construire sans AI Slop ?',
-    ctaBannerBtn: 'COMMENCER',
-    footerTagline: 'Open-source, non commercial (MIT)',
-    metaWorker: 'Worker / Porte',
+      'Les agents travaillent dans des contextes isolés. Les inspecteurs restent strictement en lecture seule et bloquent la chaîne en cas de code superflu.',
+    workerIntake: 'Transforme la demande brute en périmètre clair et critères de validation.',
+    workerArchitect: 'Définit les modifications minimales et la stratégie de test avant de coder.',
+    workerBuilder: 'Implémente strictement le plan prévu. Zéro dépendance inutile ni code mort.',
+    workerVerifier: 'Exécute les tests et joint la preuve réelle d’exécution au rapport.',
+    inspSlop: 'Contrôle en lecture seule qui stoppe la chaîne en cas de code superflu, code mort ou preuve absente.',
+    inspSec: 'Contrôle en lecture seule appliquant les niveaux de risque REVIEW.md et les règles ShellPlan/Canary.',
+    commTitle: 'Open source & Licence',
+    commSub:
+      'AGY-FACTORY est open source et développé en toute transparence. Soutenez le dépôt, lisez la documentation ou consultez la licence MIT.',
+    cardGhTitle: 'Soutenir sur GitHub',
+    cardGhDesc: 'Suivre le développement, explorer les agents et contribuer',
+    cardDocsTitle: 'Lire la documentation',
+    cardDocsDesc: 'Démarrage rapide CLI, configuration et contrôles Jidoka',
+    cardLicenseTitle: 'Licence MIT',
+    cardLicenseDesc: 'Open source, non commercial — libre d’utilisation et d’adaptation',
+    footerLicense: 'Licence (MIT)',
+    metaWorker: 'Agent / Contrôle',
     metaContext: 'Périmètre de contexte',
     metaStop: 'Condition d’arrêt Jidoka',
   },
 };
 
-const TERMINAL_VIEWS = {
-  init: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
+const QUICKSTART_STEPS = {
+  init: {
+    cmd: 'npx github:karimgamin2000-beep/agy-factory init --harness agent',
+    desc: {
+      en: 'Installs isolated workers, read-only Jidoka gates, and skills for <code>agy</code>, <code>claude</code>, <code>codex</code>, and <code>cursor</code>.',
+      fr: 'Installe les agents isolés, les contrôles Jidoka en lecture seule et les compétences pour <code>agy</code>, <code>claude</code>, <code>codex</code> et <code>cursor</code>.',
+    },
+    code: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
 
 <span class="t-muted">agy-factory initialized for: agy, claude, codex, cursor</span>
 <span class="t-muted">Written:</span>
@@ -73,19 +115,34 @@ const TERMINAL_VIEWS = {
   <span class="t-add">+</span> .agents/skills/factory-build/SKILL.md
   <span class="t-add">+</span> .agents/skills/{intake,architect,builder,verifier}/SKILL.md
   <span class="t-add">+</span> .agents/skills/{jidoka-slop-guard,jidoka-security-guard}/SKILL.md`,
-  validate: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate
+  },
+  validate: {
+    cmd: 'npx github:karimgamin2000-beep/agy-factory validate',
+    desc: {
+      en: 'Checks read-only Jidoka boundaries, <code>REVIEW.md</code> risk tiers, and <code>ShellPlan</code> / <code>Canary</code> guardrails.',
+      fr: 'Vérifie les limites en lecture seule Jidoka, les niveaux de risque <code>REVIEW.md</code> et les garde-fous <code>ShellPlan</code> / <code>Canary</code>.',
+    },
+    code: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate
 
 <span class="t-muted">Checking Jidoka read-only boundaries ...</span> <span class="t-ok">OK</span>
 <span class="t-muted">Checking ShellPlan/Canary guardrails ...</span> <span class="t-ok">ENABLED</span>
 
 <span class="t-ok">Validation PASSED (10 markdown files checked).</span>`,
-  build: `<span class="t-prompt">&gt;</span> /factory-build "Add rate limiting to /api/auth"
+  },
+  build: {
+    cmd: '/factory-build "Add rate limiting to /api/auth"',
+    desc: {
+      en: 'Runs the full 5-stage <code>/factory-build</code> pipeline from scoped brief to verified, slop-free delivery.',
+      fr: 'Exécute le cycle complet <code>/factory-build</code> en 5 étapes, du cahier des charges jusqu’à la livraison vérifiée.',
+    },
+    code: `<span class="t-prompt">&gt;</span> /factory-build "Add rate limiting to /api/auth"
 
 <span class="t-muted">[01 brief]</span>     intake    <span class="t-ok">PASS</span> · scope &amp; criteria locked
 <span class="t-muted">[02 plan]</span>      architect <span class="t-ok">PASS</span> · 2 files, 0 new deps
 <span class="t-muted">[03 code]</span>      builder   <span class="t-ok">PASS</span> · +38 / -4 lines
 <span class="t-muted">[04 test]</span>      verifier  <span class="t-ok">PASS</span> · 12/12 tests green
 <span class="t-muted">[05 deploy]</span>    jidoka    <span class="t-ok">PASS</span> · slop=0, security=low-risk`,
+  },
 };
 
 const STAGES = {
@@ -98,11 +155,11 @@ const STAGES = {
       stop: 'Ambiguous requirements or missing acceptance criteria.',
     },
     fr: {
-      title: '01 · Brief : Cadrer avant de coder',
-      desc: 'Le worker intake transforme la demande en spécification courte, hors-périmètre explicite et critères de validation vérifiables.',
+      title: '01 · Cadrage : Définir avant de coder',
+      desc: 'L’agent intake transforme la demande en spécification courte, hors-périmètre explicite et critères de validation vérifiables.',
       worker: 'intake (core/workers/intake.md)',
-      context: 'Fenêtre isolée · Lecture seule du repo',
-      stop: 'Besoin ambigu ou critères d’acceptation absents.',
+      context: 'Fenêtre isolée · Lecture seule du dépôt',
+      stop: 'Besoin ambigu ou critères de validation absents.',
     },
   },
   plan: {
@@ -114,7 +171,7 @@ const STAGES = {
       stop: 'Scope creep, unnecessary new dependencies, or unmapped risk.',
     },
     fr: {
-      title: '02 · Plan : Plan de diff minimal',
+      title: '02 · Plan : Plan de modifications minimal',
       desc: 'L’architecte liste les fichiers cibles, les dépendances et les tests attendus pour éviter toute improvisation.',
       worker: 'architect (core/workers/architect.md)',
       context: 'Fenêtre isolée · Architecture & niveaux REVIEW.md',
@@ -130,10 +187,10 @@ const STAGES = {
       stop: 'Touch outside planned files, dead code, or raw shell execution.',
     },
     fr: {
-      title: '03 · Code : Implémentation bornée',
-      desc: 'Le builder applique le plan approuvé avec des diffs minimaux, sans code mort ni refactorisation hors sujet.',
+      title: '03 · Code : Implémentation ciblée',
+      desc: 'Le builder applique le plan approuvé avec des modifications minimales, sans code mort ni refactorisation hors sujet.',
       worker: 'builder (core/workers/builder.md)',
-      context: 'Fenêtre isolée · Écriture bornée au plan',
+      context: 'Fenêtre isolée · Écriture limitée au plan',
       stop: 'Modification hors plan, code mort ou exécution shell brute.',
     },
   },
@@ -146,10 +203,10 @@ const STAGES = {
       stop: 'Skipped assertions, failing tests, or unverified pass claims.',
     },
     fr: {
-      title: '04 · Test : Preuve d’exécution exigée',
-      desc: 'Le verifier lance la suite de tests et les contrôles runtime, puis consigne les sorties réelles.',
+      title: '04 · Tests : Preuve d’exécution exigée',
+      desc: 'Le verifier lance la suite de tests et les contrôles à l’exécution, puis consigne les sorties réelles.',
       worker: 'verifier (core/workers/verifier.md)',
-      context: 'Fenêtre isolée · Exécution des tests et runtime',
+      context: 'Fenêtre isolée · Exécution des tests et vérifications',
       stop: 'Assertions ignorées, tests en échec ou validation non prouvée.',
     },
   },
@@ -162,11 +219,11 @@ const STAGES = {
       stop: 'Any policy violation, secret exposure, or missing proof halts release.',
     },
     fr: {
-      title: '05 · Deploy : Validation Jidoka read-only',
-      desc: 'Slop Guard et Security Guard auditent le diff et les preuves. Seul un passage propre génère le Factory Report final.',
+      title: '05 · Livraison : Validation Jidoka en lecture seule',
+      desc: 'Slop Guard et Security Guard auditent les modifications et les preuves. Seul un passage propre génère le rapport final.',
       worker: 'jidoka-slop-guard + jidoka-security-guard',
-      context: 'Lecture seule stricte · Aucune mutation possible',
-      stop: 'Toute violation de policy, fuite de secret ou preuve absente bloque.',
+      context: 'Lecture seule stricte · Aucune modification possible',
+      stop: 'Toute violation de règle, fuite de secret ou preuve absente bloque la livraison.',
     },
   },
 };
@@ -183,7 +240,7 @@ function applyI18n(lang) {
     const key = el.getAttribute('data-i18n');
     if (!dict[key]) return;
     if (key === 'heroTitle') {
-      el.innerHTML = dict[key].replace('\n', '<br />');
+      el.innerHTML = dict[key];
     } else if (el.querySelector('span')) {
       el.querySelector('span').textContent = dict[key];
     } else {
@@ -195,15 +252,21 @@ function applyI18n(lang) {
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
+  renderQuickStart();
   if (document.getElementById('stage-detail')) {
     renderStageDetail();
   }
 }
 
-function renderTerminal() {
-  const el = document.querySelector('#hero-terminal-body code');
-  if (!el) return;
-  el.innerHTML = TERMINAL_VIEWS[currentTerm];
+function renderQuickStart() {
+  const step = QUICKSTART_STEPS[currentTerm];
+  if (!step) return;
+  const codeEl = document.querySelector('#hero-terminal-body code');
+  if (codeEl) codeEl.innerHTML = step.code;
+  const descEl = document.querySelector('#qs-step-desc p');
+  if (descEl) descEl.innerHTML = step.desc[currentLang];
+  const copyBtn = document.getElementById('hero-copy-btn');
+  if (copyBtn) copyBtn.dataset.copy = step.cmd;
 }
 
 function renderStageDetail() {
@@ -287,7 +350,7 @@ document.addEventListener('DOMContentLoaded', () => {
         t.classList.toggle('active', active);
         t.setAttribute('aria-selected', String(active));
       });
-      renderTerminal();
+      renderQuickStart();
     });
   });
 
@@ -310,14 +373,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const heroCtaCopy = document.getElementById('hero-cta-copy');
-  if (heroCtaCopy) {
-    heroCtaCopy.addEventListener('click', () => {
-      copyText(heroCtaCopy.dataset.copy, heroCtaCopy);
-    });
-  }
-
-  renderTerminal();
   applyI18n('en');
   setupScrollReveal();
 });

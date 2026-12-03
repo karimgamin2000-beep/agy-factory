@@ -3,159 +3,204 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AGY-FACTORY — Software Factory Without AI Slop</title>
+    <title>AGY-FACTORY — Software Factory, Without AI Slop</title>
     <meta
       name="description"
-      content="Minimalist, open-source software factory for any AI coding agent. Isolated workers, deterministic Build Line, and read-only Jidoka gates."
+      content="Open-source, zero-dependency software factory that installs directly into any AI coding agent. Isolated workers, deterministic Build Line, and read-only Jidoka gates."
     />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./styles.css?v=6" />
+    <link rel="stylesheet" href="./styles.css?v=7" />
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="./" class="brand" aria-label="agy-factory home">
-          <svg class="brand-mark" width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <rect width="64" height="64" rx="16" fill="currentColor" />
-            <g stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M32 14v11M32 39v11M16.4 23l9.5 5.5M38.1 35.5l9.5 5.5M47.6 23l-9.5 5.5M25.9 35.5l-9.5 5.5" />
-              <circle cx="32" cy="32" r="6.2" />
+        <a href="./" class="brand" aria-label="AGY-FACTORY home">
+          <svg class="brand-mark" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="agyNavGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3a6fb5" />
+                <stop offset="100%" stop-color="#0f2342" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#agyNavGrad)" />
+            <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 48V28l10 6v-6l10 6v-6l8 5V16h8v32H14z" />
+              <rect x="20" y="38" width="4.5" height="4.5" rx="0.8" />
+              <rect x="29" y="38" width="4.5" height="4.5" rx="0.8" />
+              <rect x="38" y="38" width="4.5" height="4.5" rx="0.8" />
             </g>
           </svg>
           <span class="brand-name">AGY-FACTORY</span>
         </a>
 
-        <nav class="main-nav" aria-label="Primary">
-          <a href="#build-line" data-i18n="navBuildLine">Build Line</a>
-          <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
-          <a href="./docs/" data-i18n="navDocs">Docs</a>
-        </nav>
+        <div class="header-right">
+          <nav class="main-nav" aria-label="Primary">
+            <a href="#build-line" data-i18n="navBuildLine">Build Line</a>
+            <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
+            <a href="#community" data-i18n="navCommunity">Community</a>
+            <a href="./docs/" data-i18n="navDocs">Docs</a>
+          </nav>
 
-        <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label="Language">
-            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
-            <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+          <div class="header-actions">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+            </div>
+            <a
+              class="gh-star-pill"
+              href="https://github.com/karimgamin2000-beep/agy-factory"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Star AGY-FACTORY on GitHub"
+            >
+              <span class="gh-star-left">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                  />
+                </svg>
+                <span>Star</span>
+              </span>
+              <span class="gh-star-right">MIT</span>
+            </a>
           </div>
-          <a
-            class="btn btn-primary btn-sm"
-            href="https://github.com/karimgamin2000-beep/agy-factory"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>GITHUB</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
         </div>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- Minimalist Centered Hero -->
+      <!-- Premium Centered Hero -->
       <section class="hero">
         <div class="hero-backdrop" aria-hidden="true"></div>
         <div class="container hero-center">
-          <div class="hero-emblem" aria-hidden="true">
-            <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
-              <rect width="64" height="64" rx="16" fill="#0A0A0A" />
-              <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M32 14v11M32 39v11M16.4 23l9.5 5.5M38.1 35.5l9.5 5.5M47.6 23l-9.5 5.5M25.9 35.5l-9.5 5.5" />
-                <circle cx="32" cy="32" r="6.2" />
-              </g>
-            </svg>
+          <div class="hero-lockup">
+            <div class="hero-emblem" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
+                <defs>
+                  <linearGradient id="agyHeroGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#3b76c4" />
+                    <stop offset="55%" stop-color="#1b3c6e" />
+                    <stop offset="100%" stop-color="#0b1b34" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="16" fill="url(#agyHeroGrad)" />
+                <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 48V28l10 6v-6l10 6v-6l8 5V16h8v32H14z" />
+                  <rect x="20" y="38" width="4.5" height="4.5" rx="0.8" />
+                  <rect x="29" y="38" width="4.5" height="4.5" rx="0.8" />
+                  <rect x="38" y="38" width="4.5" height="4.5" rx="0.8" />
+                </g>
+              </svg>
+            </div>
+            <span class="hero-brand-title">AGY-FACTORY</span>
           </div>
 
-          <h1 data-i18n="heroTitle">SOFTWARE FACTORY<br />WITHOUT AI SLOP.</h1>
+          <h1 class="hero-subtitle" data-i18n="heroTitle">
+            Software Factory, <span class="hero-italic">Without AI Slop</span>
+          </h1>
           <p class="hero-lead" data-i18n="heroLead">
             Open-source, zero-dependency kit that installs directly into any AI coding agent.
           </p>
 
           <div class="hero-cta">
-            <button
-              type="button"
-              class="btn btn-primary"
-              id="hero-cta-copy"
-              data-copy="npx github:karimgamin2000-beep/agy-factory init --harness agent"
-              data-i18n="ctaStart"
-            >
-              INSTALL NOW
-            </button>
-            <a href="./docs/" class="btn btn-outline" data-i18n="ctaDocs">
-              <span>READ DOCS</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#quick-start" class="btn btn-primary" id="hero-get-started" data-i18n="ctaStart">
+              <span>Get Started</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-          </div>
-
-          <div class="cli-pill" aria-label="Install command">
-            <code id="hero-install-cmd">&gt; npx github:karimgamin2000-beep/agy-factory init --harness agent</code>
-            <button
-              type="button"
-              class="copy-icon-btn"
-              id="hero-copy-btn"
-              data-copy="npx github:karimgamin2000-beep/agy-factory init --harness agent"
-              aria-label="Copy install command"
+            <a
+              href="https://github.com/karimgamin2000-beep/agy-factory"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+              data-i18n="ctaGithub"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
               </svg>
-              <span class="copy-feedback" data-i18n="btnCopyShort">Copy</span>
-            </button>
+              <span>View on GitHub</span>
+            </a>
           </div>
         </div>
 
-        <div class="container showcase-frame-wrap">
-          <div class="showcase-frame">
-            <span class="reg-mark reg-tl" aria-hidden="true">+</span>
-            <span class="reg-mark reg-tr" aria-hidden="true">+</span>
-            <span class="reg-mark reg-bl" aria-hidden="true">+</span>
-            <span class="reg-mark reg-br" aria-hidden="true">+</span>
+        <!-- Quick Start Tabbed Card -->
+        <div class="container quickstart-wrap" id="quick-start">
+          <div class="quickstart-card">
+            <div class="quickstart-header">
+              <span class="quickstart-title" data-i18n="qsTitle">Quick Start</span>
+              <a href="./docs/" class="quickstart-docs-link" data-i18n="qsDocsLink">
+                <span>Read the full docs</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
 
-            <div class="terminal-window" aria-label="Interactive CLI preview">
-              <div class="terminal-bar">
-                <div class="terminal-tabs" role="tablist" aria-label="CLI workflow tabs">
-                  <button type="button" class="term-tab active" role="tab" aria-selected="true" data-term="init">
-                    01 · init
-                  </button>
-                  <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="validate">
-                    02 · validate
-                  </button>
-                  <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="build">
-                    03 · /factory-build
+            <div class="quickstart-tabs" role="tablist" aria-label="CLI workflow tabs">
+              <button type="button" class="term-tab active" role="tab" aria-selected="true" data-term="init">
+                <span class="tab-label"><span class="tab-num">01</span> <span data-i18n="qsTabInstall">Install</span></span>
+                <span class="tab-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="validate">
+                <span class="tab-label"><span class="tab-num">02</span> <span data-i18n="qsTabValidate">Validate</span></span>
+                <span class="tab-arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="term-tab" role="tab" aria-selected="false" data-term="build">
+                <span class="tab-label"><span class="tab-num">03</span> <span data-i18n="qsTabBuild">Build</span></span>
+                <span class="tab-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <div class="quickstart-body">
+              <div class="quickstart-desc" id="qs-step-desc">
+                <p data-i18n="qsDescInit">
+                  Installs isolated workers, read-only Jidoka gates, and skills for <code>agy</code>, <code>claude</code>, <code>codex</code>, and <code>cursor</code>.
+                </p>
+              </div>
+              <div class="quickstart-terminal">
+                <div class="terminal-topbar">
+                  <span class="terminal-label">terminal</span>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    id="hero-copy-btn"
+                    data-copy="npx github:karimgamin2000-beep/agy-factory init --harness agent"
+                    aria-label="Copy install command"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                    </svg>
+                    <span class="copy-feedback" data-i18n="btnCopyShort">Copy</span>
                   </button>
                 </div>
-                <span class="terminal-tag">Node.js &ge; 18 · MIT</span>
+                <pre class="terminal-body" id="hero-terminal-body"><code></code></pre>
               </div>
-              <pre class="terminal-body" id="hero-terminal-body"><code><span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
-
-<span class="t-muted">agy-factory initialized for: agy, claude, codex, cursor</span>
-<span class="t-muted">Written:</span>
-  <span class="t-add">+</span> AGENTS.md
-  <span class="t-add">+</span> REVIEW.md
-  <span class="t-add">+</span> .agents/skills/factory-build/SKILL.md
-  <span class="t-add">+</span> .agents/skills/{intake,architect,builder,verifier}/SKILL.md
-  <span class="t-add">+</span> .agents/skills/{jidoka-slop-guard,jidoka-security-guard}/SKILL.md</code></pre>
             </div>
           </div>
         </div>
@@ -174,55 +219,36 @@
           <div class="pipeline-track" role="tablist" aria-label="Build Line stages">
             <button type="button" class="stage-step active" role="tab" aria-selected="true" data-stage="brief">
               <span class="stage-num">01</span>
-              <span class="stage-name">brief</span>
+              <span class="stage-name" data-i18n="stageBrief">brief</span>
               <span class="stage-owner">intake</span>
             </button>
             <button type="button" class="stage-step" role="tab" aria-selected="false" data-stage="plan">
               <span class="stage-num">02</span>
-              <span class="stage-name">plan</span>
+              <span class="stage-name" data-i18n="stagePlan">plan</span>
               <span class="stage-owner">architect</span>
             </button>
             <button type="button" class="stage-step" role="tab" aria-selected="false" data-stage="code">
               <span class="stage-num">03</span>
-              <span class="stage-name">code</span>
+              <span class="stage-name" data-i18n="stageCode">code</span>
               <span class="stage-owner">builder</span>
             </button>
             <button type="button" class="stage-step" role="tab" aria-selected="false" data-stage="test">
               <span class="stage-num">04</span>
-              <span class="stage-name">test</span>
+              <span class="stage-name" data-i18n="stageTest">test</span>
               <span class="stage-owner">verifier</span>
             </button>
             <button type="button" class="stage-step" role="tab" aria-selected="false" data-stage="deploy">
               <span class="stage-num">05</span>
-              <span class="stage-name">deploy</span>
+              <span class="stage-name" data-i18n="stageDeploy">deploy</span>
               <span class="stage-owner">jidoka</span>
             </button>
           </div>
 
-          <div class="stage-detail" id="stage-detail" role="tabpanel">
-            <div>
-              <h3>01 · Brief: Scope before code</h3>
-              <p>The intake worker distills the request into concrete requirements, explicit non-goals, and verifiable acceptance checks.</p>
-            </div>
-            <div class="stage-meta">
-              <div class="meta-item">
-                <span class="meta-label">Worker / Gate</span>
-                <span class="meta-value">intake (core/workers/intake.md)</span>
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Context Boundary</span>
-                <span class="meta-value">Isolated window · Read-only repo scan</span>
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Stop-the-Line Condition</span>
-                <span class="meta-value">Ambiguous requirements or missing acceptance criteria.</span>
-              </div>
-            </div>
-          </div>
+          <div class="stage-detail" id="stage-detail" role="tabpanel"></div>
         </div>
       </section>
 
-      <!-- Minimalist Architecture -->
+      <!-- Architecture: Workers & Read-Only Gates -->
       <section id="architecture" class="section section-alt reveal">
         <div class="container">
           <div class="editorial-split">
@@ -263,28 +289,67 @@
         </div>
       </section>
 
-      <!-- Apple-style Anodized Dark CTA -->
-      <section class="section reveal">
+      <!-- Community & License Grid (OpenJarvis-style 3-card layout) -->
+      <section id="community" class="section reveal">
         <div class="container">
-          <div class="metal-cta">
-            <svg class="metal-logo" width="44" height="44" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <rect width="64" height="64" rx="16" fill="#FFFFFF" fill-opacity="0.1" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.5" />
-              <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M32 14v11M32 39v11M16.4 23l9.5 5.5M38.1 35.5l9.5 5.5M47.6 23l-9.5 5.5M25.9 35.5l-9.5 5.5" />
-                <circle cx="32" cy="32" r="6.2" />
-              </g>
-            </svg>
-            <h2 data-i18n="ctaBannerTitle">Ready to build without AI Slop?</h2>
-            <div class="metal-actions">
-              <a href="./docs/" class="btn btn-light" data-i18n="ctaBannerBtn">
-                <span>START BUILDING</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
+          <div class="section-head">
+            <h2 data-i18n="commTitle">Open source &amp; License</h2>
+            <p class="section-sub" data-i18n="commSub">
+              AGY-FACTORY is open source and built in the open. Star the repository, explore the docs, or inspect the MIT license.
+            </p>
+          </div>
+
+          <div class="community-grid">
+            <a
+              class="community-card"
+              href="https://github.com/karimgamin2000-beep/agy-factory"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-top">
+                <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                  />
                 </svg>
-              </a>
-              <code class="metal-cmd">npx github:karimgamin2000-beep/agy-factory init --harness agent</code>
-            </div>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+              <h3 data-i18n="cardGhTitle">Star on GitHub</h3>
+              <p data-i18n="cardGhDesc">Follow development, inspect workers, and contribute</p>
+            </a>
+
+            <a class="community-card" href="./docs/">
+              <div class="card-top">
+                <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+              <h3 data-i18n="cardDocsTitle">Read the Docs</h3>
+              <p data-i18n="cardDocsDesc">CLI quickstart, harness setup, and Jidoka gates</p>
+            </a>
+
+            <a
+              class="community-card community-card-accent"
+              href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div class="card-top">
+                <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+                  <path d="M7 21h10" />
+                  <path d="M12 3v18" />
+                  <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+                </svg>
+                <span class="card-arrow" aria-hidden="true">→</span>
+              </div>
+              <h3 data-i18n="cardLicenseTitle">MIT License</h3>
+              <p data-i18n="cardLicenseDesc">Open-source, non-commercial — free to use and adapt</p>
+            </a>
           </div>
         </div>
       </section>
@@ -293,18 +358,27 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-left">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="url(#agyNavGrad)" />
+            <g stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 48V28l10 6v-6l10 6v-6l8 5V16h8v32H14z" />
+              <rect x="20" y="38" width="4.5" height="4.5" rx="0.8" />
+              <rect x="29" y="38" width="4.5" height="4.5" rx="0.8" />
+              <rect x="38" y="38" width="4.5" height="4.5" rx="0.8" />
+            </g>
+          </svg>
           <strong>AGY-FACTORY</strong>
-          <span class="sep" aria-hidden="true">·</span>
-          <span data-i18n="footerTagline">Open-source, non-commercial (MIT)</span>
         </div>
         <div class="footer-links">
-          <a href="./docs/" data-i18n="navDocs">Docs</a>
-          <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
           <a href="https://github.com/karimgamin2000-beep/agy-factory" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="./docs/" data-i18n="navDocs">Docs</a>
+          <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footerLicense">License (MIT)</a>
+          <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+          <a href="https://github.com/karimgamin2000-beep/agy-factory/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         </div>
       </div>
     </footer>
 
-    <script src="./app.js?v=6" defer></script>
+    <script src="./app.js?v=7" defer></script>
   </body>
 </html>
