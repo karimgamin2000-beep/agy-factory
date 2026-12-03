@@ -61,6 +61,7 @@
           <a href="#blueprint">5-Step Blueprint</a>
           <a href="#jidoka">Jidoka &amp; REVIEW.md</a>
           <a href="#policy">factory.policy.yaml</a>
+          <a href="#foundations">Design Principles</a>
           <a href="#repo">Repository Links</a>
         </aside>
 
@@ -128,6 +129,64 @@ security:
     typed_actions_only: true
     forbid_raw_shell_concatenation: true
     canary_leak_detection: true</code></pre>
+
+          <h2 id="foundations">Design Principles &amp; Industry Foundations</h2>
+          <p>
+            <code>agy-factory</code> is built around three core engineering perspectives on AI software factories: full-lifecycle autonomy, human craftsmanship, and factory-as-code infrastructure.
+          </p>
+
+          <h3>1. Full-Lifecycle Autonomy &amp; Missions (Tereza Tížková, Factory.ai)</h3>
+          <ul>
+            <li><strong>Harness &amp; Model Agnostic:</strong> Integrate with existing workflows and route tasks across models rather than locking into a single provider.</li>
+            <li><strong>Sequential Missions Over Chaotic Swarms:</strong> Run specialized workers sequentially with fresh context windows and an explicit validation contract between stages.</li>
+            <li><strong>Deferred Context &amp; Agent Readiness:</strong> Load tools and instructions only when needed to prevent context bloat and code-quality degradation.</li>
+            <li><strong>Human Focus:</strong> Engineers decide <em>what</em> to build instead of repeating the mechanical <em>how</em>.</li>
+          </ul>
+
+          <h3>2. The Workshop &amp; Human Judgment (Armin Ronacher)</h3>
+          <ul>
+            <li><strong>Attention Is the Bottleneck:</strong> AI makes starting projects trivial, while long-term maintenance remains constrained by human attention.</li>
+            <li><strong>Know When to Reject Output:</strong> Real engineering skill means critically reviewing and rejecting agent proposals instead of accepting automated diffs blindly.</li>
+            <li><strong>Prevent Wildwuchs (Uncontrolled Divergence):</strong> Rely on shared file formats (Markdown, YAML) and open protocols so human collaboration stays intact.</li>
+            <li><strong>Durable Workflows:</strong> Favor structured, resumable decision loops over one-shot generation.</li>
+          </ul>
+
+          <h3>3. Factory as Code &amp; Sovereignty (Zach Lloyd, Warp)</h3>
+          <ul>
+            <li><strong>Infrastructure Defined by Code:</strong> Treat the software factory itself as open, versioned, adaptable repository configuration.</li>
+            <li><strong>Data &amp; Model Sovereignty:</strong> Keep full control over your codebase, compute, and model selection.</li>
+            <li><strong>Self-Improvement Loop:</strong> Use read-only evaluation gates to catch failures and refine factory definitions over time.</li>
+            <li><strong>Real-Task Benchmarks:</strong> Measure cost and quality against your repository's actual tasks rather than generic public leaderboards.</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table class="harness-table">
+              <thead>
+                <tr>
+                  <th scope="col">Principle</th>
+                  <th scope="col">agy-factory Primitive</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sequential fresh-context missions</td>
+                  <td><code>intake &rarr; architect &rarr; builder &rarr; verifier</code> in <code>core/workers/</code></td>
+                </tr>
+                <tr>
+                  <td>Validation contract &amp; LLM-as-judge</td>
+                  <td>Read-only <code>jidoka-slop-guard</code> &amp; <code>jidoka-security-guard</code></td>
+                </tr>
+                <tr>
+                  <td>Open formats (anti-Wildwuchs)</td>
+                  <td>Plain Markdown specs + <code>factory.policy.yaml</code> compiled to 4 harnesses</td>
+                </tr>
+                <tr>
+                  <td>Human rejection &amp; risk control</td>
+                  <td><code>REVIEW.md</code> risk tiers + mandatory execution proof</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
           <h2 id="repo">Repository Links</h2>
           <ul>
