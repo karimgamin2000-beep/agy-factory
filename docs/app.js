@@ -1,203 +1,280 @@
 const I18N = {
   en: {
-    navFactories: 'Factories',
-    navOverview: 'Dashboard & Loop',
-    navAgents: 'Workers & Agents',
-    navRuns: 'Build Line Runs',
-    navScorers: 'Jidoka Scorers',
-    navDefinition: 'Factory definition',
-    navConfigurator: 'Configurator',
-    statusReady: 'Zero-bloat • MIT Open Source',
-    btnDocs: 'Docs',
-    btnRunInit: '▶ Init Factory',
-    heroTitle: "Build a software factory that doesn't produce AI Slop",
-    heroSub:
-      '100% optimized for Google Antigravity (agy) subagents, while staying harness-agnostic for Claude Code, Codex, and Cursor.',
-    s1Title: 'Isolated Specialists',
-    s1Desc: 'Intake, Architect, Builder, and Verifier run in isolated context windows.',
-    s2Title: 'Build Line',
-    s2Desc: 'Deterministic 5-stage pipeline: brief → plan → code → test → deploy.',
-    s3Title: 'Read-Only Gates',
-    s3Desc: 'Slop Guard & Security Guard stop the line on bloat, dead code, or missing proof.',
-    s4Title: '/factory-build',
-    s4Desc: 'Single entry point that dispatches workers and returns a verified Factory Report.',
-    s5Title: 'On-Demand & CI',
-    s5Desc: 'Triggered via /factory-build or automated GitHub Actions Jidoka validation.',
-    noticeText: 'Zero-dependency Node.js CLI compiles the core spec into native harness formats.',
+    skipLink: 'Skip to main content',
+    navBuildLine: 'Build Line',
+    navArchitecture: 'Architecture',
+    navHarnesses: 'Harnesses',
+    navQuickstart: 'Quickstart',
+    heroTitle: "Build a software factory that doesn't produce AI Slop.",
+    heroLead:
+      'An open-source, zero-dependency kit for Google Antigravity (agy), Claude Code, Codex, and Cursor. Isolated workers, deterministic build stages, and read-only Jidoka gates.',
+    ctaStart: 'Configure CLI',
+    ctaDocs: 'Read Documentation',
+    factZeroDep: 'Zero npm dependencies (Node.js ≥ 18)',
+    factReadOnly: 'Strictly read-only Jidoka inspectors',
+    factNonComm: 'Open-source & non-commercial',
+    btnCopyShort: 'Copy',
+    btnCopied: 'Copied',
+    lineTitle: 'Deterministic 5-Stage Build Line',
+    lineSub:
+      'Every /factory-build run moves through five explicit stages. Inspect any stage to see its worker, context boundary, and Jidoka stop condition.',
+    archTitle: 'Isolated Workers & Read-Only Jidoka Gates',
+    archSub:
+      'Separation of duties prevents context bloat and silent regressions: workers build inside scoped windows, while inspectors only audit and halt the line.',
+    workersHeading: '4 Isolated Workers',
+    workerIntake:
+      'Turns raw user intent into a tight, unambiguous scope and acceptance criteria before any code is touched.',
+    workerArchitect:
+      'Maps affected files, minimal diff boundaries, and test strategy without generating implementation bloat.',
+    workerBuilder:
+      'Implements strictly what the plan specifies. Forbidden from adding unused dependencies or speculative abstractions.',
+    workerVerifier:
+      'Runs tests, checks runtime behavior, and attaches concrete execution proof to the Factory Report.',
+    inspectorsHeading: 'Read-Only Gates & Security',
+    inspSlop:
+      'Read-only gate that halts the line on dead code, unused imports/deps, oversized diffs, or unverified claims.',
+    inspSec:
+      'Enforces REVIEW.md risk tiers (low / medium / high) and flags raw shell concatenation or leaked secrets.',
+    inspCanary:
+      'Enabled by default in factory.policy.yaml for typed action plans and ZDR leak detection (toggleable with --no-security).',
+    harnessTitle: 'Native for Antigravity, Portable Everywhere',
+    harnessSub:
+      "One declarative core compiled into native agent formats. Keep your team's workflow consistent across IDEs and CLI harnesses.",
     thHarness: 'Harness',
-    thOutput: 'Generated Artifacts',
-    thIsolation: 'Isolation Mode',
-    thStatus: 'Status',
-    agentsTitle: 'Workers & Agents',
-    agentsSub:
-      'Each worker runs with explicit tool boundaries so inspectors can never mutate code silently.',
-    runsTitle: 'Build Line Runs',
-    runsSub:
-      'Traceability across every stage (brief → plan → code → test → deploy) with Jidoka gate outcomes.',
-    thTask: 'Task / Pipeline Run',
-    thStage: 'Stage',
-    thTrigger: 'Trigger',
-    thVerdict: 'Verdict',
-    scorersTitle: 'Jidoka Scorers',
-    scorersSub:
-      'Automated read-only inspectors that halt the line on surplus code, unverified claims, or security risks.',
-    thScorer: 'Inspector',
-    thScore: 'Score',
-    thEvidence: 'Evidence',
-    thMode: 'Mode',
-    defTitle: 'Factory definition',
-    defSub: 'Declarative YAML & Markdown definitions versioned right inside your repository.',
-    cfgTitle: 'Interactive Factory Configurator',
-    cfgSub:
-      'Select your target harnesses and Jidoka policies to generate your CLI command and config.',
-    cfgHarnessLabel: 'Target Harness(es)',
-    cfgPoliciesLabel: 'Jidoka & Security Policies',
-    optSlop: 'Minimal diffs & zero dead code (Slop Guard)',
-    optSecurity: 'REVIEW.md + ShellPlan/Canary security module',
-    btnDownload: 'Download factory.policy.yaml',
-    btnCopy: 'Copy CLI Command',
-    tabTree: 'Generated Files',
+    thFlag: 'CLI Flag',
+    thArtifacts: 'Generated Artifacts',
+    thSupport: 'Role',
+    rolePrimary: 'Primary',
+    roleSupported: 'Supported',
+    qsTitle: 'Quickstart in Any Repository',
+    qsSub:
+      'Pick your target harness and policy options to get the exact npx command and resulting factory.policy.yaml.',
+    lblHarness: 'Target harness',
+    lblOptions: 'CLI options',
+    optSecurity: 'Include ShellPlan & Canary security module (default)',
+    optForce: 'Overwrite existing files (--force)',
+    btnCopyCmd: 'Copy command',
+    validateHint: 'Then verify Jidoka gates:',
+    yamlGenerated: 'Generated policy',
+    footerTagline: 'Open-source, non-commercial software factory kit (MIT)',
+    metaWorker: 'Worker / Gate',
+    metaContext: 'Context Boundary',
+    metaStop: 'Stop-the-Line Condition',
   },
   fr: {
-    navFactories: 'Factories',
-    navOverview: 'Dashboard & Boucle',
-    navAgents: 'Workers & Agents',
-    navRuns: 'Runs Build Line',
-    navScorers: 'Inspecteurs Jidoka',
-    navDefinition: 'Définition Factory',
-    navConfigurator: 'Configurateur',
-    statusReady: 'Zéro-bloat • Open Source MIT',
-    btnDocs: 'Docs',
-    btnRunInit: '▶ Init Factory',
-    heroTitle: "Construire une usine logicielle qui ne produit pas d'AI Slop",
-    heroSub:
-      'Optimisée à 100 % pour les sous-agents Google Antigravity (agy), tout en restant multi-harnais pour Claude Code, Codex et Cursor.',
-    s1Title: 'Spécialistes Isolés',
-    s1Desc: 'Intake, Architect, Builder et Verifier tournent dans des contextes isolés.',
-    s2Title: 'Build Line',
-    s2Desc: 'Pipeline déterministe en 5 phases : brief → plan → code → test → deploy.',
-    s3Title: 'Portes Read-Only',
-    s3Desc: 'Slop Guard & Security Guard arrêtent la ligne en cas de bloat ou code mort.',
-    s4Title: '/factory-build',
-    s4Desc: 'Point d’entrée unique qui orchestre les workers et renvoie un rapport vérifié.',
-    s5Title: 'À la demande & CI',
-    s5Desc: 'Déclenché via /factory-build ou validation Jidoka automatique GitHub Actions.',
-    noticeText: 'Le CLI Node.js zéro-dépendance compile la spec vers chaque harnais natif.',
+    skipLink: 'Aller au contenu principal',
+    navBuildLine: 'Build Line',
+    navArchitecture: 'Architecture',
+    navHarnesses: 'Harnais',
+    navQuickstart: 'Démarrage',
+    heroTitle: "Construisez une usine logicielle sans AI Slop.",
+    heroLead:
+      'Kit open-source sans dépendance pour Google Antigravity (agy), Claude Code, Codex et Cursor. Workers isolés, pipeline déterministe et portes Jidoka en lecture seule.',
+    ctaStart: 'Configurer le CLI',
+    ctaDocs: 'Lire la documentation',
+    factZeroDep: 'Zéro dépendance npm (Node.js ≥ 18)',
+    factReadOnly: 'Inspecteurs Jidoka strictement read-only',
+    factNonComm: 'Open-source & non commercial',
+    btnCopyShort: 'Copier',
+    btnCopied: 'Copié',
+    lineTitle: 'Pipeline Build Line en 5 étapes',
+    lineSub:
+      'Chaque exécution de /factory-build suit cinq étapes déterministes. Cliquez sur une étape pour voir son worker, son périmètre et sa condition d’arrêt.',
+    archTitle: 'Workers isolés & Portes Jidoka read-only',
+    archSub:
+      'La séparation des rôles évite le bloat et les régressions silencieuses : les workers codent dans des contextes bornés, les inspecteurs auditent et arrêtent la ligne.',
+    workersHeading: '4 Workers isolés',
+    workerIntake:
+      'Transforme la demande brute en périmètre clair et critères d’acceptation précis avant de toucher au code.',
+    workerArchitect:
+      'Cartographie les fichiers impactés, les diffs minimaux et la stratégie de test sans générer de sur-ingénierie.',
+    workerBuilder:
+      'Implémente strictement le plan validé. Interdiction d’ajouter des dépendances inutiles ou des abstractions spéculatives.',
+    workerVerifier:
+      'Exécute les tests, vérifie le comportement réel et joint la preuve d’exécution au Factory Report.',
+    inspectorsHeading: 'Portes Read-Only & Sécurité',
+    inspSlop:
+      'Porte en lecture seule qui arrête la ligne en cas de code mort, imports inutilisés, diffs excessifs ou preuves manquantes.',
+    inspSec:
+      'Applique les niveaux de risque REVIEW.md (low / medium / high) et bloque les concaténations shell ou fuites de secrets.',
+    inspCanary:
+      'Activé par défaut dans factory.policy.yaml pour les plans typés et la détection ZDR (désactivable via --no-security).',
+    harnessTitle: 'Natif pour Antigravity, portable partout',
+    harnessSub:
+      'Un cœur déclaratif compilé vers les formats natifs de chaque agent pour garder un workflow cohérent.',
     thHarness: 'Harnais',
-    thOutput: 'Artefacts Générés',
-    thIsolation: 'Mode d’Isolation',
-    thStatus: 'Statut',
-    agentsTitle: 'Workers & Agents',
-    agentsSub:
-      'Chaque worker possède des permissions d’outils explicites : les inspecteurs restent strictement en lecture seule.',
-    runsTitle: 'Runs Build Line',
-    runsSub:
-      'Traçabilité complète de chaque étape (brief → plan → code → test → deploy) et verdicts Jidoka.',
-    thTask: 'Tâche / Run Pipeline',
-    thStage: 'Étape',
-    thTrigger: 'Déclencheur',
-    thVerdict: 'Verdict',
-    scorersTitle: 'Inspecteurs Jidoka',
-    scorersSub:
-      'Inspecteurs automatisés read-only qui stoppent la ligne en cas de code superflu ou preuve manquante.',
-    thScorer: 'Inspecteur',
-    thScore: 'Score',
-    thEvidence: 'Preuve / Constat',
-    thMode: 'Mode',
-    defTitle: 'Définition Factory',
-    defSub: 'Définitions YAML & Markdown déclaratives versionnées directement dans votre dépôt.',
-    cfgTitle: 'Configurateur Interactif',
-    cfgSub:
-      'Sélectionnez vos harnais cibles et policies Jidoka pour générer votre commande CLI et votre config.',
-    cfgHarnessLabel: 'Harnais Cible(s)',
-    cfgPoliciesLabel: 'Policies Jidoka & Sécurité',
-    optSlop: 'Diffs minimaux & zéro code mort (Slop Guard)',
-    optSecurity: 'Module sécurité REVIEW.md + ShellPlan/Canary',
-    btnDownload: 'Télécharger factory.policy.yaml',
-    btnCopy: 'Copier la commande CLI',
-    tabTree: 'Fichiers Générés',
+    thFlag: 'Option CLI',
+    thArtifacts: 'Fichiers générés',
+    thSupport: 'Statut',
+    rolePrimary: 'Principal',
+    roleSupported: 'Supporté',
+    qsTitle: 'Démarrage rapide dans tout dépôt',
+    qsSub:
+      'Choisissez votre harnais et vos options pour obtenir la commande npx exacte et le fichier factory.policy.yaml associé.',
+    lblHarness: 'Harnais cible',
+    lblOptions: 'Options CLI',
+    optSecurity: 'Inclure le module sécurité ShellPlan & Canary (défaut)',
+    optForce: 'Écraser les fichiers existants (--force)',
+    btnCopyCmd: 'Copier la commande',
+    validateHint: 'Puis validez les portes Jidoka :',
+    yamlGenerated: 'Policy générée',
+    footerTagline: 'Kit d’usine logicielle open-source et non commercial (MIT)',
+    metaWorker: 'Worker / Porte',
+    metaContext: 'Périmètre de contexte',
+    metaStop: 'Condition d’arrêt Jidoka',
   },
 };
 
-const WORKERS = {
-  intake: {
-    meta: {
-      name: 'worker-intake',
-      role: 'Brief & Policy Intake Worker',
-      mode: 'read-only',
-      stage: 'brief',
-      tools_allowed: 'read_file, list_dir, grep_search',
+const STAGES = {
+  brief: {
+    en: {
+      title: '01 · Brief: Scope before code',
+      desc: 'The intake worker distills the request into concrete requirements, explicit non-goals, and verifiable acceptance checks.',
+      worker: 'intake (core/workers/intake.md)',
+      context: 'Isolated window · Read-only repo scan',
+      stop: 'Ambiguous requirements or missing acceptance criteria.',
     },
-    body: `# Worker: Intake (Stage 1 — brief)
-
-Transform an ambiguous user request into a crisp, bounded engineering brief grounded in factory.policy.yaml and REVIEW.md.
-
-- Inspect only relevant files (no broad unfocused reads).
-- Classify risk tier (low / medium / high) per REVIEW.md.
-- Define out-of-scope boundaries to prevent AI slop.
-- Stop the line if requirements are contradictory.`,
+    fr: {
+      title: '01 · Brief : Cadrer avant de coder',
+      desc: 'Le worker intake transforme la demande en spécification courte, hors-périmètre explicite et critères de validation vérifiables.',
+      worker: 'intake (core/workers/intake.md)',
+      context: 'Fenêtre isolée · Lecture seule du repo',
+      stop: 'Besoin ambigu ou critères d’acceptation absents.',
+    },
   },
-  architect: {
-    meta: {
-      name: 'worker-architect',
-      role: 'Minimal-Diff Architecture & Plan Worker',
-      mode: 'read-only',
-      stage: 'plan',
-      tools_allowed: 'read_file, list_dir, grep_search',
+  plan: {
+    en: {
+      title: '02 · Plan: Minimal diff blueprint',
+      desc: 'The architect maps exact file targets, dependencies, and test cases so the builder never improvises structure.',
+      worker: 'architect (core/workers/architect.md)',
+      context: 'Isolated window · Architecture & REVIEW.md tiers',
+      stop: 'Scope creep, unnecessary new dependencies, or unmapped risk.',
     },
-    body: `# Worker: Architect (Stage 2 — plan)
-
-Design the smallest, cleanest implementation plan without speculative abstractions or unused dependencies.
-
-- List exact files to create or modify.
-- Reuse existing project primitives before proposing packages.
-- Define exact test/build commands for worker-verifier.
-- Submit Plan Artifact to jidoka-slop-guard before coding.`,
+    fr: {
+      title: '02 · Plan : Plan de diff minimal',
+      desc: 'L’architecte liste les fichiers cibles, les dépendances et les tests attendus pour éviter toute improvisation.',
+      worker: 'architect (core/workers/architect.md)',
+      context: 'Fenêtre isolée · Architecture & niveaux REVIEW.md',
+      stop: 'Dérive de périmètre, dépendance superflue ou risque non évalué.',
+    },
   },
-  builder: {
-    meta: {
-      name: 'worker-builder',
-      role: 'Scoped Implementation Worker',
-      mode: 'read-write',
-      stage: 'code',
-      tools_allowed: 'read_file, write_file, edit_file, list_dir',
+  code: {
+    en: {
+      title: '03 · Code: Scoped implementation',
+      desc: 'The builder executes the approved plan with minimal diffs, preserving existing comments and avoiding dead code.',
+      worker: 'builder (core/workers/builder.md)',
+      context: 'Isolated window · Write access scoped to plan',
+      stop: 'Touch outside planned files, dead code, or raw shell execution.',
     },
-    body: `# Worker: Builder (Stage 3 — code)
-
-Execute the approved Plan Artifact with minimal, surgical diffs and zero AI slop.
-
-- Implement only the files listed in the approved plan.
-- Preserve unrelated comments, docstrings, and conventions.
-- Never use destructive delete commands (rm -rf).
-- Escalate back to architect if scope expands.`,
+    fr: {
+      title: '03 · Code : Implémentation bornée',
+      desc: 'Le builder applique le plan approuvé avec des diffs minimaux, sans code mort ni refactorisation hors sujet.',
+      worker: 'builder (core/workers/builder.md)',
+      context: 'Fenêtre isolée · Écriture bornée au plan',
+      stop: 'Modification hors plan, code mort ou exécution shell brute.',
+    },
   },
-  verifier: {
-    meta: {
-      name: 'worker-verifier',
-      role: 'Execution Proof & Deploy Readiness Worker',
-      mode: 'verify-exec',
-      stage: 'test, deploy',
-      tools_allowed: 'read_file, run_command',
+  test: {
+    en: {
+      title: '04 · Test: Execution proof required',
+      desc: 'The verifier runs the test suite and runtime checks, recording actual command outputs before any ship claim.',
+      worker: 'verifier (core/workers/verifier.md)',
+      context: 'Isolated window · Test runner & runtime checks',
+      stop: 'Skipped assertions, failing tests, or unverified pass claims.',
     },
-    body: `# Worker: Verifier (Stages 4 & 5 — test & deploy)
-
-Prove that the implementation works in reality by running tests, linters, and build checks—never by assumption.
-
-- Run exact test/build commands from the plan.
-- Capture real exit codes and concise output summaries.
-- Stop the line and route failures back to worker-builder.`,
+    fr: {
+      title: '04 · Test : Preuve d’exécution exigée',
+      desc: 'Le verifier lance la suite de tests et les contrôles runtime, puis consigne les sorties réelles.',
+      worker: 'verifier (core/workers/verifier.md)',
+      context: 'Fenêtre isolée · Exécution des tests et runtime',
+      stop: 'Assertions ignorées, tests en échec ou validation non prouvée.',
+    },
+  },
+  deploy: {
+    en: {
+      title: '05 · Deploy: Read-only Jidoka sign-off',
+      desc: 'Slop Guard and Security Guard audit the diff and execution proof. Only a clean pass produces the final Factory Report.',
+      worker: 'jidoka-slop-guard + jidoka-security-guard',
+      context: 'Strictly Read-Only · Cannot mutate code',
+      stop: 'Any policy violation, secret exposure, or missing proof halts release.',
+    },
+    fr: {
+      title: '05 · Deploy : Validation Jidoka read-only',
+      desc: 'Slop Guard et Security Guard auditent le diff et les preuves. Seul un passage propre génère le Factory Report final.',
+      worker: 'jidoka-slop-guard + jidoka-security-guard',
+      context: 'Lecture seule stricte · Aucune mutation possible',
+      stop: 'Toute violation de policy, fuite de secret ou preuve absente bloque.',
+    },
   },
 };
 
-const DEFINITIONS = {
-  policy: `version: 1
+let currentLang = 'en';
+let currentStage = 'brief';
+let currentHarness = 'agy';
+
+function applyI18n(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  const dict = I18N[lang];
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  renderStageDetail();
+}
+
+function renderStageDetail() {
+  const container = document.getElementById('stage-detail');
+  const data = STAGES[currentStage][currentLang];
+  const dict = I18N[currentLang];
+
+  container.innerHTML = `
+    <div>
+      <h3>${data.title}</h3>
+      <p>${data.desc}</p>
+    </div>
+    <div class="stage-meta">
+      <div class="meta-item">
+        <span class="meta-label">${dict.metaWorker}</span>
+        <span class="meta-value">${data.worker}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">${dict.metaContext}</span>
+        <span class="meta-value">${data.context}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">${dict.metaStop}</span>
+        <span class="meta-value">${data.stop}</span>
+      </div>
+    </div>
+  `;
+}
+
+function updateQuickstart() {
+  const security = document.getElementById('opt-security').checked;
+  const force = document.getElementById('opt-force').checked;
+
+  const parts = ['npx github:karimgamin2000-beep/agy-factory init', `--harness ${currentHarness}`];
+  if (!security) parts.push('--no-security');
+  if (force) parts.push('--force');
+
+  const cmd = parts.join(' ');
+  document.getElementById('cli-output').textContent = cmd;
+
+  const harnesses =
+    currentHarness === 'all' ? ['agy', 'claude', 'codex', 'cursor'] : [currentHarness];
+  const primary = harnesses.includes('agy') ? 'agy' : harnesses[0];
+
+  const yaml = `version: 1
 mantra: "Build a software factory that doesn't produce AI Slop"
-primary_harness: agy
+primary_harness: ${primary}
 supported_harnesses:
-  - agy
-  - claude
-  - codex
-  - cursor
+${harnesses.map((h) => `  - ${h}`).join('\n')}
 
 anti_slop:
   minimal_diffs: true
@@ -212,244 +289,66 @@ jidoka:
 
 security:
   shellplan_canary:
-    enabled: true
-    typed_actions_only: true
-    canary_leak_detection: true`,
-  review: `# Review Instructions — agy-factory
+    enabled: ${security ? 'true' : 'false'}`;
 
-## Risk-tiered controls
-- Low risk (docs, CSS, copy): automated checks + quick sanity pass.
-- Medium risk (skills, templates, scripts, UI): verify harness-agnostic compatibility & passing tests.
-- High risk (auth, secrets, DB, payments, destructive ops, CI/deploy): mandatory human review gate.
-
-## Always check
-- Zero hardcoded API keys, tokens, or private paths.
-- Existing tests and validation scripts pass after changes.`,
-  buildLine: `# Factory Line: build-line
-
-[Trigger: /factory-build]
-  └─ 1. BRIEF  -> worker-intake (read-only)
-  └─ 2. PLAN   -> worker-architect (read-only) -> [Jidoka Gate]
-  └─ 3. CODE   -> worker-builder (scoped write)
-  └─ 4. TEST   -> worker-verifier (exec proof)  -> [Jidoka Gate]
-  └─ 5. DEPLOY -> REVIEW.md risk gate -> Final Factory Report`,
-  plugin: `# Main Agent Plugin: /factory-build
-
-1. Load factory.policy.yaml and REVIEW.md.
-2. Dispatch worker-intake -> Brief Artifact.
-3. Dispatch worker-architect -> Plan Artifact.
-4. Run read-only Jidoka Inspectors on Plan.
-5. Dispatch worker-builder -> scoped diff.
-6. Dispatch worker-verifier -> real test/build proof.
-7. Run final Jidoka Inspection and emit Factory Report.`,
-};
-
-let currentLang = 'en';
-let currentView = 'overview';
-let selectedHarnesses = new Set(['agy']);
-let activeTab = 'tree';
-
-function switchView(viewId) {
-  currentView = viewId;
-  for (const el of document.querySelectorAll('.view-panel')) {
-    el.classList.toggle('active', el.id === `view-${viewId}`);
-  }
-  for (const btn of document.querySelectorAll('.nav-item')) {
-    btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
-  }
-  const activeNav = document.querySelector(`.nav-item[data-view="${viewId}"] .nav-item-left`);
-  if (activeNav) {
-    document.getElementById('breadcrumb-current').textContent = activeNav.textContent.trim();
-  }
-  document.getElementById('sidebar').classList.remove('open');
+  document.querySelector('#yaml-output code').textContent = yaml;
 }
 
-function renderWorker(key) {
-  const w = WORKERS[key];
-  const pane = document.getElementById('worker-spec-pane');
-  const rows = Object.entries(w.meta)
-    .map(([k, v]) => `<tr><th>${k}</th><td class="mono">${v}</td></tr>`)
-    .join('');
-  pane.innerHTML = `<table class="frontmatter-table">${rows}</table><div class="code-block">${w.body}</div>`;
-}
-
-function renderDefinition(key) {
-  document.getElementById('def-code').textContent = DEFINITIONS[key];
-}
-
-function getHarnessArg() {
-  if (selectedHarnesses.size === 4) return 'all';
-  return [...selectedHarnesses].join(',');
-}
-
-function buildPolicyText() {
-  const security = document.getElementById('opt-security').checked;
-  const harnesses = [...selectedHarnesses];
-  return [
-    '# agy-factory Policy Configuration',
-    'version: 1',
-    'mantra: "Build a software factory that doesn\'t produce AI Slop"',
-    `primary_harness: ${harnesses.includes('agy') ? 'agy' : harnesses[0]}`,
-    'supported_harnesses:',
-    ...harnesses.map((h) => `  - ${h}`),
-    '',
-    'anti_slop:',
-    '  minimal_diffs: true',
-    '  forbid_dead_code: true',
-    '  forbid_unused_dependencies: true',
-    '  require_execution_proof: true',
-    '',
-    'jidoka:',
-    '  enforce_read_only_inspectors: true',
-    '  stop_line_on_failure: true',
-    '  risk_tiered_review: true',
-    '',
-    'security:',
-    '  shellplan_canary:',
-    `    enabled: ${security}`,
-    '    typed_actions_only: true',
-    '    canary_leak_detection: true',
-  ].join('\n');
-}
-
-function buildFileTree() {
-  const security = document.getElementById('opt-security').checked;
-  const files = ['AGENTS.md', 'REVIEW.md', 'factory.policy.yaml'];
-
-  if (selectedHarnesses.has('agy')) {
-    files.push(
-      '.agents/skills/factory-build/SKILL.md',
-      '.agents/skills/jidoka-slop-guard/SKILL.md',
-      ...(security ? ['.agents/skills/jidoka-security-guard/SKILL.md'] : []),
-      '.agents/workers/intake.md',
-      '.agents/workers/architect.md',
-      '.agents/workers/builder.md',
-      '.agents/workers/verifier.md',
-      '.agents/lines/build-line.md'
-    );
+async function copyText(text, btn, labelSelector) {
+  try {
+    await navigator.clipboard.writeText(text);
+    const target = labelSelector ? btn.querySelector(labelSelector) : btn;
+    const prev = target.textContent;
+    target.textContent = I18N[currentLang].btnCopied;
+    setTimeout(() => {
+      target.textContent = prev;
+    }, 1500);
+  } catch {
+    // Clipboard unavailable in restricted contexts
   }
-  if (selectedHarnesses.has('claude')) {
-    files.push(
-      'CLAUDE.md',
-      '.claude/commands/factory-build.md',
-      '.claude/agents/worker-intake.md',
-      '.claude/agents/worker-architect.md',
-      '.claude/agents/worker-builder.md',
-      '.claude/agents/worker-verifier.md',
-      '.claude/agents/jidoka-slop-guard.md',
-      ...(security ? ['.claude/agents/jidoka-security-guard.md'] : [])
-    );
-  }
-  if (selectedHarnesses.has('codex')) {
-    files.push(
-      '.codex/skills/factory-build/SKILL.md',
-      '.codex/skills/jidoka-slop-guard/SKILL.md',
-      ...(security ? ['.codex/skills/jidoka-security-guard/SKILL.md'] : [])
-    );
-  }
-  if (selectedHarnesses.has('cursor')) {
-    files.push(
-      '.cursor/rules/agy-factory.mdc',
-      '.cursor/rules/jidoka-slop-guard.mdc',
-      ...(security ? ['.cursor/rules/jidoka-security-guard.mdc'] : [])
-    );
-  }
-
-  return files.map((f) => `+ ${f}`).join('\n');
 }
 
-function renderConfigurator() {
-  const security = document.getElementById('opt-security').checked;
-  const harnessArg = getHarnessArg();
-  const secFlag = security ? '' : ' --no-security';
-  document.getElementById('cli-cmd').textContent =
-    `npx github:karimgamin2000-beep/agy-factory init --harness ${harnessArg}${secFlag}`;
-
-  document.getElementById('preview-output').textContent =
-    activeTab === 'tree' ? buildFileTree() : buildPolicyText();
-}
-
-function applyLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  const dict = I18N[lang];
-  for (const el of document.querySelectorAll('[data-i18n]')) {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
-  }
-  switchView(currentView);
-}
-
-// Event Listeners
-for (const btn of document.querySelectorAll('.nav-item[data-view]')) {
-  btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
-}
-
-document.getElementById('cta-init-btn').addEventListener('click', () => switchView('configurator'));
-document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-  document.getElementById('sidebar').classList.toggle('open');
-});
-document.getElementById('lang-toggle').addEventListener('click', () => {
-  applyLanguage(currentLang === 'en' ? 'fr' : 'en');
-});
-
-document.getElementById('worker-tree').addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-worker]');
-  if (!btn) return;
-  for (const b of document.querySelectorAll('#worker-tree .tree-btn')) {
-    b.classList.toggle('active', b === btn);
-  }
-  renderWorker(btn.getAttribute('data-worker'));
-});
-
-document.getElementById('def-tree').addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-def]');
-  if (!btn) return;
-  for (const b of document.querySelectorAll('#def-tree .tree-btn')) {
-    b.classList.toggle('active', b === btn);
-  }
-  renderDefinition(btn.getAttribute('data-def'));
-});
-
-document.getElementById('harness-chips').addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-harness]');
-  if (!btn) return;
-  const h = btn.getAttribute('data-harness');
-  if (selectedHarnesses.has(h) && selectedHarnesses.size === 1) return;
-  if (selectedHarnesses.has(h)) selectedHarnesses.delete(h);
-  else selectedHarnesses.add(h);
-  btn.classList.toggle('active', selectedHarnesses.has(h));
-  renderConfigurator();
-});
-
-document.getElementById('opt-security').addEventListener('change', renderConfigurator);
-
-for (const tabBtn of document.querySelectorAll('[data-tab]')) {
-  tabBtn.addEventListener('click', () => {
-    activeTab = tabBtn.getAttribute('data-tab');
-    for (const b of document.querySelectorAll('[data-tab]')) {
-      b.classList.toggle('active', b === tabBtn);
-    }
-    renderConfigurator();
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => applyI18n(btn.dataset.lang));
   });
-}
 
-document.getElementById('btn-copy-cmd').addEventListener('click', async () => {
-  const cmd = document.getElementById('cli-cmd').textContent;
-  await navigator.clipboard.writeText(cmd);
+  document.querySelectorAll('.stage-step').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentStage = btn.dataset.stage;
+      document.querySelectorAll('.stage-step').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderStageDetail();
+    });
+  });
+
+  document.querySelectorAll('#harness-chips .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      currentHarness = chip.dataset.val;
+      document.querySelectorAll('#harness-chips .chip').forEach((c) => {
+        c.classList.toggle('active', c === chip);
+      });
+      updateQuickstart();
+    });
+  });
+
+  document.getElementById('opt-security').addEventListener('change', updateQuickstart);
+  document.getElementById('opt-force').addEventListener('change', updateQuickstart);
+
+  const heroCopyBtn = document.getElementById('hero-copy-btn');
+  heroCopyBtn.addEventListener('click', () => {
+    copyText(heroCopyBtn.dataset.copy, heroCopyBtn, 'span');
+  });
+
+  const cliCopyBtn = document.getElementById('cli-copy-btn');
+  cliCopyBtn.addEventListener('click', () => {
+    const cmd = document.getElementById('cli-output').textContent;
+    copyText(cmd, cliCopyBtn, 'span');
+  });
+
+  applyI18n('en');
+  updateQuickstart();
 });
-
-document.getElementById('btn-download-policy').addEventListener('click', () => {
-  const blob = new Blob([buildPolicyText() + '\n'], { type: 'text/yaml' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'factory.policy.yaml';
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-// Initialize views
-renderWorker('intake');
-renderDefinition('policy');
-renderConfigurator();
