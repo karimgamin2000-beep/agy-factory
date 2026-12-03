@@ -1,31 +1,55 @@
 const I18N = {
   en: {
-    heroBadge: 'OPEN-SOURCE • ANTIGRAVITY (AGY) OPTIMIZED • HARNESS-AGNOSTIC',
-    heroTitle: "Build a <span>Software Factory</span><br />that doesn't produce AI Slop",
+    navFactories: 'Factories',
+    navOverview: 'Dashboard & Loop',
+    navAgents: 'Workers & Agents',
+    navRuns: 'Build Line Runs',
+    navScorers: 'Jidoka Scorers',
+    navDefinition: 'Factory definition',
+    navConfigurator: 'Configurator',
+    statusReady: 'Zero-bloat • MIT Open Source',
+    btnDocs: 'Docs',
+    btnRunInit: '▶ Init Factory',
+    heroTitle: "Build a software factory that doesn't produce AI Slop",
     heroSub:
-      'A zero-bloat Markdown + CLI kit that turns Antigravity (agy), Claude Code, Codex, and Cursor into a disciplined Build Line with isolated workers and read-only Jidoka inspectors.',
-    ctaConfigure: 'Configure Your Factory',
-    ctaBlueprint: 'Explore 5-Step Blueprint',
-    bpTitle: '5-Step Architecture Blueprint',
-    bpSub:
-      'Designed for Google Antigravity (agy) subagents and compiled cleanly for every major coding agent.',
-    step1Title: 'Isolated Workers',
-    step1Desc:
-      'Intake, Architect, Builder, and Verifier run in isolated context windows to prevent session compaction.',
-    step2Title: 'Build Line',
-    step2Desc: 'Deterministic 5-stage flow: brief → plan → code → test → deploy. No skipped steps.',
-    step3Title: 'Read-Only Gates',
-    step3Desc:
-      'Slop Guard & Security Guard run strictly read-only and stop the line on bloat, dead code, or missing proof.',
-    step4Title: '/factory-build',
-    step4Desc:
-      'One skill/command entry point that dispatches workers and returns a verified Factory Report.',
-    step5Title: 'On-Demand & CI',
-    step5Desc:
-      'Trigger manually via /factory-build or automatically via GitHub Actions Jidoka validation.',
+      '100% optimized for Google Antigravity (agy) subagents, while staying harness-agnostic for Claude Code, Codex, and Cursor.',
+    s1Title: 'Isolated Specialists',
+    s1Desc: 'Intake, Architect, Builder, and Verifier run in isolated context windows.',
+    s2Title: 'Build Line',
+    s2Desc: 'Deterministic 5-stage pipeline: brief → plan → code → test → deploy.',
+    s3Title: 'Read-Only Gates',
+    s3Desc: 'Slop Guard & Security Guard stop the line on bloat, dead code, or missing proof.',
+    s4Title: '/factory-build',
+    s4Desc: 'Single entry point that dispatches workers and returns a verified Factory Report.',
+    s5Title: 'On-Demand & CI',
+    s5Desc: 'Triggered via /factory-build or automated GitHub Actions Jidoka validation.',
+    noticeText: 'Zero-dependency Node.js CLI compiles the core spec into native harness formats.',
+    thHarness: 'Harness',
+    thOutput: 'Generated Artifacts',
+    thIsolation: 'Isolation Mode',
+    thStatus: 'Status',
+    agentsTitle: 'Workers & Agents',
+    agentsSub:
+      'Each worker runs with explicit tool boundaries so inspectors can never mutate code silently.',
+    runsTitle: 'Build Line Runs',
+    runsSub:
+      'Traceability across every stage (brief → plan → code → test → deploy) with Jidoka gate outcomes.',
+    thTask: 'Task / Pipeline Run',
+    thStage: 'Stage',
+    thTrigger: 'Trigger',
+    thVerdict: 'Verdict',
+    scorersTitle: 'Jidoka Scorers',
+    scorersSub:
+      'Automated read-only inspectors that halt the line on surplus code, unverified claims, or security risks.',
+    thScorer: 'Inspector',
+    thScore: 'Score',
+    thEvidence: 'Evidence',
+    thMode: 'Mode',
+    defTitle: 'Factory definition',
+    defSub: 'Declarative YAML & Markdown definitions versioned right inside your repository.',
     cfgTitle: 'Interactive Factory Configurator',
     cfgSub:
-      'Pick your coding agent harness and Jidoka policies to generate your CLI command and policy file.',
+      'Select your target harnesses and Jidoka policies to generate your CLI command and config.',
     cfgHarnessLabel: 'Target Harness(es)',
     cfgPoliciesLabel: 'Jidoka & Security Policies',
     optSlop: 'Minimal diffs & zero dead code (Slop Guard)',
@@ -35,33 +59,56 @@ const I18N = {
     tabTree: 'Generated Files',
   },
   fr: {
-    heroBadge: 'OPEN-SOURCE • OPTIMISÉ ANTIGRAVITY (AGY) • MULTI-HARNAIS',
-    heroTitle: 'Construisez une <span>Usine Logicielle</span><br />sans AI Slop',
+    navFactories: 'Factories',
+    navOverview: 'Dashboard & Boucle',
+    navAgents: 'Workers & Agents',
+    navRuns: 'Runs Build Line',
+    navScorers: 'Inspecteurs Jidoka',
+    navDefinition: 'Définition Factory',
+    navConfigurator: 'Configurateur',
+    statusReady: 'Zéro-bloat • Open Source MIT',
+    btnDocs: 'Docs',
+    btnRunInit: '▶ Init Factory',
+    heroTitle: "Construire une usine logicielle qui ne produit pas d'AI Slop",
     heroSub:
-      'Un kit Markdown + CLI zéro-bloat qui transforme Antigravity (agy), Claude Code, Codex et Cursor en une Build Line disciplinée avec workers isolés et inspecteurs Jidoka read-only.',
-    ctaConfigure: 'Configurer votre Usine',
-    ctaBlueprint: 'Explorer le Blueprint 5 étapes',
-    bpTitle: 'Architecture en 5 Étapes',
-    bpSub:
-      'Conçue pour les sous-agents Google Antigravity (agy) et compilée proprement pour chaque agent de codage.',
-    step1Title: 'Workers Isolés',
-    step1Desc:
-      'Intake, Architect, Builder et Verifier tournent dans des fenêtres de contexte isolées pour éviter la compaction.',
-    step2Title: 'Build Line',
-    step2Desc:
-      'Pipeline déterministe en 5 phases : brief → plan → code → test → deploy. Aucune étape sautée.',
-    step3Title: 'Portes Read-Only',
-    step3Desc:
-      'Slop Guard et Security Guard sont strictement en lecture seule et arrêtent la ligne en cas de bloat ou code mort.',
-    step4Title: '/factory-build',
-    step4Desc:
-      'Un point d’entrée unique qui orchestre les workers et renvoie un rapport de factory vérifié.',
-    step5Title: 'À la demande & CI',
-    step5Desc:
-      'Déclenchement manuel via /factory-build ou validation Jidoka automatique via GitHub Actions.',
+      'Optimisée à 100 % pour les sous-agents Google Antigravity (agy), tout en restant multi-harnais pour Claude Code, Codex et Cursor.',
+    s1Title: 'Spécialistes Isolés',
+    s1Desc: 'Intake, Architect, Builder et Verifier tournent dans des contextes isolés.',
+    s2Title: 'Build Line',
+    s2Desc: 'Pipeline déterministe en 5 phases : brief → plan → code → test → deploy.',
+    s3Title: 'Portes Read-Only',
+    s3Desc: 'Slop Guard & Security Guard arrêtent la ligne en cas de bloat ou code mort.',
+    s4Title: '/factory-build',
+    s4Desc: 'Point d’entrée unique qui orchestre les workers et renvoie un rapport vérifié.',
+    s5Title: 'À la demande & CI',
+    s5Desc: 'Déclenché via /factory-build ou validation Jidoka automatique GitHub Actions.',
+    noticeText: 'Le CLI Node.js zéro-dépendance compile la spec vers chaque harnais natif.',
+    thHarness: 'Harnais',
+    thOutput: 'Artefacts Générés',
+    thIsolation: 'Mode d’Isolation',
+    thStatus: 'Statut',
+    agentsTitle: 'Workers & Agents',
+    agentsSub:
+      'Chaque worker possède des permissions d’outils explicites : les inspecteurs restent strictement en lecture seule.',
+    runsTitle: 'Runs Build Line',
+    runsSub:
+      'Traçabilité complète de chaque étape (brief → plan → code → test → deploy) et verdicts Jidoka.',
+    thTask: 'Tâche / Run Pipeline',
+    thStage: 'Étape',
+    thTrigger: 'Déclencheur',
+    thVerdict: 'Verdict',
+    scorersTitle: 'Inspecteurs Jidoka',
+    scorersSub:
+      'Inspecteurs automatisés read-only qui stoppent la ligne en cas de code superflu ou preuve manquante.',
+    thScorer: 'Inspecteur',
+    thScore: 'Score',
+    thEvidence: 'Preuve / Constat',
+    thMode: 'Mode',
+    defTitle: 'Définition Factory',
+    defSub: 'Définitions YAML & Markdown déclaratives versionnées directement dans votre dépôt.',
     cfgTitle: 'Configurateur Interactif',
     cfgSub:
-      'Choisissez votre harnais et vos policies Jidoka pour générer votre commande CLI et votre fichier de configuration.',
+      'Sélectionnez vos harnais cibles et policies Jidoka pour générer votre commande CLI et votre config.',
     cfgHarnessLabel: 'Harnais Cible(s)',
     cfgPoliciesLabel: 'Policies Jidoka & Sécurité',
     optSlop: 'Diffs minimaux & zéro code mort (Slop Guard)',
@@ -72,9 +119,163 @@ const I18N = {
   },
 };
 
+const WORKERS = {
+  intake: {
+    meta: {
+      name: 'worker-intake',
+      role: 'Brief & Policy Intake Worker',
+      mode: 'read-only',
+      stage: 'brief',
+      tools_allowed: 'read_file, list_dir, grep_search',
+    },
+    body: `# Worker: Intake (Stage 1 — brief)
+
+Transform an ambiguous user request into a crisp, bounded engineering brief grounded in factory.policy.yaml and REVIEW.md.
+
+- Inspect only relevant files (no broad unfocused reads).
+- Classify risk tier (low / medium / high) per REVIEW.md.
+- Define out-of-scope boundaries to prevent AI slop.
+- Stop the line if requirements are contradictory.`,
+  },
+  architect: {
+    meta: {
+      name: 'worker-architect',
+      role: 'Minimal-Diff Architecture & Plan Worker',
+      mode: 'read-only',
+      stage: 'plan',
+      tools_allowed: 'read_file, list_dir, grep_search',
+    },
+    body: `# Worker: Architect (Stage 2 — plan)
+
+Design the smallest, cleanest implementation plan without speculative abstractions or unused dependencies.
+
+- List exact files to create or modify.
+- Reuse existing project primitives before proposing packages.
+- Define exact test/build commands for worker-verifier.
+- Submit Plan Artifact to jidoka-slop-guard before coding.`,
+  },
+  builder: {
+    meta: {
+      name: 'worker-builder',
+      role: 'Scoped Implementation Worker',
+      mode: 'read-write',
+      stage: 'code',
+      tools_allowed: 'read_file, write_file, edit_file, list_dir',
+    },
+    body: `# Worker: Builder (Stage 3 — code)
+
+Execute the approved Plan Artifact with minimal, surgical diffs and zero AI slop.
+
+- Implement only the files listed in the approved plan.
+- Preserve unrelated comments, docstrings, and conventions.
+- Never use destructive delete commands (rm -rf).
+- Escalate back to architect if scope expands.`,
+  },
+  verifier: {
+    meta: {
+      name: 'worker-verifier',
+      role: 'Execution Proof & Deploy Readiness Worker',
+      mode: 'verify-exec',
+      stage: 'test, deploy',
+      tools_allowed: 'read_file, run_command',
+    },
+    body: `# Worker: Verifier (Stages 4 & 5 — test & deploy)
+
+Prove that the implementation works in reality by running tests, linters, and build checks—never by assumption.
+
+- Run exact test/build commands from the plan.
+- Capture real exit codes and concise output summaries.
+- Stop the line and route failures back to worker-builder.`,
+  },
+};
+
+const DEFINITIONS = {
+  policy: `version: 1
+mantra: "Build a software factory that doesn't produce AI Slop"
+primary_harness: agy
+supported_harnesses:
+  - agy
+  - claude
+  - codex
+  - cursor
+
+anti_slop:
+  minimal_diffs: true
+  forbid_dead_code: true
+  forbid_unused_dependencies: true
+  require_execution_proof: true
+
+jidoka:
+  enforce_read_only_inspectors: true
+  stop_line_on_failure: true
+  risk_tiered_review: true
+
+security:
+  shellplan_canary:
+    enabled: true
+    typed_actions_only: true
+    canary_leak_detection: true`,
+  review: `# Review Instructions — agy-factory
+
+## Risk-tiered controls
+- Low risk (docs, CSS, copy): automated checks + quick sanity pass.
+- Medium risk (skills, templates, scripts, UI): verify harness-agnostic compatibility & passing tests.
+- High risk (auth, secrets, DB, payments, destructive ops, CI/deploy): mandatory human review gate.
+
+## Always check
+- Zero hardcoded API keys, tokens, or private paths.
+- Existing tests and validation scripts pass after changes.`,
+  buildLine: `# Factory Line: build-line
+
+[Trigger: /factory-build]
+  └─ 1. BRIEF  -> worker-intake (read-only)
+  └─ 2. PLAN   -> worker-architect (read-only) -> [Jidoka Gate]
+  └─ 3. CODE   -> worker-builder (scoped write)
+  └─ 4. TEST   -> worker-verifier (exec proof)  -> [Jidoka Gate]
+  └─ 5. DEPLOY -> REVIEW.md risk gate -> Final Factory Report`,
+  plugin: `# Main Agent Plugin: /factory-build
+
+1. Load factory.policy.yaml and REVIEW.md.
+2. Dispatch worker-intake -> Brief Artifact.
+3. Dispatch worker-architect -> Plan Artifact.
+4. Run read-only Jidoka Inspectors on Plan.
+5. Dispatch worker-builder -> scoped diff.
+6. Dispatch worker-verifier -> real test/build proof.
+7. Run final Jidoka Inspection and emit Factory Report.`,
+};
+
 let currentLang = 'en';
+let currentView = 'overview';
 let selectedHarnesses = new Set(['agy']);
 let activeTab = 'tree';
+
+function switchView(viewId) {
+  currentView = viewId;
+  for (const el of document.querySelectorAll('.view-panel')) {
+    el.classList.toggle('active', el.id === `view-${viewId}`);
+  }
+  for (const btn of document.querySelectorAll('.nav-item')) {
+    btn.classList.toggle('active', btn.getAttribute('data-view') === viewId);
+  }
+  const activeNav = document.querySelector(`.nav-item[data-view="${viewId}"] .nav-item-left`);
+  if (activeNav) {
+    document.getElementById('breadcrumb-current').textContent = activeNav.textContent.trim();
+  }
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+function renderWorker(key) {
+  const w = WORKERS[key];
+  const pane = document.getElementById('worker-spec-pane');
+  const rows = Object.entries(w.meta)
+    .map(([k, v]) => `<tr><th>${k}</th><td class="mono">${v}</td></tr>`)
+    .join('');
+  pane.innerHTML = `<table class="frontmatter-table">${rows}</table><div class="code-block">${w.body}</div>`;
+}
+
+function renderDefinition(key) {
+  document.getElementById('def-code').textContent = DEFINITIONS[key];
+}
 
 function getHarnessArg() {
   if (selectedHarnesses.size === 4) return 'all';
@@ -174,12 +375,40 @@ function applyLanguage(lang) {
   const dict = I18N[lang];
   for (const el of document.querySelectorAll('[data-i18n]')) {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.innerHTML = dict[key];
+    if (dict[key]) el.textContent = dict[key];
   }
+  switchView(currentView);
 }
 
+// Event Listeners
+for (const btn of document.querySelectorAll('.nav-item[data-view]')) {
+  btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+}
+
+document.getElementById('cta-init-btn').addEventListener('click', () => switchView('configurator'));
+document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+});
 document.getElementById('lang-toggle').addEventListener('click', () => {
   applyLanguage(currentLang === 'en' ? 'fr' : 'en');
+});
+
+document.getElementById('worker-tree').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-worker]');
+  if (!btn) return;
+  for (const b of document.querySelectorAll('#worker-tree .tree-btn')) {
+    b.classList.toggle('active', b === btn);
+  }
+  renderWorker(btn.getAttribute('data-worker'));
+});
+
+document.getElementById('def-tree').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-def]');
+  if (!btn) return;
+  for (const b of document.querySelectorAll('#def-tree .tree-btn')) {
+    b.classList.toggle('active', b === btn);
+  }
+  renderDefinition(btn.getAttribute('data-def'));
 });
 
 document.getElementById('harness-chips').addEventListener('click', (e) => {
@@ -220,4 +449,7 @@ document.getElementById('btn-download-policy').addEventListener('click', () => {
   URL.revokeObjectURL(url);
 });
 
+// Initialize views
+renderWorker('intake');
+renderDefinition('policy');
 renderConfigurator();
