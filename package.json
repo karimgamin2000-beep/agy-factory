@@ -1,0 +1,33 @@
+{
+  "name": "agy-factory",
+  "version": "0.1.0",
+  "description": "Open-source, harness-agnostic software factory optimized for Antigravity (agy) — Build a software factory that doesn't produce AI Slop.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "agy-factory": "./bin/agy-factory.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "validate": "node ./bin/agy-factory.js validate --target ."
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "agy",
+    "ai-agents",
+    "software-factory",
+    "claude-code",
+    "codex",
+    "cursor",
+    "jidoka",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karimgamin2000-beep/agy-factory.git"
+  },
+  "homepage": "https://karimgamin2000-beep/agy-factory"
+}
