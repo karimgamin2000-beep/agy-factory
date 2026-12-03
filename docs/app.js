@@ -4,20 +4,17 @@ const I18N = {
     navBuildLine: 'Build Line',
     navArchitecture: 'Architecture',
     navHarnesses: 'Harnesses',
-    navQuickstart: 'Quickstart',
-    heroTitle: "Build a software factory that doesn't produce AI Slop.",
+    navDocs: 'Docs',
+    heroTitle: 'SOFTWARE FACTORY\nWITHOUT AI SLOP.',
     heroLead:
-      'An open-source, zero-dependency kit for Google Antigravity (agy), Claude Code, Codex, and Cursor. Isolated workers, deterministic build stages, and read-only Jidoka gates.',
-    ctaStart: 'Configure CLI',
-    ctaDocs: 'Read Documentation',
-    factZeroDep: 'Zero npm dependencies (Node.js ≥ 18)',
-    factReadOnly: 'Strictly read-only Jidoka inspectors',
-    factNonComm: 'Open-source & non-commercial',
+      'Open-source & harness-agnostic. Built for Google Antigravity (agy), Claude Code, Codex, and Cursor.',
+    ctaStart: 'GET STARTED',
+    ctaDocs: 'READ DOCS',
     btnCopyShort: 'Copy',
     btnCopied: 'Copied',
     lineTitle: 'Deterministic 5-Stage Build Line',
     lineSub:
-      'Every /factory-build run moves through five explicit stages. Inspect any stage to see its worker, context boundary, and Jidoka stop condition.',
+      'Every /factory-build run moves through five explicit stages. Select any stage to inspect its worker, context boundary, and Jidoka stop condition.',
     archTitle: 'Isolated Workers & Read-Only Jidoka Gates',
     archSub:
       'Separation of duties prevents context bloat and silent regressions: workers build inside scoped windows, while inspectors only audit and halt the line.',
@@ -39,7 +36,7 @@ const I18N = {
       'Enabled by default in factory.policy.yaml for typed action plans and ZDR leak detection (toggleable with --no-security).',
     harnessTitle: 'Native for Antigravity, Portable Everywhere',
     harnessSub:
-      "One declarative core compiled into native agent formats. Keep your team's workflow consistent across IDEs and CLI harnesses.",
+      'One declarative core compiled into native agent formats across IDEs and CLI harnesses.',
     thHarness: 'Harness',
     thFlag: 'CLI Flag',
     thArtifacts: 'Generated Artifacts',
@@ -53,7 +50,7 @@ const I18N = {
     lblOptions: 'CLI options',
     optSecurity: 'Include ShellPlan & Canary security module (default)',
     optForce: 'Overwrite existing files (--force)',
-    btnCopyCmd: 'Copy command',
+    btnCopyCmd: 'Copy',
     validateHint: 'Then verify Jidoka gates:',
     yamlGenerated: 'Generated policy',
     footerTagline: 'Open-source, non-commercial software factory kit (MIT)',
@@ -66,15 +63,12 @@ const I18N = {
     navBuildLine: 'Build Line',
     navArchitecture: 'Architecture',
     navHarnesses: 'Harnais',
-    navQuickstart: 'Démarrage',
-    heroTitle: "Construisez une usine logicielle sans AI Slop.",
+    navDocs: 'Docs',
+    heroTitle: 'USINE LOGICIELLE IA\nSANS AI SLOP.',
     heroLead:
-      'Kit open-source sans dépendance pour Google Antigravity (agy), Claude Code, Codex et Cursor. Workers isolés, pipeline déterministe et portes Jidoka en lecture seule.',
-    ctaStart: 'Configurer le CLI',
-    ctaDocs: 'Lire la documentation',
-    factZeroDep: 'Zéro dépendance npm (Node.js ≥ 18)',
-    factReadOnly: 'Inspecteurs Jidoka strictement read-only',
-    factNonComm: 'Open-source & non commercial',
+      'Open-source & multi-harnais. Conçue pour Google Antigravity (agy), Claude Code, Codex et Cursor.',
+    ctaStart: 'DÉMARRER',
+    ctaDocs: 'LIRE LA DOC',
     btnCopyShort: 'Copier',
     btnCopied: 'Copié',
     lineTitle: 'Pipeline Build Line en 5 étapes',
@@ -115,7 +109,7 @@ const I18N = {
     lblOptions: 'Options CLI',
     optSecurity: 'Inclure le module sécurité ShellPlan & Canary (défaut)',
     optForce: 'Écraser les fichiers existants (--force)',
-    btnCopyCmd: 'Copier la commande',
+    btnCopyCmd: 'Copier',
     validateHint: 'Puis validez les portes Jidoka :',
     yamlGenerated: 'Policy générée',
     footerTagline: 'Kit d’usine logicielle open-source et non commercial (MIT)',
@@ -218,18 +212,26 @@ function applyI18n(lang) {
   const dict = I18N[lang];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
+    if (!dict[key]) return;
+    if (key === 'heroTitle') {
+      el.innerHTML = dict[key].replace('\n', '<br />');
+    } else {
+      el.textContent = dict[key];
+    }
   });
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     const active = btn.dataset.lang === lang;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
-  renderStageDetail();
+  if (document.getElementById('stage-detail')) {
+    renderStageDetail();
+  }
 }
 
 function renderStageDetail() {
   const container = document.getElementById('stage-detail');
+  if (!container) return;
   const data = STAGES[currentStage][currentLang];
   const dict = I18N[currentLang];
 
@@ -256,21 +258,26 @@ function renderStageDetail() {
 }
 
 function updateQuickstart() {
-  const security = document.getElementById('opt-security').checked;
-  const force = document.getElementById('opt-force').checked;
+  const secEl = document.getElementById('opt-security');
+  const forceEl = document.getElementById('opt-force');
+  const cliEl = document.getElementById('cli-output');
+  const yamlEl = document.querySelector('#yaml-output code');
+  if (!secEl || !forceEl || !cliEl || !yamlEl) return;
+
+  const security = secEl.checked;
+  const force = forceEl.checked;
 
   const parts = ['npx github:karimgamin2000-beep/agy-factory init', `--harness ${currentHarness}`];
   if (!security) parts.push('--no-security');
   if (force) parts.push('--force');
 
-  const cmd = parts.join(' ');
-  document.getElementById('cli-output').textContent = cmd;
+  cliEl.textContent = parts.join(' ');
 
   const harnesses =
     currentHarness === 'all' ? ['agy', 'claude', 'codex', 'cursor'] : [currentHarness];
   const primary = harnesses.includes('agy') ? 'agy' : harnesses[0];
 
-  const yaml = `version: 1
+  yamlEl.textContent = `version: 1
 mantra: "Build a software factory that doesn't produce AI Slop"
 primary_harness: ${primary}
 supported_harnesses:
@@ -290,21 +297,20 @@ jidoka:
 security:
   shellplan_canary:
     enabled: ${security ? 'true' : 'false'}`;
-
-  document.querySelector('#yaml-output code').textContent = yaml;
 }
 
 async function copyText(text, btn, labelSelector) {
   try {
     await navigator.clipboard.writeText(text);
     const target = labelSelector ? btn.querySelector(labelSelector) : btn;
+    if (!target) return;
     const prev = target.textContent;
     target.textContent = I18N[currentLang].btnCopied;
     setTimeout(() => {
       target.textContent = prev;
     }, 1500);
   } catch {
-    // Clipboard unavailable in restricted contexts
+    // Clipboard unavailable
   }
 }
 
@@ -335,19 +341,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.getElementById('opt-security').addEventListener('change', updateQuickstart);
-  document.getElementById('opt-force').addEventListener('change', updateQuickstart);
+  const optSecurity = document.getElementById('opt-security');
+  const optForce = document.getElementById('opt-force');
+  if (optSecurity) optSecurity.addEventListener('change', updateQuickstart);
+  if (optForce) optForce.addEventListener('change', updateQuickstart);
 
   const heroCopyBtn = document.getElementById('hero-copy-btn');
-  heroCopyBtn.addEventListener('click', () => {
-    copyText(heroCopyBtn.dataset.copy, heroCopyBtn, 'span');
-  });
+  if (heroCopyBtn) {
+    heroCopyBtn.addEventListener('click', () => {
+      copyText(heroCopyBtn.dataset.copy, heroCopyBtn, 'span');
+    });
+  }
 
   const cliCopyBtn = document.getElementById('cli-copy-btn');
-  cliCopyBtn.addEventListener('click', () => {
-    const cmd = document.getElementById('cli-output').textContent;
-    copyText(cmd, cliCopyBtn, 'span');
-  });
+  if (cliCopyBtn) {
+    cliCopyBtn.addEventListener('click', () => {
+      const cmd = document.getElementById('cli-output').textContent;
+      copyText(cmd, cliCopyBtn, 'span');
+    });
+  }
 
   applyI18n('en');
   updateQuickstart();

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>agy-factory — Open-Source Software Factory Without AI Slop</title>
+    <title>AGY-FACTORY — Open-Source Software Factory Without AI Slop</title>
     <meta
       name="description"
-      content="Open-source, harness-agnostic software factory kit optimized for Google Antigravity (agy), Claude Code, Codex, and Cursor. Isolated workers, Build Line, and read-only Jidoka inspectors."
+      content="Open-source, harness-agnostic software factory kit optimized for Google Antigravity (agy), Claude Code, Codex, and Cursor."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,28 +14,26 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=3" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#" class="brand" aria-label="agy-factory home">
-          <svg class="brand-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="2" y="3" width="20" height="18" rx="4" stroke="currentColor" stroke-width="1.75" />
-            <path d="M7 9l3 3-3 3" stroke="#22C55E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M12.5 15H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+        <a href="./" class="brand" aria-label="agy-factory home">
+          <svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3v7M16 22v7M3 16h7M22 16h7M6.8 6.8l5 5M20.2 20.2l5 5M25.2 6.8l-5 5M11.8 20.2l-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="3.5" stroke="currentColor" stroke-width="2.2"/>
           </svg>
-          <span class="brand-name">agy-factory</span>
-          <span class="badge-mit">MIT</span>
+          <span class="brand-name">AGY-FACTORY</span>
         </a>
 
         <nav class="main-nav" aria-label="Primary">
-          <a href="#build-line" data-i18n="navBuildLine">Build Line</a>
           <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
+          <a href="#build-line" data-i18n="navBuildLine">Build Line</a>
           <a href="#harnesses" data-i18n="navHarnesses">Harnesses</a>
-          <a href="#quickstart" data-i18n="navQuickstart">Quickstart</a>
+          <a href="./docs/" data-i18n="navDocs">Docs</a>
         </nav>
 
         <div class="header-actions">
@@ -44,88 +42,77 @@
             <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
           </div>
           <a
-            class="btn btn-outline btn-sm"
+            class="btn btn-primary btn-sm"
             href="https://github.com/karimgamin2000-beep/agy-factory"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-              />
+            <span>GITHUB</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
             </svg>
-            <span>GitHub</span>
           </a>
         </div>
       </div>
     </header>
 
     <main id="main-content">
-      <!-- Hero Section -->
+      <!-- Centered Editorial Hero (factory.com style) -->
       <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-copy">
-            <h1 data-i18n="heroTitle">Build a software factory that doesn't produce AI Slop.</h1>
-            <p class="hero-lead" data-i18n="heroLead">
-              An open-source, zero-dependency kit for Google Antigravity (<code>agy</code>), Claude Code, Codex, and Cursor. Isolated workers, deterministic build stages, and read-only Jidoka gates.
-            </p>
-            <div class="hero-cta">
-              <a href="#quickstart" class="btn btn-primary" data-i18n="ctaStart">
-                Configure CLI
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-              <a
-                href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/README.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-outline"
-                data-i18n="ctaDocs"
-              >
-                Read Documentation
-              </a>
-            </div>
-            <ul class="hero-facts">
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span data-i18n="factZeroDep">Zero npm dependencies (Node.js &ge; 18)</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span data-i18n="factReadOnly">Strictly read-only Jidoka inspectors</span>
-              </li>
-              <li>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span data-i18n="factNonComm">Open-source &amp; non-commercial</span>
-              </li>
-            </ul>
+        <div class="container hero-center">
+          <div class="hero-emblem" aria-hidden="true">
+            <svg width="54" height="54" viewBox="0 0 48 48" fill="none">
+              <path d="M24 4v11M24 33v11M4 24h11M33 24h11M9.8 9.8l7.8 7.8M30.4 30.4l7.8 7.8M38.2 9.8l-7.8 7.8M17.6 30.4l-7.8 7.8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="2.6"/>
+            </svg>
           </div>
 
-          <div class="terminal-window" aria-label="CLI installation preview">
-            <div class="terminal-bar">
-              <div class="terminal-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
+          <h1 data-i18n="heroTitle">SOFTWARE FACTORY<br />WITHOUT AI SLOP.</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            Open-source &amp; harness-agnostic. Built for Google Antigravity (agy), Claude Code, Codex, and Cursor.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#quickstart" class="btn btn-primary" data-i18n="ctaStart">GET STARTED</a>
+            <a href="./docs/" class="btn btn-outline" data-i18n="ctaDocs">
+              <span>READ DOCS</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="cli-pill" aria-label="Install command">
+            <code id="hero-install-cmd">&gt; npx github:karimgamin2000-beep/agy-factory init --harness agy</code>
+            <button
+              type="button"
+              class="copy-icon-btn"
+              id="hero-copy-btn"
+              data-copy="npx github:karimgamin2000-beep/agy-factory init --harness agy"
+              aria-label="Copy install command"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span class="copy-feedback" data-i18n="btnCopyShort">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="container showcase-frame-wrap">
+          <div class="showcase-frame">
+            <div class="terminal-window" aria-label="CLI output preview">
+              <div class="terminal-bar">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="terminal-title">agy-factory init &amp; validate</span>
+                <span class="terminal-tag">Node.js &ge; 18 · MIT</span>
               </div>
-              <span class="terminal-title">zsh — agy-factory</span>
-              <button type="button" class="copy-pill" id="hero-copy-btn" data-copy="npx github:karimgamin2000-beep/agy-factory init --harness agy">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13" rx="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-                <span data-i18n="btnCopyShort">Copy</span>
-              </button>
-            </div>
-            <pre class="terminal-body"><code><span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agy
+              <pre class="terminal-body"><code><span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agy
 
 <span class="t-muted">agy-factory initialized for: agy</span>
 <span class="t-muted">Written (11):</span>
@@ -133,15 +120,12 @@
   <span class="t-add">+</span> AGENTS.md
   <span class="t-add">+</span> REVIEW.md
   <span class="t-add">+</span> .agent/skills/factory-build/SKILL.md
-  <span class="t-add">+</span> .agent/workers/intake.md
-  <span class="t-add">+</span> .agent/workers/architect.md
-  <span class="t-add">+</span> .agent/workers/builder.md
-  <span class="t-add">+</span> .agent/workers/verifier.md
-  <span class="t-add">+</span> .agent/inspectors/jidoka-slop-guard.md
-  <span class="t-add">+</span> .agent/inspectors/jidoka-security-guard.md
+  <span class="t-add">+</span> .agent/workers/{intake,architect,builder,verifier}.md
+  <span class="t-add">+</span> .agent/inspectors/{jidoka-slop-guard,jidoka-security-guard}.md
 
 <span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate
 <span class="t-ok">Validation PASSED (10 markdown files checked).</span></code></pre>
+            </div>
           </div>
         </div>
       </section>
@@ -152,7 +136,7 @@
           <div class="section-head">
             <h2 data-i18n="lineTitle">Deterministic 5-Stage Build Line</h2>
             <p class="section-sub" data-i18n="lineSub">
-              Every <code>/factory-build</code> run moves through five explicit stages. Inspect any stage to see its worker, context boundary, and Jidoka stop condition.
+              Every /factory-build run moves through five explicit stages. Select any stage to inspect its worker, context boundary, and Jidoka stop condition.
             </p>
           </div>
 
@@ -207,12 +191,6 @@
           <div class="arch-split">
             <div class="arch-panel">
               <div class="panel-header">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
                 <h3 data-i18n="workersHeading">4 Isolated Workers</h3>
                 <code class="path-tag">core/workers/</code>
               </div>
@@ -239,10 +217,6 @@
 
             <div class="arch-panel">
               <div class="panel-header">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22C55E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
                 <h3 data-i18n="inspectorsHeading">Read-Only Gates &amp; Security</h3>
                 <code class="path-tag">core/inspectors/</code>
               </div>
@@ -254,11 +228,11 @@
                 </div>
                 <div class="spec-row">
                   <dt><code>jidoka-security-guard</code></dt>
-                  <dd data-i18n="inspSec">Enforces <code>REVIEW.md</code> risk tiers (low / medium / high) and flags raw shell concatenation or leaked secrets.</dd>
+                  <dd data-i18n="inspSec">Enforces REVIEW.md risk tiers (low / medium / high) and flags raw shell concatenation or leaked secrets.</dd>
                 </div>
                 <div class="spec-row">
                   <dt><code>ShellPlan &amp; Canary</code></dt>
-                  <dd data-i18n="inspCanary">Enabled by default in <code>factory.policy.yaml</code> for typed action plans and ZDR leak detection (toggleable with <code>--no-security</code>).</dd>
+                  <dd data-i18n="inspCanary">Enabled by default in factory.policy.yaml for typed action plans and ZDR leak detection (toggleable with --no-security).</dd>
                 </div>
               </dl>
             </div>
@@ -272,7 +246,7 @@
           <div class="section-head">
             <h2 data-i18n="harnessTitle">Native for Antigravity, Portable Everywhere</h2>
             <p class="section-sub" data-i18n="harnessSub">
-              One declarative core compiled into native agent formats. Keep your team's workflow consistent across IDEs and CLI harnesses.
+              One declarative core compiled into native agent formats across IDEs and CLI harnesses.
             </p>
           </div>
 
@@ -323,7 +297,7 @@
           <div class="section-head">
             <h2 data-i18n="qsTitle">Quickstart in Any Repository</h2>
             <p class="section-sub" data-i18n="qsSub">
-              Pick your target harness and policy options to get the exact <code>npx</code> command and resulting <code>factory.policy.yaml</code>.
+              Pick your target harness and policy options to get the exact npx command and resulting factory.policy.yaml.
             </p>
           </div>
 
@@ -348,14 +322,14 @@
                 </label>
                 <label class="toggle-row">
                   <input type="checkbox" id="opt-force" />
-                  <span data-i18n="optForce">Overwrite existing files (<code>--force</code>)</span>
+                  <span data-i18n="optForce">Overwrite existing files (--force)</span>
                 </label>
               </div>
 
               <div class="cmd-box">
                 <code id="cli-output">npx github:karimgamin2000-beep/agy-factory init --harness agy</code>
                 <button type="button" class="btn btn-primary btn-sm" id="cli-copy-btn">
-                  <span data-i18n="btnCopyCmd">Copy command</span>
+                  <span data-i18n="btnCopyCmd">Copy</span>
                 </button>
               </div>
               <p class="validate-hint">
@@ -379,19 +353,19 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-left">
-          <strong>agy-factory</strong>
+          <strong>AGY-FACTORY</strong>
           <span class="sep" aria-hidden="true">·</span>
           <span data-i18n="footerTagline">Open-source, non-commercial software factory kit (MIT)</span>
         </div>
         <div class="footer-links">
+          <a href="./docs/" data-i18n="navDocs">Docs</a>
           <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
           <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/REVIEW.md" target="_blank" rel="noopener noreferrer">REVIEW.md</a>
-          <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">LICENSE</a>
           <a href="https://github.com/karimgamin2000-beep/agy-factory" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
     </footer>
 
-    <script src="./app.js?v=3"></script>
+    <script src="./app.js?v=4"></script>
   </body>
 </html>
