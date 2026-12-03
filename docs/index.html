@@ -3,151 +3,563 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>agy-factory — Software Factory That Doesn't Produce AI Slop</title>
+    <title>agy-factory — Open-Source Software Factory Without AI Slop</title>
+    <meta
+      name="description"
+      content="Open-source, harness-agnostic software factory optimized for Google Antigravity (agy), Claude Code, Codex, and Cursor. Isolated workers, Build Line, and read-only Jidoka inspectors."
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header>
-      <div class="container nav">
-        <div class="brand">
-          <span>agy-factory</span>
-          <span class="badge">5-STEP BLUEPRINT</span>
-        </div>
-        <div class="nav-actions">
-          <button id="lang-toggle" class="btn" type="button">FR / EN</button>
-          <a
-            class="btn"
-            href="https://github.com/karimgamin2000-beep/agy-factory"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        </div>
-      </div>
-    </header>
+    <div class="app-shell">
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-top">
+          <div class="sidebar-brand-row">
+            <div class="brand-mark">
+              <span class="brand-icon">AF</span>
+              <span>agy-factory</span>
+            </div>
+            <span class="mini-tag">v0.1</span>
+          </div>
 
-    <main class="container">
-      <section class="hero">
-        <span class="badge" data-i18n="heroBadge">OPEN-SOURCE • ANTIGRAVITY (AGY) OPTIMIZED • HARNESS-AGNOSTIC</span>
-        <h1 data-i18n="heroTitle">
-          Build a <span>Software Factory</span><br />that doesn't produce AI Slop
-        </h1>
-        <p data-i18n="heroSub">
-          A zero-bloat Markdown + CLI kit that turns Antigravity (agy), Claude Code, Codex, and Cursor into a disciplined Build Line with isolated workers and read-only Jidoka inspectors.
-        </p>
-        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
-          <a class="btn btn-primary" href="#configurator" data-i18n="ctaConfigure">Configure Your Factory</a>
-          <a class="btn" href="#blueprint" data-i18n="ctaBlueprint">Explore 5-Step Blueprint</a>
+          <div class="sidebar-section-label">
+            <span data-i18n="navFactories">Factories</span>
+            <span>+</span>
+          </div>
+
+          <div class="factory-switcher">
+            <span><span class="factory-badge-icon">A</span>agy-factory</span>
+            <span class="mini-tag">agy</span>
+          </div>
+
+          <nav class="nav-list" role="tablist">
+            <button type="button" class="nav-item active" data-view="overview">
+              <span class="nav-item-left" data-i18n="navOverview">Dashboard &amp; Loop</span>
+            </button>
+            <button type="button" class="nav-item" data-view="agents">
+              <span class="nav-item-left" data-i18n="navAgents">Workers &amp; Agents</span>
+              <span class="nav-count">4</span>
+            </button>
+            <button type="button" class="nav-item" data-view="runs">
+              <span class="nav-item-left" data-i18n="navRuns">Build Line Runs</span>
+              <span class="nav-count">5</span>
+            </button>
+            <button type="button" class="nav-item" data-view="scorers">
+              <span class="nav-item-left" data-i18n="navScorers">Jidoka Scorers</span>
+              <span class="nav-count">2</span>
+            </button>
+            <button type="button" class="nav-item" data-view="definition">
+              <span class="nav-item-left" data-i18n="navDefinition">Factory definition</span>
+            </button>
+            <button type="button" class="nav-item" data-view="configurator">
+              <span class="nav-item-left" data-i18n="navConfigurator">Configurator</span>
+            </button>
+          </nav>
         </div>
-      </section>
 
-      <section id="blueprint" class="section">
-        <h2 class="section-title" data-i18n="bpTitle">5-Step Architecture Blueprint</h2>
-        <p class="section-sub" data-i18n="bpSub">
-          Designed for Google Antigravity (agy) subagents and compiled cleanly for every major coding agent.
-        </p>
-        <div class="blueprint-grid">
-          <article class="card">
-            <div class="card-step">01 / WORKERS</div>
-            <h3 data-i18n="step1Title">Isolated Workers</h3>
-            <p data-i18n="step1Desc">
-              Intake, Architect, Builder, and Verifier run in isolated context windows to prevent session compaction.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-step">02 / FACTORY LINES</div>
-            <h3 data-i18n="step2Title">Build Line</h3>
-            <p data-i18n="step2Desc">
-              Deterministic 5-stage flow: brief → plan → code → test → deploy. No skipped steps.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-step">03 / JIDOKA INSPECTORS</div>
-            <h3 data-i18n="step3Title">Read-Only Gates</h3>
-            <p data-i18n="step3Desc">
-              Slop Guard &amp; Security Guard run strictly read-only and stop the line on bloat, dead code, or missing proof.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-step">04 / MAIN AGENT PLUGIN</div>
-            <h3 data-i18n="step4Title">/factory-build</h3>
-            <p data-i18n="step4Desc">
-              One skill/command entry point that dispatches workers and returns a verified Factory Report.
-            </p>
-          </article>
-          <article class="card">
-            <div class="card-step">05 / TRIGGERS</div>
-            <h3 data-i18n="step5Title">On-Demand &amp; CI</h3>
-            <p data-i18n="step5Desc">
-              Trigger manually via /factory-build or automatically via GitHub Actions Jidoka validation.
-            </p>
-          </article>
+        <div class="sidebar-bottom">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span data-i18n="statusReady">Zero-bloat • MIT Open Source</span>
+          </div>
+          <div class="sidebar-footer-row">
+            <button id="lang-toggle" class="btn" type="button">FR / EN</button>
+            <a
+              class="btn"
+              href="https://github.com/karimgamin2000-beep/agy-factory"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+          </div>
         </div>
-      </section>
+      </aside>
 
-      <section id="configurator" class="section">
-        <h2 class="section-title" data-i18n="cfgTitle">Interactive Factory Configurator</h2>
-        <p class="section-sub" data-i18n="cfgSub">
-          Pick your coding agent harness and Jidoka policies to generate your CLI command and policy file.
-        </p>
+      <!-- Main Workspace -->
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Menu">
+              ☰
+            </button>
+            <div class="breadcrumb">
+              <span>agy-factory</span>
+              <span>›</span>
+              <strong id="breadcrumb-current">Dashboard &amp; Loop</strong>
+            </div>
+          </div>
 
-        <div class="configurator">
-          <div class="card">
-            <div class="control-group">
-              <label class="group-label" data-i18n="cfgHarnessLabel">Target Harness(es)</label>
-              <div class="chip-grid" id="harness-chips">
-                <button type="button" class="chip active" data-harness="agy">Antigravity (agy)</button>
-                <button type="button" class="chip" data-harness="claude">Claude Code</button>
-                <button type="button" class="chip" data-harness="codex">Codex</button>
-                <button type="button" class="chip" data-harness="cursor">Cursor</button>
+          <div class="topbar-actions">
+            <a
+              class="btn"
+              href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="btnDocs"
+            >
+              Docs
+            </a>
+            <button id="cta-init-btn" class="btn btn-solid" type="button" data-i18n="btnRunInit">
+              ▶ Init Factory
+            </button>
+          </div>
+        </header>
+
+        <main class="content-area">
+          <!-- VIEW 1: OVERVIEW & LOOP -->
+          <section id="view-overview" class="view-panel active">
+            <div class="page-header">
+              <div>
+                <h1 data-i18n="heroTitle">Build a software factory that doesn't produce AI Slop</h1>
+                <p class="page-subtitle" data-i18n="heroSub">
+                  100% optimized for Google Antigravity (agy) subagents, while staying harness-agnostic for Claude Code, Codex, and Cursor.
+                </p>
               </div>
             </div>
 
-            <div class="control-group">
-              <label class="group-label" data-i18n="cfgPoliciesLabel">Jidoka &amp; Security Policies</label>
-              <label class="toggle-row">
-                <span data-i18n="optSlop">Minimal diffs &amp; zero dead code (Slop Guard)</span>
-                <input type="checkbox" id="opt-slop" checked disabled />
-              </label>
-              <label class="toggle-row">
-                <span data-i18n="optSecurity">REVIEW.md + ShellPlan/Canary security module</span>
-                <input type="checkbox" id="opt-security" checked />
-              </label>
+            <!-- Cloud Software Factory Loop Diagram (Screenshot 6) -->
+            <div class="loop-card" aria-label="Software Factory Loop">
+              <svg class="loop-svg" viewBox="0 0 780 340" role="img" aria-labelledby="loop-title">
+                <title id="loop-title">A Cloud Software Factory Loop</title>
+                <!-- Main Circle -->
+                <circle
+                  cx="390"
+                  cy="170"
+                  r="98"
+                  fill="none"
+                  stroke="#111318"
+                  stroke-width="1.6"
+                />
+                <!-- Top arrow -->
+                <polyline
+                  points="385,66 393,72 385,78"
+                  fill="none"
+                  stroke="#111318"
+                  stroke-width="1.6"
+                />
+                <text x="390" y="158" text-anchor="middle" class="loop-center-title">agy-factory</text>
+                <text x="390" y="180" text-anchor="middle" class="loop-label" fill="#5c6472">
+                  Build Line
+                </text>
+
+                <!-- Stage Labels around the circle -->
+                <text x="468" y="88" class="loop-label">1. Brief</text>
+                <text x="502" y="128" class="loop-label">2. Plan</text>
+                <text x="488" y="232" class="loop-label">3. Code</text>
+                <text x="294" y="232" text-anchor="end" class="loop-label">4. Test</text>
+                <text x="278" y="128" text-anchor="end" class="loop-label">5. Deploy</text>
+                <text x="312" y="88" text-anchor="end" class="loop-label">Monitor</text>
+
+                <!-- Top Gate: Intake -->
+                <rect
+                  x="295"
+                  y="14"
+                  width="190"
+                  height="38"
+                  rx="19"
+                  fill="#ffffff"
+                  stroke="#2563eb"
+                  stroke-width="1.5"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <text x="390" y="38" text-anchor="middle" class="loop-gate-text">
+                  New task or bug reported
+                </text>
+
+                <!-- Right Gate: Reviewing the spec -->
+                <line
+                  x1="488"
+                  y1="170"
+                  x2="554"
+                  y2="170"
+                  stroke="#2563eb"
+                  stroke-width="1.5"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <circle cx="488" cy="170" r="4" fill="#2563eb" />
+                <circle cx="482" cy="148" r="3" fill="#2563eb" />
+                <circle cx="482" cy="192" r="3" fill="#2563eb" />
+                <rect
+                  x="554"
+                  y="150"
+                  width="180"
+                  height="40"
+                  rx="20"
+                  fill="#ffffff"
+                  stroke="#2563eb"
+                  stroke-width="1.5"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <text x="644" y="175" text-anchor="middle" class="loop-gate-text">
+                  Jidoka: Review the spec
+                </text>
+
+                <!-- Bottom Gate: Reviewing the code -->
+                <line
+                  x1="390"
+                  y1="268"
+                  x2="390"
+                  y2="292"
+                  stroke="#2563eb"
+                  stroke-width="1.5"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <circle cx="390" cy="268" r="4" fill="#2563eb" />
+                <circle cx="368" cy="265" r="3" fill="#2563eb" />
+                <circle cx="412" cy="265" r="3" fill="#2563eb" />
+                <rect
+                  x="295"
+                  y="292"
+                  width="190"
+                  height="38"
+                  rx="19"
+                  fill="#ffffff"
+                  stroke="#2563eb"
+                  stroke-width="1.5"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <text x="390" y="316" text-anchor="middle" class="loop-gate-text">
+                  Jidoka: Review the code
+                </text>
+
+                <!-- Left Gate: Reviewing the product -->
+                <line
+                  x1="292"
+                  y1="170"
+                  x2="226"
+                  y2="170"
+                  stroke="#2563eb"
+                  stroke-width="1.5"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <circle cx="292" cy="170" r="4" fill="#2563eb" />
+                <circle cx="298" cy="148" r="3" fill="#2563eb" />
+                <circle cx="298" cy="192" r="3" fill="#2563eb" />
+                <rect
+                  x="36"
+                  y="150"
+                  width="190"
+                  height="40"
+                  rx="20"
+                  fill="#ffffff"
+                  stroke="#2563eb"
+                  stroke-width="1.5"
+                  stroke-dasharray="2.5 2.5"
+                />
+                <text x="131" y="175" text-anchor="middle" class="loop-gate-text">
+                  Verify proof &amp; ship
+                </text>
+              </svg>
             </div>
 
-            <div style="display: flex; gap: 10px; flex-wrap: wrap">
-              <button id="btn-download-policy" class="btn btn-primary" type="button" data-i18n="btnDownload">
-                Download factory.policy.yaml
-              </button>
-              <button id="btn-copy-cmd" class="btn" type="button" data-i18n="btnCopy">
-                Copy CLI Command
-              </button>
+            <!-- 5-Step Blueprint Cards -->
+            <div class="step-grid">
+              <article class="panel-card">
+                <div class="panel-card-kicker">01 / WORKERS</div>
+                <h3 data-i18n="s1Title">Isolated Specialists</h3>
+                <p data-i18n="s1Desc">
+                  Intake, Architect, Builder, and Verifier run in isolated context windows.
+                </p>
+              </article>
+              <article class="panel-card">
+                <div class="panel-card-kicker">02 / FACTORY LINES</div>
+                <h3 data-i18n="s2Title">Build Line</h3>
+                <p data-i18n="s2Desc">
+                  Deterministic 5-stage pipeline: brief → plan → code → test → deploy.
+                </p>
+              </article>
+              <article class="panel-card">
+                <div class="panel-card-kicker">03 / JIDOKA INSPECTORS</div>
+                <h3 data-i18n="s3Title">Read-Only Gates</h3>
+                <p data-i18n="s3Desc">
+                  Slop Guard &amp; Security Guard stop the line on bloat, dead code, or missing proof.
+                </p>
+              </article>
+              <article class="panel-card">
+                <div class="panel-card-kicker">04 / MAIN AGENT PLUGIN</div>
+                <h3 data-i18n="s4Title">/factory-build</h3>
+                <p data-i18n="s4Desc">
+                  Single entry point that dispatches workers and returns a verified Factory Report.
+                </p>
+              </article>
+              <article class="panel-card">
+                <div class="panel-card-kicker">05 / TRIGGERS</div>
+                <h3 data-i18n="s5Title">On-Demand &amp; CI</h3>
+                <p data-i18n="s5Desc">
+                  Triggered via /factory-build or automated GitHub Actions Jidoka validation.
+                </p>
+              </article>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="cmd-bar">
-              <code id="cli-cmd">npx github:karimgamin2000-beep/agy-factory init --harness agy</code>
+            <!-- Harness Matrix (Screenshot 1 table style) -->
+            <div class="notice-banner">
+              <span data-i18n="noticeText">
+                Zero-dependency Node.js CLI compiles the core spec into native harness formats.
+              </span>
+              <div class="notice-tags">
+                <span class="mini-tag">npx github:karimgamin2000-beep/agy-factory init</span>
+              </div>
             </div>
 
-            <div class="preview-tabs">
-              <button type="button" class="chip active" data-tab="tree" data-i18n="tabTree">Generated Files</button>
-              <button type="button" class="chip" data-tab="policy">factory.policy.yaml</button>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thHarness">Harness</th>
+                    <th data-i18n="thOutput">Generated Artifacts</th>
+                    <th data-i18n="thIsolation">Isolation Mode</th>
+                    <th data-i18n="thStatus">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Antigravity (agy)</strong></td>
+                    <td class="mono">.agents/skills/, .agents/workers/, .agents/lines/</td>
+                    <td>Native Subagents + Read-Only Tools</td>
+                    <td><span class="badge-pass">Primary</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Claude Code</strong></td>
+                    <td class="mono">CLAUDE.md, .claude/commands/, .claude/agents/</td>
+                    <td>Subagent Markdown + Slash Command</td>
+                    <td><span class="badge-pass">Supported</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Codex</strong></td>
+                    <td class="mono">AGENTS.md, .codex/skills/</td>
+                    <td>Scoped Skills + Root Rules</td>
+                    <td><span class="badge-pass">Supported</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cursor</strong></td>
+                    <td class="mono">.cursor/rules/*.mdc</td>
+                    <td>Always-Apply MDC Rules</td>
+                    <td><span class="badge-pass">Supported</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 2: WORKERS & AGENTS (Screenshot 4 style) -->
+          <section id="view-agents" class="view-panel">
+            <div class="page-header">
+              <div>
+                <h1 data-i18n="agentsTitle">Workers &amp; Agents</h1>
+                <p class="page-subtitle" data-i18n="agentsSub">
+                  Each worker runs with explicit tool boundaries so inspectors can never mutate code silently.
+                </p>
+              </div>
             </div>
 
-            <div id="preview-output" class="code-box"></div>
-          </div>
-        </div>
-      </section>
-    </main>
+            <div class="split-viewer">
+              <div class="file-tree" id="worker-tree">
+                <button type="button" class="tree-btn active" data-worker="intake">intake.md</button>
+                <button type="button" class="tree-btn" data-worker="architect">architect.md</button>
+                <button type="button" class="tree-btn" data-worker="builder">builder.md</button>
+                <button type="button" class="tree-btn" data-worker="verifier">verifier.md</button>
+              </div>
+              <div class="spec-pane" id="worker-spec-pane"></div>
+            </div>
+          </section>
 
-    <footer class="container">
-      <span>agy-factory • MIT License • Non-commercial Open Source</span>
-      <a href="https://github.com/karimgamin2000-beep/agy-factory" target="_blank" rel="noopener noreferrer">
-        github.com/karimgamin2000-beep/agy-factory
-      </a>
-    </footer>
+          <!-- VIEW 3: BUILD LINE RUNS (Screenshot 5 style) -->
+          <section id="view-runs" class="view-panel">
+            <div class="page-header">
+              <div>
+                <h1 data-i18n="runsTitle">Build Line Runs</h1>
+                <p class="page-subtitle" data-i18n="runsSub">
+                  Traceability across every stage (brief → plan → code → test → deploy) with Jidoka gate outcomes.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thTask">Task / Pipeline Run</th>
+                    <th data-i18n="thStage">Stage</th>
+                    <th data-i18n="thTrigger">Trigger</th>
+                    <th data-i18n="thVerdict">Verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>#1 feat: initialize agy-factory v1</strong></td>
+                    <td class="mono">deploy</td>
+                    <td><span class="source-pill">/factory-build</span></td>
+                    <td><span class="badge-pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#2 fix(pages): split build &amp; deploy jobs</strong></td>
+                    <td class="mono">deploy</td>
+                    <td><span class="source-pill">GitHub Actions</span></td>
+                    <td><span class="badge-pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>CLI zero-dependency validation suite</strong></td>
+                    <td class="mono">test</td>
+                    <td><span class="source-pill">npm test</span></td>
+                    <td><span class="badge-pass">5/5 Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Jidoka read-only inspector enforcement</strong></td>
+                    <td class="mono">plan</td>
+                    <td><span class="source-pill">Slop Guard</span></td>
+                    <td><span class="badge-pass">Pass</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Speculative helper / unused dep check</strong></td>
+                    <td class="mono">code</td>
+                    <td><span class="source-pill">Slop Guard</span></td>
+                    <td><span class="badge-fail">Blocked (Demo)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 4: JIDOKA SCORERS (Screenshot 2 style) -->
+          <section id="view-scorers" class="view-panel">
+            <div class="page-header">
+              <div>
+                <h1 data-i18n="scorersTitle">Jidoka Scorers</h1>
+                <p class="page-subtitle" data-i18n="scorersSub">
+                  Automated read-only inspectors that halt the line on surplus code, unverified claims, or security risks.
+                </p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="thScorer">Inspector</th>
+                    <th data-i18n="thVerdict">Result</th>
+                    <th data-i18n="thScore">Score</th>
+                    <th data-i18n="thEvidence">Evidence</th>
+                    <th data-i18n="thMode">Mode</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>jidoka-slop-guard</strong></td>
+                    <td><span class="badge-pass">Pass</span></td>
+                    <td class="mono">1.0</td>
+                    <td>Minimal diff, zero dead code, 0 unused deps</td>
+                    <td><span class="mini-tag">read-only</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>jidoka-security-guard</strong></td>
+                    <td><span class="badge-pass">Pass</span></td>
+                    <td class="mono">1.0</td>
+                    <td>REVIEW.md risk-tiered + ShellPlan/Canary clean</td>
+                    <td><span class="mini-tag">read-only</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>cli-execution-proof</strong></td>
+                    <td><span class="badge-pass">Pass</span></td>
+                    <td class="mono">1.0</td>
+                    <td>5/5 node:test passing, 12 markdown files validated</td>
+                    <td><span class="mini-tag">verify-exec</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>slop-gate-example</strong></td>
+                    <td><span class="badge-fail">Fail</span></td>
+                    <td class="mono">0.4</td>
+                    <td>Some surplus tests / unwired helper detected</td>
+                    <td><span class="mini-tag">stop-line</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- VIEW 5: FACTORY DEFINITION (Screenshot 3 style) -->
+          <section id="view-definition" class="view-panel">
+            <div class="page-header">
+              <div>
+                <h1 data-i18n="defTitle">Factory definition</h1>
+                <p class="page-subtitle" data-i18n="defSub">
+                  Declarative YAML &amp; Markdown definitions versioned right inside your repository.
+                </p>
+              </div>
+            </div>
+
+            <div class="split-viewer">
+              <div class="file-tree" id="def-tree">
+                <button type="button" class="tree-btn active" data-def="policy">factory.policy.yaml</button>
+                <button type="button" class="tree-btn" data-def="review">REVIEW.md</button>
+                <button type="button" class="tree-btn" data-def="buildLine">build-line.md</button>
+                <button type="button" class="tree-btn" data-def="plugin">factory-build.md</button>
+              </div>
+              <div class="spec-pane">
+                <div id="def-code" class="code-block"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 6: CONFIGURATOR -->
+          <section id="view-configurator" class="view-panel">
+            <div class="page-header">
+              <div>
+                <h1 data-i18n="cfgTitle">Interactive Factory Configurator</h1>
+                <p class="page-subtitle" data-i18n="cfgSub">
+                  Select your target harnesses and Jidoka policies to generate your CLI command and config.
+                </p>
+              </div>
+            </div>
+
+            <div class="config-grid">
+              <div class="panel-card">
+                <h3 style="margin-bottom: 12px" data-i18n="cfgHarnessLabel">Target Harness(es)</h3>
+                <div class="chip-row" id="harness-chips">
+                  <button type="button" class="chip active" data-harness="agy">Antigravity (agy)</button>
+                  <button type="button" class="chip" data-harness="claude">Claude Code</button>
+                  <button type="button" class="chip" data-harness="codex">Codex</button>
+                  <button type="button" class="chip" data-harness="cursor">Cursor</button>
+                </div>
+
+                <h3 style="margin-bottom: 12px" data-i18n="cfgPoliciesLabel">Jidoka &amp; Security Policies</h3>
+                <label class="toggle-item">
+                  <span data-i18n="optSlop">Minimal diffs &amp; zero dead code (Slop Guard)</span>
+                  <input type="checkbox" id="opt-slop" checked disabled />
+                </label>
+                <label class="toggle-item">
+                  <span data-i18n="optSecurity">REVIEW.md + ShellPlan/Canary security module</span>
+                  <input type="checkbox" id="opt-security" checked />
+                </label>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px">
+                  <button id="btn-download-policy" class="btn btn-solid" type="button" data-i18n="btnDownload">
+                    Download factory.policy.yaml
+                  </button>
+                  <button id="btn-copy-cmd" class="btn" type="button" data-i18n="btnCopy">
+                    Copy CLI Command
+                  </button>
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="cmd-box">
+                  <code id="cli-cmd">npx github:karimgamin2000-beep/agy-factory init --harness agy</code>
+                </div>
+                <div class="chip-row" style="margin-bottom: 10px">
+                  <button type="button" class="chip active" data-tab="tree" data-i18n="tabTree">
+                    Generated Files
+                  </button>
+                  <button type="button" class="chip" data-tab="policy">factory.policy.yaml</button>
+                </div>
+                <div id="preview-output" class="code-block"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
 
     <script src="./app.js"></script>
   </body>
