@@ -10,7 +10,7 @@ Usage:
   agy-factory --help               Show this help
 
 Options (init):
-  --harness <list>   Target harness: ${SUPPORTED_HARNESSES.join(', ')}, all (default: agy)
+  --harness <list>   Target harness: agent (universal), ${SUPPORTED_HARNESSES.join(', ')}, all (default: agy)
   --target <dir>     Target directory (default: .)
   --no-security      Disable ShellPlan/Canary security module in policy
   --force            Overwrite existing files

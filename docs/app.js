@@ -3,57 +3,29 @@ const I18N = {
     skipLink: 'Skip to main content',
     navBuildLine: 'Build Line',
     navArchitecture: 'Architecture',
-    navHarnesses: 'Harnesses',
     navDocs: 'Docs',
     heroTitle: 'SOFTWARE FACTORY\nWITHOUT AI SLOP.',
     heroLead:
-      'Open-source & harness-agnostic. Built for Google Antigravity (agy), Claude Code, Codex, and Cursor.',
-    ctaStart: 'GET STARTED',
+      'Open-source, zero-dependency kit that installs directly into any AI coding agent.',
+    ctaStart: 'INSTALL NOW',
     ctaDocs: 'READ DOCS',
     btnCopyShort: 'Copy',
     btnCopied: 'Copied',
-    lineTitle: 'Deterministic 5-Stage Build Line',
+    lineTitle: '5-Stage Build Line',
     lineSub:
-      'Every /factory-build run moves through five explicit stages. Select any stage to inspect its worker, context boundary, and Jidoka stop condition.',
-    archTitle: 'Isolated Workers & Read-Only Jidoka Gates',
+      'Every /factory-build run moves sequentially through five isolated stages with a read-only Jidoka gate at the end.',
+    archTitle: 'Workers & Read-Only Gates',
     archSub:
-      'Separation of duties prevents context bloat and silent regressions: workers build inside scoped windows, while inspectors only audit and halt the line.',
-    workersHeading: 'Workers (Scoped Write)',
-    workerIntake:
-      'Turns raw user intent into a tight, unambiguous scope and acceptance criteria before any code is touched.',
-    workerArchitect:
-      'Maps affected files, minimal diff boundaries, and test strategy without generating implementation bloat.',
-    workerBuilder:
-      'Implements strictly what the plan specifies. Forbidden from adding unused dependencies or speculative abstractions.',
-    workerVerifier:
-      'Runs tests, checks runtime behavior, and attaches concrete execution proof to the Factory Report.',
-    inspectorsHeading: 'Read-Only Gates & Security',
-    inspSlop:
-      'Read-only gate that halts the line on dead code, unused imports/deps, oversized diffs, or unverified claims.',
-    inspSec:
-      'Enforces REVIEW.md risk tiers (low / medium / high) and flags raw shell concatenation or leaked secrets.',
-    inspCanary:
-      'Enabled by default in factory.policy.yaml for typed action plans and ZDR leak detection (toggleable with --no-security).',
-    harnessTitle: 'Native for Antigravity, Portable Everywhere',
-    harnessSub:
-      'One declarative core compiled into native agent formats across IDEs and CLI harnesses.',
-    thHarness: 'Harness',
-    thFlag: 'CLI Flag',
-    thArtifacts: 'Generated Artifacts',
-    thSupport: 'Role',
-    rolePrimary: 'Primary',
-    roleSupported: 'Supported',
-    qsTitle: 'Quickstart in Any Repository',
-    qsSub:
-      'Pick your target harness and policy options to get the exact npx command and resulting factory.policy.yaml.',
-    lblHarness: 'Target harness',
-    lblOptions: 'CLI options',
-    optSecurity: 'Include ShellPlan & Canary security module (default)',
-    optForce: 'Overwrite existing files (--force)',
-    btnCopyCmd: 'Copy',
-    validateHint: 'Then verify Jidoka gates:',
-    yamlGenerated: 'Generated policy',
-    footerTagline: 'Open-source, non-commercial software factory kit (MIT)',
+      'Workers operate in isolated context windows. Inspectors stay strictly read-only and stop the line on bloat or missing proof.',
+    workerIntake: 'Turns raw intent into tight scope and acceptance criteria.',
+    workerArchitect: 'Maps minimal diff boundaries and test strategy before coding.',
+    workerBuilder: 'Implements strictly what is planned. Zero unused deps or dead code.',
+    workerVerifier: 'Runs tests and attaches real execution proof to the report.',
+    inspSlop: 'Read-only gate halting the line on bloat, dead code, or unverified claims.',
+    inspSec: 'Read-only gate enforcing REVIEW.md risk tiers and ShellPlan/Canary rules.',
+    ctaBannerTitle: 'Ready to build without AI Slop?',
+    ctaBannerBtn: 'START BUILDING',
+    footerTagline: 'Open-source, non-commercial (MIT)',
     metaWorker: 'Worker / Gate',
     metaContext: 'Context Boundary',
     metaStop: 'Stop-the-Line Condition',
@@ -62,57 +34,29 @@ const I18N = {
     skipLink: 'Aller au contenu principal',
     navBuildLine: 'Build Line',
     navArchitecture: 'Architecture',
-    navHarnesses: 'Harnais',
     navDocs: 'Docs',
     heroTitle: 'USINE LOGICIELLE IA\nSANS AI SLOP.',
     heroLead:
-      'Open-source & multi-harnais. Conçue pour Google Antigravity (agy), Claude Code, Codex et Cursor.',
-    ctaStart: 'DÉMARRER',
+      'Kit open-source sans dépendance qui s’installe directement dans n’importe quel agent de code.',
+    ctaStart: 'INSTALLER',
     ctaDocs: 'LIRE LA DOC',
     btnCopyShort: 'Copier',
     btnCopied: 'Copié',
     lineTitle: 'Pipeline Build Line en 5 étapes',
     lineSub:
-      'Chaque exécution de /factory-build suit cinq étapes déterministes. Cliquez sur une étape pour voir son worker, son périmètre et sa condition d’arrêt.',
-    archTitle: 'Workers isolés & Portes Jidoka read-only',
+      'Chaque exécution de /factory-build suit cinq étapes isolées avec une porte Jidoka en lecture seule à la fin.',
+    archTitle: 'Workers & Portes Read-Only',
     archSub:
-      'La séparation des rôles évite le bloat et les régressions silencieuses : les workers codent dans des contextes bornés, les inspecteurs auditent et arrêtent la ligne.',
-    workersHeading: 'Workers (Écriture bornée)',
-    workerIntake:
-      'Transforme la demande brute en périmètre clair et critères d’acceptation précis avant de toucher au code.',
-    workerArchitect:
-      'Cartographie les fichiers impactés, les diffs minimaux et la stratégie de test sans générer de sur-ingénierie.',
-    workerBuilder:
-      'Implémente strictement le plan validé. Interdiction d’ajouter des dépendances inutiles ou des abstractions spéculatives.',
-    workerVerifier:
-      'Exécute les tests, vérifie le comportement réel et joint la preuve d’exécution au Factory Report.',
-    inspectorsHeading: 'Portes Read-Only & Sécurité',
-    inspSlop:
-      'Porte en lecture seule qui arrête la ligne en cas de code mort, imports inutilisés, diffs excessifs ou preuves manquantes.',
-    inspSec:
-      'Applique les niveaux de risque REVIEW.md (low / medium / high) et bloque les concaténations shell ou fuites de secrets.',
-    inspCanary:
-      'Activé par défaut dans factory.policy.yaml pour les plans typés et la détection ZDR (désactivable via --no-security).',
-    harnessTitle: 'Natif pour Antigravity, portable partout',
-    harnessSub:
-      'Un cœur déclaratif compilé vers les formats natifs de chaque agent pour garder un workflow cohérent.',
-    thHarness: 'Harnais',
-    thFlag: 'Option CLI',
-    thArtifacts: 'Fichiers générés',
-    thSupport: 'Statut',
-    rolePrimary: 'Principal',
-    roleSupported: 'Supporté',
-    qsTitle: 'Démarrage rapide dans tout dépôt',
-    qsSub:
-      'Choisissez votre harnais et vos options pour obtenir la commande npx exacte et le fichier factory.policy.yaml associé.',
-    lblHarness: 'Harnais cible',
-    lblOptions: 'Options CLI',
-    optSecurity: 'Inclure le module sécurité ShellPlan & Canary (défaut)',
-    optForce: 'Écraser les fichiers existants (--force)',
-    btnCopyCmd: 'Copier',
-    validateHint: 'Puis validez les portes Jidoka :',
-    yamlGenerated: 'Policy générée',
-    footerTagline: 'Kit d’usine logicielle open-source et non commercial (MIT)',
+      'Les workers travaillent dans des contextes isolés. Les inspecteurs restent en lecture seule et arrêtent la ligne en cas de bloat.',
+    workerIntake: 'Transforme la demande en périmètre clair et critères d’acceptation.',
+    workerArchitect: 'Cartographie les diffs minimaux et les tests avant de coder.',
+    workerBuilder: 'Implémente strictement le plan. Zéro dépendance inutile ni code mort.',
+    workerVerifier: 'Exécute les tests et joint la preuve réelle au rapport.',
+    inspSlop: 'Porte read-only qui stoppe la ligne sur bloat, code mort ou preuve absente.',
+    inspSec: 'Porte read-only appliquant REVIEW.md et les règles ShellPlan/Canary.',
+    ctaBannerTitle: 'Prêt à construire sans AI Slop ?',
+    ctaBannerBtn: 'COMMENCER',
+    footerTagline: 'Open-source, non commercial (MIT)',
     metaWorker: 'Worker / Porte',
     metaContext: 'Périmètre de contexte',
     metaStop: 'Condition d’arrêt Jidoka',
@@ -120,21 +64,19 @@ const I18N = {
 };
 
 const TERMINAL_VIEWS = {
-  init: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agy
+  init: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
 
-<span class="t-muted">agy-factory initialized for: agy</span>
-<span class="t-muted">Written (11):</span>
-  <span class="t-add">+</span> factory.policy.yaml
+<span class="t-muted">agy-factory initialized for: agy, claude, codex, cursor</span>
+<span class="t-muted">Written:</span>
   <span class="t-add">+</span> AGENTS.md
   <span class="t-add">+</span> REVIEW.md
-  <span class="t-add">+</span> .agent/skills/factory-build/SKILL.md
-  <span class="t-add">+</span> .agent/workers/{intake,architect,builder,verifier}.md
-  <span class="t-add">+</span> .agent/inspectors/{jidoka-slop-guard,jidoka-security-guard}.md`,
+  <span class="t-add">+</span> .agents/skills/factory-build/SKILL.md
+  <span class="t-add">+</span> .agents/skills/{intake,architect,builder,verifier}/SKILL.md
+  <span class="t-add">+</span> .agents/skills/{jidoka-slop-guard,jidoka-security-guard}/SKILL.md`,
   validate: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate
 
-<span class="t-muted">Checking factory.policy.yaml ...</span> <span class="t-ok">OK</span>
 <span class="t-muted">Checking Jidoka read-only boundaries ...</span> <span class="t-ok">OK</span>
-<span class="t-muted">Checking ShellPlan/Canary policy ...</span> <span class="t-ok">ENABLED</span>
+<span class="t-muted">Checking ShellPlan/Canary guardrails ...</span> <span class="t-ok">ENABLED</span>
 
 <span class="t-ok">Validation PASSED (10 markdown files checked).</span>`,
   build: `<span class="t-prompt">&gt;</span> /factory-build "Add rate limiting to /api/auth"
@@ -231,7 +173,6 @@ const STAGES = {
 
 let currentLang = 'en';
 let currentStage = 'brief';
-let currentHarness = 'agy';
 let currentTerm = 'init';
 
 function applyI18n(lang) {
@@ -243,6 +184,8 @@ function applyI18n(lang) {
     if (!dict[key]) return;
     if (key === 'heroTitle') {
       el.innerHTML = dict[key].replace('\n', '<br />');
+    } else if (el.querySelector('span')) {
+      el.querySelector('span').textContent = dict[key];
     } else {
       el.textContent = dict[key];
     }
@@ -289,48 +232,6 @@ function renderStageDetail() {
       </div>
     </div>
   `;
-}
-
-function updateQuickstart() {
-  const secEl = document.getElementById('opt-security');
-  const forceEl = document.getElementById('opt-force');
-  const cliEl = document.getElementById('cli-output');
-  const yamlEl = document.querySelector('#yaml-output code');
-  if (!secEl || !forceEl || !cliEl || !yamlEl) return;
-
-  const security = secEl.checked;
-  const force = forceEl.checked;
-
-  const parts = ['npx github:karimgamin2000-beep/agy-factory init', `--harness ${currentHarness}`];
-  if (!security) parts.push('--no-security');
-  if (force) parts.push('--force');
-
-  cliEl.textContent = parts.join(' ');
-
-  const harnesses =
-    currentHarness === 'all' ? ['agy', 'claude', 'codex', 'cursor'] : [currentHarness];
-  const primary = harnesses.includes('agy') ? 'agy' : harnesses[0];
-
-  yamlEl.innerHTML = `<span class="y-key">version</span>: <span class="y-num">1</span>
-<span class="y-key">mantra</span>: <span class="y-str">"Build a software factory that doesn't produce AI Slop"</span>
-<span class="y-key">primary_harness</span>: <span class="y-str">${primary}</span>
-<span class="y-key">supported_harnesses</span>:
-${harnesses.map((h) => `  - <span class="y-str">${h}</span>`).join('\n')}
-
-<span class="y-key">anti_slop</span>:
-  <span class="y-key">minimal_diffs</span>: <span class="y-bool">true</span>
-  <span class="y-key">forbid_dead_code</span>: <span class="y-bool">true</span>
-  <span class="y-key">forbid_unused_dependencies</span>: <span class="y-bool">true</span>
-  <span class="y-key">require_execution_proof</span>: <span class="y-bool">true</span>
-
-<span class="y-key">jidoka</span>:
-  <span class="y-key">enforce_read_only_inspectors</span>: <span class="y-bool">true</span>
-  <span class="y-key">stop_line_on_failure</span>: <span class="y-bool">true</span>
-  <span class="y-key">risk_tiered_review</span>: <span class="y-bool">true</span>
-
-<span class="y-key">security</span>:
-  <span class="y-key">shellplan_canary</span>:
-    <span class="y-key">enabled</span>: <span class="y-bool">${security ? 'true' : 'false'}</span>`;
 }
 
 async function copyText(text, btn, labelSelector) {
@@ -402,21 +303,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  document.querySelectorAll('#harness-chips .chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      currentHarness = chip.dataset.val;
-      document.querySelectorAll('#harness-chips .chip').forEach((c) => {
-        c.classList.toggle('active', c === chip);
-      });
-      updateQuickstart();
-    });
-  });
-
-  const optSecurity = document.getElementById('opt-security');
-  const optForce = document.getElementById('opt-force');
-  if (optSecurity) optSecurity.addEventListener('change', updateQuickstart);
-  if (optForce) optForce.addEventListener('change', updateQuickstart);
-
   const heroCopyBtn = document.getElementById('hero-copy-btn');
   if (heroCopyBtn) {
     heroCopyBtn.addEventListener('click', () => {
@@ -424,16 +310,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  const cliCopyBtn = document.getElementById('cli-copy-btn');
-  if (cliCopyBtn) {
-    cliCopyBtn.addEventListener('click', () => {
-      const cmd = document.getElementById('cli-output').textContent;
-      copyText(cmd, cliCopyBtn, 'span');
+  const heroCtaCopy = document.getElementById('hero-cta-copy');
+  if (heroCtaCopy) {
+    heroCtaCopy.addEventListener('click', () => {
+      copyText(heroCtaCopy.dataset.copy, heroCtaCopy);
     });
   }
 
   renderTerminal();
   applyI18n('en');
-  updateQuickstart();
   setupScrollReveal();
 });

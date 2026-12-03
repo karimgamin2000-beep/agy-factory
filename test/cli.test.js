@@ -78,3 +78,17 @@ test('validator rejects Jidoka inspector without read-only mode', () => {
     assert.ok(val.errors.some((e) => e.includes('mode: read-only')));
   });
 });
+
+test('init --harness agent installs universal multi-agent factory setup', () => {
+  withTempDir((dir) => {
+    const res = generateFactory(dir, { harness: 'agent', security: true });
+    assert.deepEqual(res.harnesses, ['agy', 'claude', 'codex', 'cursor']);
+    assert.ok(fs.existsSync(path.join(dir, 'AGENTS.md')));
+    assert.ok(fs.existsSync(path.join(dir, '.agents/skills/factory-build/SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dir, '.claude/commands/factory-build.md')));
+    assert.ok(fs.existsSync(path.join(dir, '.cursor/rules/agy-factory.mdc')));
+
+    const val = validateFactory(dir);
+    assert.equal(val.ok, true);
+  });
+});

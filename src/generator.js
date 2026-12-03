@@ -71,7 +71,7 @@ function buildAgentsMd(options) {
 }
 
 export function resolveHarnesses(harnessArg) {
-  if (!harnessArg || harnessArg === 'all') {
+  if (!harnessArg || harnessArg === 'all' || harnessArg === 'agent') {
     return [...SUPPORTED_HARNESSES];
   }
   const requested = harnessArg
