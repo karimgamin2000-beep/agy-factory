@@ -12,9 +12,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600&family=Public+Sans:wght@400;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="stylesheet" href="./styles.css?v=6" />
   </head>
   <body>
@@ -139,7 +147,15 @@
                 </div>
                 <span class="terminal-tag">Node.js &ge; 18 · MIT</span>
               </div>
-              <pre class="terminal-body" id="hero-terminal-body"><code></code></pre>
+              <pre class="terminal-body" id="hero-terminal-body"><code><span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
+
+<span class="t-muted">agy-factory initialized for: agy, claude, codex, cursor</span>
+<span class="t-muted">Written:</span>
+  <span class="t-add">+</span> AGENTS.md
+  <span class="t-add">+</span> REVIEW.md
+  <span class="t-add">+</span> .agents/skills/factory-build/SKILL.md
+  <span class="t-add">+</span> .agents/skills/{intake,architect,builder,verifier}/SKILL.md
+  <span class="t-add">+</span> .agents/skills/{jidoka-slop-guard,jidoka-security-guard}/SKILL.md</code></pre>
             </div>
           </div>
         </div>
@@ -183,7 +199,26 @@
             </button>
           </div>
 
-          <div class="stage-detail" id="stage-detail" role="tabpanel"></div>
+          <div class="stage-detail" id="stage-detail" role="tabpanel">
+            <div>
+              <h3>01 · Brief: Scope before code</h3>
+              <p>The intake worker distills the request into concrete requirements, explicit non-goals, and verifiable acceptance checks.</p>
+            </div>
+            <div class="stage-meta">
+              <div class="meta-item">
+                <span class="meta-label">Worker / Gate</span>
+                <span class="meta-value">intake (core/workers/intake.md)</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Context Boundary</span>
+                <span class="meta-value">Isolated window · Read-only repo scan</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Stop-the-Line Condition</span>
+                <span class="meta-value">Ambiguous requirements or missing acceptance criteria.</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -270,6 +305,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=6"></script>
+    <script src="./app.js?v=6" defer></script>
   </body>
 </html>
