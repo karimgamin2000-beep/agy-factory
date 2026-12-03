@@ -18,7 +18,7 @@ const I18N = {
     archTitle: 'Isolated Workers & Read-Only Jidoka Gates',
     archSub:
       'Separation of duties prevents context bloat and silent regressions: workers build inside scoped windows, while inspectors only audit and halt the line.',
-    workersHeading: '4 Isolated Workers',
+    workersHeading: 'Workers (Scoped Write)',
     workerIntake:
       'Turns raw user intent into a tight, unambiguous scope and acceptance criteria before any code is touched.',
     workerArchitect:
@@ -77,7 +77,7 @@ const I18N = {
     archTitle: 'Workers isolés & Portes Jidoka read-only',
     archSub:
       'La séparation des rôles évite le bloat et les régressions silencieuses : les workers codent dans des contextes bornés, les inspecteurs auditent et arrêtent la ligne.',
-    workersHeading: '4 Workers isolés',
+    workersHeading: 'Workers (Écriture bornée)',
     workerIntake:
       'Transforme la demande brute en périmètre clair et critères d’acceptation précis avant de toucher au code.',
     workerArchitect:
@@ -117,6 +117,33 @@ const I18N = {
     metaContext: 'Périmètre de contexte',
     metaStop: 'Condition d’arrêt Jidoka',
   },
+};
+
+const TERMINAL_VIEWS = {
+  init: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agy
+
+<span class="t-muted">agy-factory initialized for: agy</span>
+<span class="t-muted">Written (11):</span>
+  <span class="t-add">+</span> factory.policy.yaml
+  <span class="t-add">+</span> AGENTS.md
+  <span class="t-add">+</span> REVIEW.md
+  <span class="t-add">+</span> .agent/skills/factory-build/SKILL.md
+  <span class="t-add">+</span> .agent/workers/{intake,architect,builder,verifier}.md
+  <span class="t-add">+</span> .agent/inspectors/{jidoka-slop-guard,jidoka-security-guard}.md`,
+  validate: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate
+
+<span class="t-muted">Checking factory.policy.yaml ...</span> <span class="t-ok">OK</span>
+<span class="t-muted">Checking Jidoka read-only boundaries ...</span> <span class="t-ok">OK</span>
+<span class="t-muted">Checking ShellPlan/Canary policy ...</span> <span class="t-ok">ENABLED</span>
+
+<span class="t-ok">Validation PASSED (10 markdown files checked).</span>`,
+  build: `<span class="t-prompt">&gt;</span> /factory-build "Add rate limiting to /api/auth"
+
+<span class="t-muted">[01 brief]</span>     intake    <span class="t-ok">PASS</span> · scope &amp; criteria locked
+<span class="t-muted">[02 plan]</span>      architect <span class="t-ok">PASS</span> · 2 files, 0 new deps
+<span class="t-muted">[03 code]</span>      builder   <span class="t-ok">PASS</span> · +38 / -4 lines
+<span class="t-muted">[04 test]</span>      verifier  <span class="t-ok">PASS</span> · 12/12 tests green
+<span class="t-muted">[05 deploy]</span>    jidoka    <span class="t-ok">PASS</span> · slop=0, security=low-risk`,
 };
 
 const STAGES = {
@@ -205,6 +232,7 @@ const STAGES = {
 let currentLang = 'en';
 let currentStage = 'brief';
 let currentHarness = 'agy';
+let currentTerm = 'init';
 
 function applyI18n(lang) {
   currentLang = lang;
@@ -227,6 +255,12 @@ function applyI18n(lang) {
   if (document.getElementById('stage-detail')) {
     renderStageDetail();
   }
+}
+
+function renderTerminal() {
+  const el = document.querySelector('#hero-terminal-body code');
+  if (!el) return;
+  el.innerHTML = TERMINAL_VIEWS[currentTerm];
 }
 
 function renderStageDetail() {
@@ -277,26 +311,26 @@ function updateQuickstart() {
     currentHarness === 'all' ? ['agy', 'claude', 'codex', 'cursor'] : [currentHarness];
   const primary = harnesses.includes('agy') ? 'agy' : harnesses[0];
 
-  yamlEl.textContent = `version: 1
-mantra: "Build a software factory that doesn't produce AI Slop"
-primary_harness: ${primary}
-supported_harnesses:
-${harnesses.map((h) => `  - ${h}`).join('\n')}
+  yamlEl.innerHTML = `<span class="y-key">version</span>: <span class="y-num">1</span>
+<span class="y-key">mantra</span>: <span class="y-str">"Build a software factory that doesn't produce AI Slop"</span>
+<span class="y-key">primary_harness</span>: <span class="y-str">${primary}</span>
+<span class="y-key">supported_harnesses</span>:
+${harnesses.map((h) => `  - <span class="y-str">${h}</span>`).join('\n')}
 
-anti_slop:
-  minimal_diffs: true
-  forbid_dead_code: true
-  forbid_unused_dependencies: true
-  require_execution_proof: true
+<span class="y-key">anti_slop</span>:
+  <span class="y-key">minimal_diffs</span>: <span class="y-bool">true</span>
+  <span class="y-key">forbid_dead_code</span>: <span class="y-bool">true</span>
+  <span class="y-key">forbid_unused_dependencies</span>: <span class="y-bool">true</span>
+  <span class="y-key">require_execution_proof</span>: <span class="y-bool">true</span>
 
-jidoka:
-  enforce_read_only_inspectors: true
-  stop_line_on_failure: true
-  risk_tiered_review: true
+<span class="y-key">jidoka</span>:
+  <span class="y-key">enforce_read_only_inspectors</span>: <span class="y-bool">true</span>
+  <span class="y-key">stop_line_on_failure</span>: <span class="y-bool">true</span>
+  <span class="y-key">risk_tiered_review</span>: <span class="y-bool">true</span>
 
-security:
-  shellplan_canary:
-    enabled: ${security ? 'true' : 'false'}`;
+<span class="y-key">security</span>:
+  <span class="y-key">shellplan_canary</span>:
+    <span class="y-key">enabled</span>: <span class="y-bool">${security ? 'true' : 'false'}</span>`;
 }
 
 async function copyText(text, btn, labelSelector) {
@@ -314,9 +348,46 @@ async function copyText(text, btn, labelSelector) {
   }
 }
 
+function setupScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+  els.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.92) {
+      el.classList.add('is-hidden');
+    }
+  });
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('is-hidden');
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  els.forEach((el) => io.observe(el));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.lang-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyI18n(btn.dataset.lang));
+  });
+
+  document.querySelectorAll('.term-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      currentTerm = tab.dataset.term;
+      document.querySelectorAll('.term-tab').forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      renderTerminal();
+    });
   });
 
   document.querySelectorAll('.stage-step').forEach((btn) => {
@@ -361,6 +432,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  renderTerminal();
   applyI18n('en');
   updateQuickstart();
+  setupScrollReveal();
 });
