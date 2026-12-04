@@ -29,6 +29,7 @@ test('init generates Antigravity (agy) native files with read-only Jidoka inspec
     assert.ok(fs.existsSync(path.join(dir, 'REVIEW.md')));
     assert.ok(fs.existsSync(path.join(dir, 'factory.policy.yaml')));
     assert.ok(fs.existsSync(path.join(dir, '.agents/skills/factory-build/SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dir, '.agents/skills/factory-retro/SKILL.md')));
     assert.ok(fs.existsSync(path.join(dir, '.agents/skills/jidoka-slop-guard/SKILL.md')));
     assert.ok(fs.existsSync(path.join(dir, '.agents/skills/jidoka-security-guard/SKILL.md')));
     assert.ok(fs.existsSync(path.join(dir, '.agents/workers/intake.md')));
@@ -44,7 +45,9 @@ test('init --harness all generates agy, claude, codex, and cursor configs', () =
     assert.deepEqual(res.harnesses, ['agy', 'claude', 'codex', 'cursor']);
     assert.ok(fs.existsSync(path.join(dir, 'CLAUDE.md')));
     assert.ok(fs.existsSync(path.join(dir, '.claude/commands/factory-build.md')));
+    assert.ok(fs.existsSync(path.join(dir, '.claude/commands/factory-retro.md')));
     assert.ok(fs.existsSync(path.join(dir, '.codex/skills/factory-build/SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dir, '.codex/skills/factory-retro/SKILL.md')));
     assert.ok(fs.existsSync(path.join(dir, '.cursor/rules/agy-factory.mdc')));
 
     const val = validateFactory(dir);

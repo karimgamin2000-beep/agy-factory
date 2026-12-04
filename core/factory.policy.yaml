@@ -12,13 +12,36 @@ supported_harnesses:
 
 anti_slop:
   minimal_diffs: true
+  forbid_emojis: true
   forbid_dead_code: true
   forbid_unused_dependencies: true
   require_execution_proof: true
+  max_function_lines: 30
+  max_file_lines: 200
+
+factory_boundary:
+  protect_factory_files_during_build: true
+  protected_paths:
+    - AGENTS.md
+    - CLAUDE.md
+    - REVIEW.md
+    - factory.policy.yaml
+    - .agents/
+    - .claude/
+    - .codex/
+    - .cursor/
+
+git_workflow:
+  branch_prefix_feat: "feat/factory-"
+  branch_prefix_fix: "fix/factory-"
+  forbid_direct_main_commit: true
+  forbid_auto_merge: true
 
 jidoka:
   enforce_read_only_inspectors: true
   stop_line_on_failure: true
+  max_builder_retries: 5
+  max_review_cycles: 2
   risk_tiered_review: true # Uses REVIEW.md
 
 security:

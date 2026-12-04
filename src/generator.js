@@ -23,13 +23,36 @@ ${harnessList}
 
 anti_slop:
   minimal_diffs: true
+  forbid_emojis: true
   forbid_dead_code: true
   forbid_unused_dependencies: true
   require_execution_proof: true
+  max_function_lines: 30
+  max_file_lines: 200
+
+factory_boundary:
+  protect_factory_files_during_build: true
+  protected_paths:
+    - AGENTS.md
+    - CLAUDE.md
+    - REVIEW.md
+    - factory.policy.yaml
+    - .agents/
+    - .claude/
+    - .codex/
+    - .cursor/
+
+git_workflow:
+  branch_prefix_feat: "feat/factory-"
+  branch_prefix_fix: "fix/factory-"
+  forbid_direct_main_commit: true
+  forbid_auto_merge: true
 
 jidoka:
   enforce_read_only_inspectors: true
   stop_line_on_failure: true
+  max_builder_retries: 5
+  max_review_cycles: 2
   risk_tiered_review: true
 
 security:
@@ -55,18 +78,25 @@ function buildAgentsMd(options) {
 
 > Mantra: **Build a software factory that doesn't produce AI Slop.**
 
+## Immutable Rules (Never Relaxed by Agents or \`/factory-retro\`)
+1. **Zero emojis**: Never use emojis in code, comments, commit messages, PRs, or docs.
+2. **Minimal code**: Shortest correct, readable diff. Indicative limits: <= 30 lines/function, <= 200 lines/file. Delete rather than add.
+3. **Minimal comments**: Explain *why*, never *what*, and only when non-obvious.
+4. **Factory vs Product**: Never modify factory files (\`AGENTS.md\`, \`CLAUDE.md\`, \`REVIEW.md\`, \`factory.policy.yaml\`, \`.agents/\`, \`.claude/\`, \`.codex/\`, \`.cursor/\`) during \`/factory-build\`.
+5. **No code without an approved plan**: \`worker-architect\` must write \`.factory-plan.md\` first.
+
 ## 5-Step Architecture Blueprint
 1. **Workers**: \`intake\` (brief), \`architect\` (plan), \`builder\` (code), \`verifier\` (test & deploy).
 2. **Factory Lines**: \`build-line\` (\`brief -> plan -> code -> test -> deploy\`).
 3. **Jidoka Inspectors (Read-Only)**: \`jidoka-slop-guard\`${options.security ? ' & `jidoka-security-guard`' : ''}.
-4. **Main Agent Plugin**: \`/factory-build\` on-demand trigger.
+4. **Main Agent Plugins**: \`/factory-build\` (deliver feature/fix) and \`/factory-retro\` (audit & improve factory).
 5. **Policy & Review**: \`factory.policy.yaml\` and \`REVIEW.md\`.
 
-## Non-Negotiable Rules
-- **Minimal diffs**: Touch only what is required by the approved plan.
-- **Zero dead code / zero unused dependencies**: Clean up everything you don't wire up.
-- **Execution proof**: Never report done without running real tests/build commands.
-- **Stop the line (Jidoka)**: If an inspector flags a defect, halt and fix before advancing.
+## Git & Delivery Rules
+- Work on \`feat/factory-<slug>\` or \`fix/factory-<slug>\`; never commit directly to \`main\` unless explicitly asked.
+- Use Conventional Commits (\`feat:\`, \`fix:\`, \`chore:\`). Never use \`--force\` on \`main\` or \`--no-verify\`.
+- Execution proof required: never report done without running real tests, lint, and build commands.
+- Stop the line (Jidoka): if an inspector flags a defect, halt and fix before advancing.
 `;
 }
 

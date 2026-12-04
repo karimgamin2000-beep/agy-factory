@@ -16,6 +16,12 @@ export function generateAgyFiles(coreDir, options) {
     `${pluginBody.trim()}\n\n---\n\n## Antigravity (\`agy\`) Orchestration Notes\n- Dispatch \`worker-intake\`, \`worker-architect\`, \`worker-builder\`, and \`worker-verifier\` as isolated subagents.\n- Enforce **read-only** toolsets on \`jidoka-slop-guard\`${options.security ? ' and `jidoka-security-guard`' : ''}.\n- Use \`/learn\` after any friction to refine worker/inspector markdown files.\n\n${buildLineBody.trim()}\n`
   );
 
+  // 1b. Retro plugin skill: .agents/skills/factory-retro/SKILL.md
+  files.set(
+    '.agents/skills/factory-retro/SKILL.md',
+    readCore(coreDir, 'plugins/factory-retro.md')
+  );
+
   // 2. Jidoka Inspectors as read-only skills
   files.set(
     '.agents/skills/jidoka-slop-guard/SKILL.md',

@@ -1,6 +1,6 @@
 ---
 name: jidoka-slop-guard
-role: Anti-Slop & Minimal-Diff Jidoka Inspector
+role: Anti-Slop, Minimalism & Boundary Jidoka Inspector
 mode: read-only
 tools_allowed:
   - read_file
@@ -17,11 +17,12 @@ tools_forbidden:
 > **Jidoka principle:** Stop the factory line immediately when a defect is detected. Never silently patch over slop.
 
 ## Inspection Checklist
-1. **Minimal Diffs**: Are all changes strictly scoped to the approved Plan Artifact? Flag unrelated edits or opportunistic refactors.
-2. **Zero Dead Code**: Are there unused variables, unreachable branches, orphan files, or commented-out blocks?
-3. **Zero Unused Dependencies**: Did `package.json` / `requirements.txt` / lockfiles gain any package not actively imported and justified?
-4. **No Unwired Placeholders**: Flag `TODO`, `FIXME`, stub functions, or hardcoded mock data pretending to be production logic.
-5. **Execution Proof**: Did `worker-verifier` provide real command output and exit codes for tests/build?
+1. **Plan Alignment**: Are all changes strictly scoped to `.factory-plan.md`? Were all Acceptance Criteria (`AC`) and Mandatory Tests (`T1..`) met?
+2. **Factory Boundary**: Confirm zero factory files (`AGENTS.md`, `CLAUDE.md`, `REVIEW.md`, `factory.policy.yaml`, `.agents/`, `.claude/`, `.codex/`, `.cursor/`) were modified during `/factory-build`.
+3. **Zero Emojis**: Confirm zero emojis in modified code, comments, commit messages, or docs.
+4. **Minimalism**: Check indicative limits (<= 30 lines/function, <= 200 lines/file unless justified in plan), zero dead code, zero unused dependencies, and *why*-only comments.
+5. **No Unwired Placeholders**: Flag `TODO`, `FIXME`, stub functions, or mock data pretending to be production logic.
+6. **Execution Proof**: Confirm `worker-verifier` attached real command outputs and exit codes for tests, lint, and build.
 
 ## Verdict Format
-Return `PASS` or `FAIL (STOP THE LINE)` with exact `file:line` citations for any violation.
+Return `PASS` or `FAIL (STOP THE LINE)` with exact `file:line` citations. Max 2 fix cycles back to `worker-builder` before escalating to the human.

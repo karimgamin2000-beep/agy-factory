@@ -4,39 +4,36 @@
 
 [Version française (README.fr.md)](./README.fr.md)
 
-`agy-factory` is an open-source, non-commercial software factory kit **100% optimized for Google Antigravity (`agy`)**, while staying **harness-agnostic** for Claude Code, Codex, and Cursor.
+Open-source software factory kit optimized for **AI coding agents** — especially **Antigravity (`agy`)**, as well as **Claude Code**, **Codex**, and **Cursor**. One request produces a verified Pull Request you review before merging.
 
-## 5-Step Architecture Blueprint
-
-1. **Workers** (`core/workers/`): Isolated-context specialists (`intake`, `architect`, `builder`, `verifier`).
-2. **Factory Lines** (`core/lines/`): Deterministic `build-line` (`brief -> plan -> code -> test -> deploy`).
-3. **Jidoka Inspectors** (`core/inspectors/`): Strictly **read-only** gates (`jidoka-slop-guard` & `jidoka-security-guard`) that stop the line on bloat, dead code, unused dependencies, or missing execution proof.
-4. **Main Agent Plugin** (`core/plugins/factory-build.md`): On-demand `/factory-build` trigger.
-5. **Triggers**: Manual `/factory-build` invocation + GitHub Actions CI/Pages automation.
+```text
+Request -> intake -> architect -> builder -> verifier + Jidoka -> Pull Request -> Human merge
+           (brief)   (.factory-   (code +    (tests, lint,        (never auto-
+                      plan.md)     tests)     read-only audit)     merged)
+```
 
 ## Quickstart
 
-Initialize `agy-factory` in any project using Node.js (>= 18, zero external dependencies):
+Requires Node.js >= 18 (zero external dependencies) and `gh` CLI for PR delivery:
 
 ```bash
-# Antigravity (agy) native setup (default)
-npx github:karimgamin2000-beep/agy-factory init --harness agy
-
-# Multi-harness setup (agy + Claude Code + Codex + Cursor)
-npx github:karimgamin2000-beep/agy-factory init --harness all
-
-# Disable optional ShellPlan/Canary security module
-npx github:karimgamin2000-beep/agy-factory init --harness agy --no-security
+# Install for all supported AI agents (Antigravity, Claude Code, Codex, Cursor)
+npx github:karimgamin2000-beep/agy-factory init --harness agent
 
 # Validate Jidoka read-only gates and policies
 npx github:karimgamin2000-beep/agy-factory validate
 ```
 
-## Security & Review Guardrails
+## Usage
 
-- **Risk-Tiered Review** ([REVIEW.md](./REVIEW.md)): Low / Medium / High risk controls.
-- **ShellPlan & Canary**: Enabled by default in `factory.policy.yaml` (`security.shellplan_canary.enabled: true`), configurable to `false` if needed.
+- `/factory-build <request>`: creates `feat/factory-<slug>`, writes `.factory-plan.md`, codes & tests (up to 5 retries), runs read-only Jidoka gates (`jidoka-slop-guard` & `jidoka-security-guard`), and opens a PR.
+- `/factory-retro`: audits recent commits/PRs and proposes minimal improvements to factory files.
+
+## Rules & Security
+
+- **Immutable Rules** (`AGENTS.md` / `factory.policy.yaml`): zero emojis, minimal code (<= 30 lines/fn, <= 200 lines/file), *why*-only comments, never edit factory files during `/factory-build`.
+- **Guardrails**: risk-tiered checks ([REVIEW.md](./REVIEW.md)) + `ShellPlan` / `Canary` enabled by default (`--no-security` to disable).
 
 ## License
 
-MIT — Open-source & non-commercial.
+MIT — Open-source.
