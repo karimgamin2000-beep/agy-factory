@@ -31,11 +31,12 @@ Implement `.factory-plan.md` with the fewest lines possible and write all mandat
 - Validate external inputs, handle errors explicitly, zero hardcoded secrets.
 - Write tests alongside or before implementation.
 
-## Verification Loop (Max 5 Retries)
-1. Run the plan's exact `Tests`, `Lint`, and `Build` commands.
-2. If all pass at 100%, proceed to handoff.
-3. If any fail: read logs, fix the root cause, and re-run.
-4. If the same error repeats after **5 attempts**, stop immediately and return a Failure Report.
+## Verification Loop (Lint Green + Tests, Max 5 Retries)
+1. Run `agy-factory lint --target .` (and project `eslint` if configured) first: self-heal every `file:line -> Fix:` diagnostic until **Lint GREEN** (0 errors).
+2. Run the plan's exact `Tests` and `Build` commands.
+3. If all pass at 100%, proceed to handoff.
+4. If any fail: read logs, fix the root cause, and re-run.
+5. If the same error repeats after **5 attempts**, stop immediately and return a Failure Report.
 
 ## Output
 - Files created or modified.

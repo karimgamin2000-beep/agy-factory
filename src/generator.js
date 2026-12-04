@@ -12,10 +12,11 @@ export const CORE_DIR = path.join(REPO_ROOT, 'core');
 
 export const SUPPORTED_HARNESSES = ['agy', 'claude', 'codex', 'cursor'];
 
-function buildPolicyYaml(harnesses, options) {
+function buildPolicyHeader(harnesses) {
   const harnessList = harnesses.map((h) => `  - ${h}`).join('\n');
   return `# agy-factory Policy Configuration
 version: 1
+factory_version: 0.1.0
 mantra: "Build a software factory that doesn't produce AI Slop"
 primary_harness: ${harnesses.includes('agy') ? 'agy' : harnesses[0]}
 supported_harnesses:
@@ -29,8 +30,11 @@ anti_slop:
   require_execution_proof: true
   max_function_lines: 30
   max_file_lines: 200
+  require_lint_green: true`;
+}
 
-factory_boundary:
+function buildPolicyGates(options) {
+  return `factory_boundary:
   protect_factory_files_during_build: true
   protected_paths:
     - AGENTS.md
@@ -53,9 +57,11 @@ jidoka:
   stop_line_on_failure: true
   max_builder_retries: 5
   max_review_cycles: 2
-  risk_tiered_review: true
+  risk_tiered_review: true`;
+}
 
-security:
+function buildPolicyTail(options) {
+  return `security:
   shellplan_canary:
     enabled: ${options.security ? 'true' : 'false'}
     typed_actions_only: true
@@ -71,6 +77,10 @@ pipeline:
     - test
     - deploy
 `;
+}
+
+function buildPolicyYaml(harnesses, options) {
+  return `${buildPolicyHeader(harnesses)}\n\n${buildPolicyGates(options)}\n\n${buildPolicyTail(options)}`;
 }
 
 function buildAgentsMd(options) {
@@ -118,33 +128,44 @@ export function resolveHarnesses(harnessArg) {
   return [...new Set(requested)];
 }
 
-export function generateFactory(targetDir, { harness = 'agy', security = true, force = false } = {}) {
-  const harnesses = resolveHarnesses(harness);
-  const options = { security };
-  const files = new Map();
+function buildEslintConfig() {
+  return `// Agent-Native ESLint Flat Config (inspired by Factory-AI/eslint-plugin)
+// Enforces hard guardrails so coding agents self-correct to "Lint Green".
+export default [
+  {
+    ignores: ['node_modules/**', 'dist/**', 'build/**', 'coverage/**'],
+  },
+  {
+    rules: {
+      'max-lines': ['error', { max: 200, skipBlankLines: true, skipComments: true }],
+      'max-lines-per-function': ['error', { max: 30, skipBlankLines: true, skipComments: true }],
+      'no-warning-comments': ['warn', { terms: ['todo', 'fixme', 'xxx'], location: 'start' }],
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'no-unused-vars': 'error',
+      'prefer-const': 'error',
+      'no-var': 'error',
+      eqeqeq: ['error', 'always'],
+    },
+  },
+];
+`;
+}
 
-  // Shared root files
-  files.set('AGENTS.md', buildAgentsMd(options));
-  files.set('REVIEW.md', fs.readFileSync(path.join(REPO_ROOT, 'REVIEW.md'), 'utf8'));
-  files.set('factory.policy.yaml', buildPolicyYaml(harnesses, options));
+function collectAdapterFiles(harnesses, options, files) {
+  const adapters = {
+    agy: generateAgyFiles,
+    claude: generateClaudeFiles,
+    codex: generateCodexFiles,
+    cursor: generateCursorFiles,
+  };
+  for (const h of harnesses) {
+    for (const [k, v] of adapters[h](CORE_DIR, options)) files.set(k, v);
+  }
+}
 
-  // Harness-specific adapters
-  if (harnesses.includes('agy')) {
-    for (const [k, v] of generateAgyFiles(CORE_DIR, options)) files.set(k, v);
-  }
-  if (harnesses.includes('claude')) {
-    for (const [k, v] of generateClaudeFiles(CORE_DIR, options)) files.set(k, v);
-  }
-  if (harnesses.includes('codex')) {
-    for (const [k, v] of generateCodexFiles(CORE_DIR, options)) files.set(k, v);
-  }
-  if (harnesses.includes('cursor')) {
-    for (const [k, v] of generateCursorFiles(CORE_DIR, options)) files.set(k, v);
-  }
-
+function writeGeneratedFiles(targetDir, files, force) {
   const written = [];
   const skipped = [];
-
   for (const [relPath, content] of files.entries()) {
     const absPath = path.join(targetDir, relPath);
     if (fs.existsSync(absPath) && !force) {
@@ -155,6 +176,23 @@ export function generateFactory(targetDir, { harness = 'agy', security = true, f
     fs.writeFileSync(absPath, content, 'utf8');
     written.push(relPath);
   }
+  return { written, skipped };
+}
 
+export function generateFactory(
+  targetDir,
+  { harness = 'agy', security = true, eslint = false, force = false } = {}
+) {
+  const harnesses = resolveHarnesses(harness);
+  const options = { security, eslint };
+  const files = new Map();
+
+  files.set('AGENTS.md', buildAgentsMd(options));
+  files.set('REVIEW.md', fs.readFileSync(path.join(REPO_ROOT, 'REVIEW.md'), 'utf8'));
+  files.set('factory.policy.yaml', buildPolicyYaml(harnesses, options));
+  if (eslint) files.set('eslint.config.mjs', buildEslintConfig());
+
+  collectAdapterFiles(harnesses, options, files);
+  const { written, skipped } = writeGeneratedFiles(targetDir, files, force);
   return { harnesses, written, skipped };
 }

@@ -22,7 +22,7 @@ tools_forbidden:
 3. **Zero Emojis**: Confirm zero emojis in modified code, comments, commit messages, or docs.
 4. **Minimalism**: Check indicative limits (<= 30 lines/function, <= 200 lines/file unless justified in plan), zero dead code, zero unused dependencies, and *why*-only comments.
 5. **No Unwired Placeholders**: Flag `TODO`, `FIXME`, stub functions, or mock data pretending to be production logic.
-6. **Execution Proof**: Confirm `worker-verifier` attached real command outputs and exit codes for tests, lint, and build.
+6. **Execution Proof & Lint Green**: Confirm `worker-verifier` attached real command outputs and exit codes for `agy-factory lint` (Lint GREEN), tests, and build.
 
 ## Verdict Format
 Return `PASS` or `FAIL (STOP THE LINE)` with exact `file:line` citations. Max 2 fix cycles back to `worker-builder` before escalating to the human.

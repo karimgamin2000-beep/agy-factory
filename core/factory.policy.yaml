@@ -18,6 +18,7 @@ anti_slop:
   require_execution_proof: true
   max_function_lines: 30
   max_file_lines: 200
+  require_lint_green: true # Hard guardrail loop (inspired by Factory-AI/eslint-plugin)
 
 factory_boundary:
   protect_factory_files_during_build: true

@@ -22,10 +22,10 @@ stages:
 2. PLAN  ──▶ worker-architect (read-only) ──▶ [Gate: jidoka-slop-guard + jidoka-security-guard]
    │
    ▼
-3. CODE  ──▶ worker-builder (scoped write)
+3. CODE  ──▶ worker-builder (scoped write) ──▶ [Hard Gate: agy-factory lint ("Lint Green")]
    │
    ▼
-4. TEST  ──▶ worker-verifier (exec proof) ──▶ [Gate: jidoka-slop-guard (anti-bloat, zero dead code)]
+4. TEST  ──▶ worker-verifier (exec proof + readiness) ──▶ [Gate: jidoka-slop-guard (anti-bloat, zero dead code)]
    │
    ▼
 5. DEPLOY ─▶ worker-verifier + REVIEW.md risk gate ──▶ Final Report

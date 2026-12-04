@@ -9,7 +9,9 @@
   },
   "scripts": {
     "test": "node --test test/*.test.js",
-    "validate": "node ./bin/agy-factory.js validate --target ."
+    "validate": "node ./bin/agy-factory.js validate --target .",
+    "lint": "node ./bin/agy-factory.js lint --target .",
+    "readiness": "node ./bin/agy-factory.js readiness --target ."
   },
   "engines": {
     "node": ">=18.0.0"
