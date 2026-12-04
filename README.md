@@ -44,6 +44,19 @@ npx github:karimgamin2000-beep/agy-factory readiness
 - **Immutable Rules** (`AGENTS.md` / `factory.policy.yaml`): zero emojis, minimal code (<= 30 lines/fn, <= 200 lines/file), *why*-only comments, never edit factory files during `/factory-build`.
 - **Guardrails**: risk-tiered checks ([REVIEW.md](./REVIEW.md)) + `ShellPlan` / `Canary` enabled by default (`--no-security` to disable).
 
+## What `agy-factory` Adds Over Existing Open-Source Kits
+
+Most open-source agentic kits are tied to a single agent (e.g. Claude Code only), shipped as template repos, or rely purely on soft Markdown rules. `agy-factory` combines the best of agentic workflows and programmatic guardrails:
+
+| Capability | Typical Open-Source Kits | `agy-factory` |
+| :--- | :--- | :--- |
+| **Agent Support** | Single-harness (e.g. `.claude/` only) | **Multi-harness** (`agy`, `claude`, `codex`, `cursor`) via `--harness agent` |
+| **Distribution** | Template repo to clone | **Zero-dependency Node >= 18 CLI** (`setup-factory`, `init`, `update`) |
+| **Code Quality Gates** | Soft Markdown instructions only | **Hard guardrails**: `agy-factory lint` ("Lint Green" loop) + `--eslint` preset |
+| **Readiness Audit** | Manual guesswork | **`agy-factory readiness` (0-100)** scoring tests, lint, CI, and policy |
+| **Review & Security** | Basic review prompt | **Read-only Jidoka inspectors** (`validate`), risk-tiered [REVIEW.md](./REVIEW.md), `ShellPlan`/`Canary` |
+| **Project Onboarding** | Manual docs | **`setup-factory`** (`AGENTS.md` + `ABOUT.md` + `README.md`) & non-destructive `update` |
+
 ## License
 
 MIT — Open-source.
