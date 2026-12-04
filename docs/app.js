@@ -29,11 +29,11 @@ const I18N = {
     archSub:
       'Workers operate in isolated context windows. Inspectors stay strictly read-only and stop the line on bloat or missing proof.',
     workerIntake: 'Turns raw intent into tight scope and acceptance criteria.',
-    workerArchitect: 'Maps minimal diff boundaries and test strategy before coding.',
-    workerBuilder: 'Implements strictly what is planned. Zero unused deps or dead code.',
-    workerVerifier: 'Runs tests and attaches real execution proof to the report.',
-    inspSlop: 'Read-only gate halting the line on bloat, dead code, or unverified claims.',
-    inspSec: 'Read-only gate enforcing REVIEW.md risk tiers and ShellPlan/Canary rules.',
+    workerArchitect: 'Writes .factory-plan.md (criteria, T1.. tests, risks) without writing code.',
+    workerBuilder: 'Implements .factory-plan.md with minimal code and loops up to 5 times until green.',
+    workerVerifier: 'Re-runs tests/lint/build, captures proof, and prepares the emoji-free PR.',
+    inspSlop: 'Read-only gate halting on emojis, dead code, factory edits, or missing proof.',
+    inspSec: 'Read-only gate enforcing REVIEW.md risk tiers, input hygiene, and ShellPlan/Canary.',
     commTitle: 'Open source & License',
     commSub:
       'AGY-FACTORY is open source and built in the open. Star the repository, explore the docs, or inspect the MIT license.',
@@ -78,11 +78,11 @@ const I18N = {
     archSub:
       'Les agents travaillent dans des contextes isolés. Les inspecteurs restent strictement en lecture seule et bloquent la chaîne en cas de code superflu.',
     workerIntake: 'Transforme la demande brute en périmètre clair et critères de validation.',
-    workerArchitect: 'Définit les modifications minimales et la stratégie de test avant de coder.',
-    workerBuilder: 'Implémente strictement le plan prévu. Zéro dépendance inutile ni code mort.',
-    workerVerifier: 'Exécute les tests et joint la preuve réelle d’exécution au rapport.',
-    inspSlop: 'Contrôle en lecture seule qui stoppe la chaîne en cas de code superflu, code mort ou preuve absente.',
-    inspSec: 'Contrôle en lecture seule appliquant les niveaux de risque REVIEW.md et les règles ShellPlan/Canary.',
+    workerArchitect: 'Rédige .factory-plan.md (critères, tests T1.., risques) sans écrire de code.',
+    workerBuilder: 'Implémente .factory-plan.md au plus court et boucle jusqu’à 5 fois jusqu’au vert.',
+    workerVerifier: 'Relance tests/lint/build, capture les preuves et prépare la PR sans emoji.',
+    inspSlop: 'Contrôle en lecture seule bloquant emojis, code mort, touche à l’usine ou preuve absente.',
+    inspSec: 'Contrôle en lecture seule appliquant REVIEW.md, validation des entrées et ShellPlan/Canary.',
     commTitle: 'Open source & Licence',
     commSub:
       'AGY-FACTORY est open source et développé en toute transparence. Soutenez le dépôt, lisez la documentation ou consultez la licence MIT.',
@@ -110,10 +110,9 @@ const QUICKSTART_STEPS = {
 
 <span class="t-muted">agy-factory initialized for: agy, claude, codex, cursor</span>
 <span class="t-muted">Written:</span>
-  <span class="t-add">+</span> AGENTS.md
-  <span class="t-add">+</span> REVIEW.md
-  <span class="t-add">+</span> .agents/skills/factory-build/SKILL.md
-  <span class="t-add">+</span> .agents/skills/{intake,architect,builder,verifier}/SKILL.md
+  <span class="t-add">+</span> AGENTS.md · CLAUDE.md · REVIEW.md · factory.policy.yaml
+  <span class="t-add">+</span> .agents/skills/{factory-build,factory-retro}/SKILL.md
+  <span class="t-add">+</span> .agents/workers/{intake,architect,builder,verifier}.md
   <span class="t-add">+</span> .agents/skills/{jidoka-slop-guard,jidoka-security-guard}/SKILL.md`,
   },
   validate: {
@@ -137,11 +136,12 @@ const QUICKSTART_STEPS = {
     },
     code: `<span class="t-prompt">&gt;</span> /factory-build "Add rate limiting to /api/auth"
 
-<span class="t-muted">[01 brief]</span>     intake    <span class="t-ok">PASS</span> · scope &amp; criteria locked
-<span class="t-muted">[02 plan]</span>      architect <span class="t-ok">PASS</span> · 2 files, 0 new deps
-<span class="t-muted">[03 code]</span>      builder   <span class="t-ok">PASS</span> · +38 / -4 lines
-<span class="t-muted">[04 test]</span>      verifier  <span class="t-ok">PASS</span> · 12/12 tests green
-<span class="t-muted">[05 deploy]</span>    jidoka    <span class="t-ok">PASS</span> · slop=0, security=low-risk`,
+<span class="t-muted">[branch]</span>      feat/factory-rate-limiting (from main)
+<span class="t-muted">[01 brief]</span>    intake    <span class="t-ok">PASS</span> · scope &amp; AC locked
+<span class="t-muted">[02 plan]</span>     architect <span class="t-ok">PASS</span> · .factory-plan.md (T1..T3)
+<span class="t-muted">[03 code]</span>     builder   <span class="t-ok">PASS</span> · +38 / -4 lines (1/5 loops)
+<span class="t-muted">[04 test]</span>     verifier  <span class="t-ok">PASS</span> · tests, lint &amp; build green
+<span class="t-muted">[05 deliver]</span>  jidoka    <span class="t-ok">PASS</span> · PR opened (ready for human merge)`,
   },
 };
 

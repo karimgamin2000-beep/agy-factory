@@ -94,10 +94,10 @@ npx github:karimgamin2000-beep/agy-factory validate</code></pre>
           <h2 id="blueprint">5-Step Blueprint</h2>
           <ul>
             <li><strong>Workers</strong> (<code>core/workers/</code>): Isolated-context specialists (<code>intake</code>, <code>architect</code>, <code>builder</code>, <code>verifier</code>).</li>
-            <li><strong>Factory Lines</strong> (<code>core/lines/</code>): Deterministic <code>build-line</code> (<code>brief &rarr; plan &rarr; code &rarr; test &rarr; deploy</code>).</li>
+            <li><strong>Factory Lines</strong> (<code>core/lines/</code>): Deterministic <code>build-line</code> (<code>branch &rarr; brief &rarr; plan &rarr; code &rarr; test/jidoka &rarr; PR</code>).</li>
             <li><strong>Jidoka Inspectors</strong> (<code>core/inspectors/</code>): Strictly read-only gates (<code>jidoka-slop-guard</code> &amp; <code>jidoka-security-guard</code>).</li>
-            <li><strong>Main Agent Plugin</strong> (<code>core/plugins/factory-build.md</code>): On-demand <code>/factory-build</code> trigger.</li>
-            <li><strong>Triggers</strong>: Manual <code>/factory-build</code> invocation and GitHub Actions CI validation.</li>
+            <li><strong>Main Agent Plugins</strong> (<code>core/plugins/</code>): <code>/factory-build</code> (feature to PR, never auto-merged) and <code>/factory-retro</code> (audit PRs &amp; improve factory).</li>
+            <li><strong>Immutable Rules</strong>: Zero emojis, minimal code (&le; 30 lines/fn, &le; 200 lines/file), and strict factory-vs-product isolation during builds.</li>
           </ul>
 
           <h2 id="jidoka">Jidoka &amp; REVIEW.md</h2>
@@ -120,13 +120,26 @@ supported_harnesses:
 
 anti_slop:
   minimal_diffs: true
+  forbid_emojis: true
   forbid_dead_code: true
   forbid_unused_dependencies: true
   require_execution_proof: true
+  max_function_lines: 30
+  max_file_lines: 200
+
+factory_boundary:
+  protect_factory_files_during_build: true
+
+git_workflow:
+  branch_prefix_feat: "feat/factory-"
+  forbid_direct_main_commit: true
+  forbid_auto_merge: true
 
 jidoka:
   enforce_read_only_inspectors: true
   stop_line_on_failure: true
+  max_builder_retries: 5
+  max_review_cycles: 2
   risk_tiered_review: true
 
 security:
