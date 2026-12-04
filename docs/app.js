@@ -47,6 +47,50 @@ const I18N = {
     metaWorker: 'Worker / Gate',
     metaContext: 'Context Boundary',
     metaStop: 'Stop-the-Line Condition',
+    docsTocTitle: 'Documentation',
+    docsTocInstall: 'Installation & CLI',
+    docsTocCommands: 'Commands & Pipeline',
+    docsTocRules: 'Immutable Rules',
+    docsTocJidoka: 'Jidoka & Security',
+    docsTocRepo: 'Repository',
+    docsEyebrow: 'Documentation',
+    docsTitle: 'AGY-FACTORY Guide',
+    docsLead:
+      'Open-source software factory optimized for <strong>AI coding agents</strong> — especially <strong>Antigravity</strong> (<code>agy</code>), plus <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Cursor</strong>. One request produces a verified Pull Request ready for human merge.',
+    docsInstallTitle: 'Installation & CLI',
+    docsInstallDesc:
+      'Requires Node.js &ge; 18 (zero external dependencies) and <code>gh</code> CLI for Pull Request delivery.',
+    docsTermInstall: 'terminal — install',
+    docsCmdTitle: 'Commands & Pipeline',
+    docsCmdBuild:
+      'Creates <code>feat/factory-&lt;slug&gt;</code>, writes <code>.factory-plan.md</code>, implements &amp; tests (up to 5 loops), runs read-only Jidoka gates, and opens a PR without auto-merging.',
+    docsCmdRetro:
+      'Audits the last N Pull Requests and commits via <code>gh</code>, diagnoses recurring bottlenecks, and proposes minimal diffs to factory files (never relaxing Immutable Rules).',
+    docsPipelineLabel: 'pipeline flow',
+    docsPipelineFlow:
+      'Request -> intake -> architect -> builder -> verifier + Jidoka -> Pull Request -> Human merge\n          (brief)   (.factory-   (code +    (tests, lint,        (never auto-\n                     plan.md)     tests)     read-only audit)     merged)',
+    docsRulesTitle: 'Immutable Rules',
+    docsRule1Title: 'Zero Emojis & Minimal Code',
+    docsRule1Desc:
+      'No emojis in code, comments, commits, PRs, or docs. Indicative limits: &le; 30 lines/function, &le; 200 lines/file. Explain <em>why</em>, never <em>what</em>.',
+    docsRule2Title: 'Factory vs Product Boundary',
+    docsRule2Desc:
+      'During <code>/factory-build</code>, agents never modify factory files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>REVIEW.md</code>, <code>factory.policy.yaml</code>, <code>.agents/</code>, <code>.claude/</code>).',
+    docsJidokaTitle: 'Jidoka & Security',
+    docsTblGate: 'Gate / Control',
+    docsTblMode: 'Mode',
+    docsTblEnforces: 'What It Enforces',
+    docsModeReadOnly: 'read-only',
+    docsSlopDesc:
+      'Plan alignment, zero emojis, zero dead code or unused deps, real execution proof (max 2 return cycles).',
+    docsSecDesc:
+      '<code>REVIEW.md</code> risk tiers (Low / Medium / High), zero hardcoded secrets, input validation, and <code>ShellPlan</code> / <code>Canary</code> rules.',
+    docsCopyValidate: 'Copy validate',
+    docsRepoTitle: 'Repository',
+    docsCardGhTitle: 'GitHub Repository',
+    docsCardGhDesc: 'Source code, workers, inspectors, and releases',
+    docsCardReadmeDesc: 'Concise one-screen overview and quickstart',
+    docsCardReviewDesc: 'Risk-tiered review guardrails (Low / Medium / High)',
   },
   fr: {
     skipLink: 'Aller au contenu principal',
@@ -96,6 +140,50 @@ const I18N = {
     metaWorker: 'Agent / Contrôle',
     metaContext: 'Périmètre de contexte',
     metaStop: 'Condition d’arrêt Jidoka',
+    docsTocTitle: 'Documentation',
+    docsTocInstall: 'Installation & CLI',
+    docsTocCommands: 'Commandes & Chaîne',
+    docsTocRules: 'Règles immuables',
+    docsTocJidoka: 'Contrôles & Sécurité',
+    docsTocRepo: 'Dépôt GitHub',
+    docsEyebrow: 'Documentation',
+    docsTitle: 'Guide AGY-FACTORY',
+    docsLead:
+      'Usine logicielle libre optimisée pour les <strong>agents de code IA</strong> — en particulier <strong>Antigravity</strong> (<code>agy</code>), ainsi que <strong>Claude Code</strong>, <strong>Codex</strong> et <strong>Cursor</strong>. Une simple demande produit une demande de fusion vérifiée, prête pour votre validation.',
+    docsInstallTitle: 'Installation & CLI',
+    docsInstallDesc:
+      'Nécessite Node.js &ge; 18 (zéro dépendance externe) et l’outil <code>gh</code> pour la création des demandes de fusion.',
+    docsTermInstall: 'terminal — installation',
+    docsCmdTitle: 'Commandes & Chaîne de production',
+    docsCmdBuild:
+      'Crée la branche <code>feat/factory-&lt;nom&gt;</code>, rédige <code>.factory-plan.md</code>, code et teste (5 essais max), passe les contrôles en lecture seule puis ouvre une demande de fusion sans jamais fusionner automatiquement.',
+    docsCmdRetro:
+      'Analyse les N dernières demandes de fusion et validations via <code>gh</code>, identifie les blocages récurrents et propose des ajustements ciblés de l’usine sans jamais assouplir les règles immuables.',
+    docsPipelineLabel: 'flux de production',
+    docsPipelineFlow:
+      'Demande -> cadrage -> plan -> code -> tests + contrôles -> Demande de fusion -> Validation humaine\n           (intake)   (.factory-  (code +   (tests, lint,       (jamais fusionnée\n                       plan.md)    tests)    lecture seule)      automatiquement)',
+    docsRulesTitle: 'Règles immuables',
+    docsRule1Title: 'Zéro emoji & code minimal',
+    docsRule1Desc:
+      'Aucun emoji dans le code, les commentaires, les messages de validation ou la documentation. Repères : &le; 30 lignes par fonction, &le; 200 lignes par fichier. Expliquer le <em>pourquoi</em>, jamais le <em>quoi</em>.',
+    docsRule2Title: 'Séparation Usine / Produit',
+    docsRule2Desc:
+      'Pendant <code>/factory-build</code>, les agents ne modifient jamais les fichiers de l’usine (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>REVIEW.md</code>, <code>factory.policy.yaml</code>, <code>.agents/</code>, <code>.claude/</code>).',
+    docsJidokaTitle: 'Contrôles Jidoka & Sécurité',
+    docsTblGate: 'Contrôle',
+    docsTblMode: 'Mode',
+    docsTblEnforces: 'Ce qu’il vérifie',
+    docsModeReadOnly: 'lecture seule',
+    docsSlopDesc:
+      'Respect strict du plan, zéro emoji, zéro code mort ni dépendance inutile, preuve réelle d’exécution (2 retours maximum).',
+    docsSecDesc:
+      'Niveaux de risque <code>REVIEW.md</code> (Faible / Moyen / Élevé), aucun secret en dur, validation des entrées et règles <code>ShellPlan</code> / <code>Canary</code>.',
+    docsCopyValidate: 'Copier validate',
+    docsRepoTitle: 'Dépôt & Ressources',
+    docsCardGhTitle: 'Dépôt GitHub',
+    docsCardGhDesc: 'Code source, agents spécialisés, contrôles et versions',
+    docsCardReadmeDesc: 'Présentation synthétique en un écran et démarrage rapide',
+    docsCardReviewDesc: 'Niveaux de revue selon le risque (Faible / Moyen / Élevé)',
   },
 };
 
@@ -233,9 +321,14 @@ let currentStage = 'brief';
 let currentTerm = 'init';
 
 function applyI18n(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  const dict = I18N[lang];
+  currentLang = lang === 'fr' ? 'fr' : 'en';
+  document.documentElement.lang = currentLang;
+  try {
+    localStorage.setItem('agyFactoryLang', currentLang);
+  } catch {
+    // Ignore storage errors
+  }
+  const dict = I18N[currentLang];
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (!dict[key]) return;
@@ -247,8 +340,12 @@ function applyI18n(lang) {
       el.textContent = dict[key];
     }
   });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-html');
+    if (dict[key]) el.innerHTML = dict[key];
+  });
   document.querySelectorAll('.lang-btn').forEach((btn) => {
-    const active = btn.dataset.lang === lang;
+    const active = btn.dataset.lang === currentLang;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
@@ -379,6 +476,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  applyI18n('en');
+  let initialLang = 'en';
+  try {
+    initialLang = localStorage.getItem('agyFactoryLang') || 'en';
+  } catch {
+    initialLang = 'en';
+  }
+  applyI18n(initialLang);
   setupScrollReveal();
 });

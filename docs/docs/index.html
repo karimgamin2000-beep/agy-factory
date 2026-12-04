@@ -8,7 +8,7 @@
       name="description"
       content="Documentation for agy-factory: single-command CLI install, /factory-build & /factory-retro workflows, immutable rules, and read-only Jidoka gates."
     />
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=8" />
+    <link rel="icon" type="image/svg+xml" href="../factory-icon.svg?v=9" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,10 +23,10 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="../styles.css?v=8" />
+    <link rel="stylesheet" href="../styles.css?v=9" />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -51,13 +51,17 @@
 
         <div class="header-right">
           <nav class="main-nav" aria-label="Primary">
-            <a href="../#build-line">Build Line</a>
-            <a href="../#architecture">Architecture</a>
-            <a href="../#community">Community</a>
-            <a href="./" aria-current="page">Docs</a>
+            <a href="../#build-line" data-i18n="navBuildLine">Build Line</a>
+            <a href="../#architecture" data-i18n="navArchitecture">Architecture</a>
+            <a href="../#community" data-i18n="navCommunity">Community</a>
+            <a href="./" aria-current="page" data-i18n="navDocs">Docs</a>
           </nav>
 
           <div class="header-actions">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+              <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+            </div>
             <a
               class="gh-star-pill"
               href="https://github.com/karimgamin2000-beep/agy-factory"
@@ -85,28 +89,30 @@
     <main id="main-content" class="docs-layout">
       <div class="container docs-grid">
         <aside class="docs-toc" aria-label="Documentation sections">
-          <div class="docs-toc-title">Documentation</div>
-          <a href="#install">Installation &amp; CLI</a>
-          <a href="#commands">Commands &amp; Pipeline</a>
-          <a href="#rules">Immutable Rules</a>
-          <a href="#jidoka">Jidoka &amp; Security</a>
+          <div class="docs-toc-title" data-i18n="docsTocTitle">Documentation</div>
+          <a href="#install" data-i18n="docsTocInstall">Installation &amp; CLI</a>
+          <a href="#commands" data-i18n="docsTocCommands">Commands &amp; Pipeline</a>
+          <a href="#rules" data-i18n="docsTocRules">Immutable Rules</a>
+          <a href="#jidoka" data-i18n="docsTocJidoka">Jidoka &amp; Security</a>
           <a href="#policy">factory.policy.yaml</a>
-          <a href="#repo">Repository</a>
+          <a href="#repo" data-i18n="docsTocRepo">Repository</a>
         </aside>
 
         <article class="docs-article">
-          <span class="docs-eyebrow">Documentation</span>
-          <h1>AGY-FACTORY Guide</h1>
-          <p class="docs-lead">
+          <span class="docs-eyebrow" data-i18n="docsEyebrow">Documentation</span>
+          <h1 data-i18n="docsTitle">AGY-FACTORY Guide</h1>
+          <p class="docs-lead" data-i18n-html="docsLead">
             Open-source software factory optimized for <strong>AI coding agents</strong> — especially <strong>Antigravity</strong> (<code>agy</code>), plus <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Cursor</strong>. One request produces a verified Pull Request ready for human merge.
           </p>
 
-          <h2 id="install">Installation &amp; CLI</h2>
-          <p>Requires Node.js &ge; 18 (zero external dependencies) and <code>gh</code> CLI for Pull Request delivery.</p>
+          <h2 id="install" data-i18n="docsInstallTitle">Installation &amp; CLI</h2>
+          <p data-i18n-html="docsInstallDesc">
+            Requires Node.js &ge; 18 (zero external dependencies) and <code>gh</code> CLI for Pull Request delivery.
+          </p>
 
           <div class="docs-code-card">
             <div class="terminal-topbar">
-              <span class="terminal-label">terminal — install</span>
+              <span class="terminal-label" data-i18n="docsTermInstall">terminal — install</span>
               <button
                 type="button"
                 class="copy-btn docs-copy-btn"
@@ -116,7 +122,7 @@
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
-                <span>Copy</span>
+                <span data-i18n="btnCopyShort">Copy</span>
               </button>
             </div>
             <pre class="docs-code"><code><span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
@@ -124,59 +130,67 @@
 <span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate</code></pre>
           </div>
 
-          <h2 id="commands">Commands &amp; Pipeline</h2>
+          <h2 id="commands" data-i18n="docsCmdTitle">Commands &amp; Pipeline</h2>
           <div class="docs-cards-2">
             <div class="docs-card">
               <h3><code>/factory-build &lt;request&gt;</code></h3>
-              <p>Creates <code>feat/factory-&lt;slug&gt;</code>, writes <code>.factory-plan.md</code>, implements &amp; tests (up to 5 loops), runs read-only Jidoka gates, and opens a PR without auto-merging.</p>
+              <p data-i18n-html="docsCmdBuild">
+                Creates <code>feat/factory-&lt;slug&gt;</code>, writes <code>.factory-plan.md</code>, implements &amp; tests (up to 5 loops), runs read-only Jidoka gates, and opens a PR without auto-merging.
+              </p>
             </div>
             <div class="docs-card">
               <h3><code>/factory-retro [N]</code></h3>
-              <p>Audits the last N Pull Requests and commits via <code>gh</code>, diagnoses recurring bottlenecks, and proposes minimal diffs to factory files (never relaxing Immutable Rules).</p>
+              <p data-i18n-html="docsCmdRetro">
+                Audits the last N Pull Requests and commits via <code>gh</code>, diagnoses recurring bottlenecks, and proposes minimal diffs to factory files (never relaxing Immutable Rules).
+              </p>
             </div>
           </div>
 
           <div class="docs-code-card">
             <div class="terminal-topbar">
-              <span class="terminal-label">pipeline flow</span>
+              <span class="terminal-label" data-i18n="docsPipelineLabel">pipeline flow</span>
             </div>
-            <pre class="docs-code"><code>Request &rarr; intake &rarr; architect &rarr; builder &rarr; verifier + Jidoka &rarr; Pull Request &rarr; Human merge
+            <pre class="docs-code"><code data-i18n="docsPipelineFlow">Request -> intake -> architect -> builder -> verifier + Jidoka -> Pull Request -> Human merge
           (brief)   (.factory-   (code +    (tests, lint,        (never auto-
                      plan.md)     tests)     read-only audit)     merged)</code></pre>
           </div>
 
-          <h2 id="rules">Immutable Rules</h2>
+          <h2 id="rules" data-i18n="docsRulesTitle">Immutable Rules</h2>
           <div class="docs-cards-2">
             <div class="docs-card">
-              <h3>Zero Emojis &amp; Minimal Code</h3>
-              <p>No emojis in code, comments, commits, PRs, or docs. Indicative limits: &le; 30 lines/function, &le; 200 lines/file. Explain <em>why</em>, never <em>what</em>.</p>
+              <h3 data-i18n="docsRule1Title">Zero Emojis &amp; Minimal Code</h3>
+              <p data-i18n-html="docsRule1Desc">
+                No emojis in code, comments, commits, PRs, or docs. Indicative limits: &le; 30 lines/function, &le; 200 lines/file. Explain <em>why</em>, never <em>what</em>.
+              </p>
             </div>
             <div class="docs-card">
-              <h3>Factory vs Product Boundary</h3>
-              <p>During <code>/factory-build</code>, agents never modify factory files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>REVIEW.md</code>, <code>factory.policy.yaml</code>, <code>.agents/</code>, <code>.claude/</code>).</p>
+              <h3 data-i18n="docsRule2Title">Factory vs Product Boundary</h3>
+              <p data-i18n-html="docsRule2Desc">
+                During <code>/factory-build</code>, agents never modify factory files (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>REVIEW.md</code>, <code>factory.policy.yaml</code>, <code>.agents/</code>, <code>.claude/</code>).
+              </p>
             </div>
           </div>
 
-          <h2 id="jidoka">Jidoka &amp; Security</h2>
+          <h2 id="jidoka" data-i18n="docsJidokaTitle">Jidoka &amp; Security</h2>
           <div class="table-wrap">
             <table class="harness-table">
               <thead>
                 <tr>
-                  <th scope="col">Gate / Control</th>
-                  <th scope="col">Mode</th>
-                  <th scope="col">What It Enforces</th>
+                  <th scope="col" data-i18n="docsTblGate">Gate / Control</th>
+                  <th scope="col" data-i18n="docsTblMode">Mode</th>
+                  <th scope="col" data-i18n="docsTblEnforces">What It Enforces</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><code>jidoka-slop-guard</code></td>
-                  <td><code>read-only</code></td>
-                  <td>Plan alignment, zero emojis, zero dead code or unused deps, real execution proof (max 2 return cycles).</td>
+                  <td><code data-i18n="docsModeReadOnly">read-only</code></td>
+                  <td data-i18n="docsSlopDesc">Plan alignment, zero emojis, zero dead code or unused deps, real execution proof (max 2 return cycles).</td>
                 </tr>
                 <tr>
                   <td><code>jidoka-security-guard</code></td>
-                  <td><code>read-only</code></td>
-                  <td><code>REVIEW.md</code> risk tiers (Low / Medium / High), zero hardcoded secrets, input validation, and <code>ShellPlan</code> / <code>Canary</code> rules.</td>
+                  <td><code data-i18n="docsModeReadOnly">read-only</code></td>
+                  <td data-i18n-html="docsSecDesc"><code>REVIEW.md</code> risk tiers (Low / Medium / High), zero hardcoded secrets, input validation, and <code>ShellPlan</code> / <code>Canary</code> rules.</td>
                 </tr>
               </tbody>
             </table>
@@ -195,7 +209,7 @@
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
-                <span>Copy validate</span>
+                <span data-i18n="docsCopyValidate">Copy validate</span>
               </button>
             </div>
             <pre class="docs-code"><code>version: 1
@@ -226,7 +240,7 @@ jidoka:
   risk_tiered_review: true</code></pre>
           </div>
 
-          <h2 id="repo">Repository</h2>
+          <h2 id="repo" data-i18n="docsRepoTitle">Repository</h2>
           <div class="docs-repo-grid">
             <a class="community-card" href="https://github.com/karimgamin2000-beep/agy-factory" target="_blank" rel="noopener noreferrer">
               <div class="card-top">
@@ -235,8 +249,8 @@ jidoka:
                 </svg>
                 <span class="card-arrow" aria-hidden="true">&rarr;</span>
               </div>
-              <h3>GitHub Repository</h3>
-              <p>Source code, workers, inspectors, and releases</p>
+              <h3 data-i18n="docsCardGhTitle">GitHub Repository</h3>
+              <p data-i18n="docsCardGhDesc">Source code, workers, inspectors, and releases</p>
             </a>
 
             <a class="community-card" href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/README.md" target="_blank" rel="noopener noreferrer">
@@ -247,7 +261,7 @@ jidoka:
                 <span class="card-arrow" aria-hidden="true">&rarr;</span>
               </div>
               <h3>README (EN / FR)</h3>
-              <p>Concise one-screen overview and quickstart</p>
+              <p data-i18n="docsCardReadmeDesc">Concise one-screen overview and quickstart</p>
             </a>
 
             <a class="community-card" href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/REVIEW.md" target="_blank" rel="noopener noreferrer">
@@ -258,7 +272,7 @@ jidoka:
                 <span class="card-arrow" aria-hidden="true">&rarr;</span>
               </div>
               <h3>REVIEW.md</h3>
-              <p>Risk-tiered review guardrails (Low / Medium / High)</p>
+              <p data-i18n="docsCardReviewDesc">Risk-tiered review guardrails (Low / Medium / High)</p>
             </a>
 
             <a class="community-card community-card-accent" href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
@@ -272,8 +286,8 @@ jidoka:
                 </svg>
                 <span class="card-arrow" aria-hidden="true">&rarr;</span>
               </div>
-              <h3>MIT License</h3>
-              <p>Open-source — free to use, modify, and distribute</p>
+              <h3 data-i18n="cardLicenseTitle">MIT License</h3>
+              <p data-i18n="cardLicenseDesc">Open-source — free to use, modify, and distribute</p>
             </a>
           </div>
         </article>
@@ -296,14 +310,14 @@ jidoka:
         </div>
         <div class="footer-links">
           <a href="https://github.com/karimgamin2000-beep/agy-factory" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="./">Docs</a>
-          <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License (MIT)</a>
+          <a href="./" data-i18n="navDocs">Docs</a>
+          <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footerLicense">License (MIT)</a>
           <a href="https://github.com/karimgamin2000-beep/agy-factory/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
           <a href="https://github.com/karimgamin2000-beep/agy-factory/releases" target="_blank" rel="noopener noreferrer">Releases</a>
         </div>
       </div>
     </footer>
 
-    <script src="../app.js?v=8" defer></script>
+    <script src="../app.js?v=9" defer></script>
   </body>
 </html>
