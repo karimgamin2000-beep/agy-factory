@@ -373,6 +373,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  document.querySelectorAll('.docs-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      copyText(btn.dataset.copy, btn, 'span');
+    });
+  });
+
   applyI18n('en');
   setupScrollReveal();
 });
