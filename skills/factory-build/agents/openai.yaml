@@ -1,0 +1,3 @@
+interface:
+  display_name: "Factory Build"
+  short_description: "5-stage Build Line from brief to verified PR without AI slop"

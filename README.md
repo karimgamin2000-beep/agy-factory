@@ -4,7 +4,7 @@
 
 [Version française (README.fr.md)](./README.fr.md)
 
-Open-source software factory kit optimized for **AI coding agents** — especially **Antigravity (`agy`)**, as well as **Claude Code**, **Codex**, and **Cursor**. One request produces a verified Pull Request you review before merging.
+Open-source software factory packaged as composable **Agent Skills** (`agentskills.io` / `skills.sh`) and a zero-dependency Node >= 18 CLI — installable in one command into **Antigravity (`agy`)**, **Claude Code**, **OpenAI Codex**, **Grok Build**, **GitHub Copilot**, **Devin**, **Cline**, **OpenCode**, and 20+ coding agents.
 
 ```text
 Request -> intake -> architect -> builder -> verifier + Jidoka -> Pull Request -> Human merge
@@ -12,50 +12,76 @@ Request -> intake -> architect -> builder -> verifier + Jidoka -> Pull Request -
                       plan.md)     tests)     read-only audit)     merged)
 ```
 
-## Quickstart
+## Quickstart (30-second setup)
+
+### 1. Install the Skills (`skills.sh` — Recommended)
+
+Install all 5 self-contained skills directly into any supported coding agent:
+
+```bash
+npx skills add karimgamin2000-beep/agy-factory
+```
+
+Or install a single skill on demand:
+
+```bash
+npx skills add karimgamin2000-beep/agy-factory --skill factory-build
+npx skills add karimgamin2000-beep/agy-factory --skill jidoka-slop-guard
+```
+
+<details>
+<summary><strong>Claude Code / Codex / Copilot Plugins</strong></summary>
+
+```bash
+# Claude Code
+claude plugin marketplace add karimgamin2000-beep/agy-factory
+claude plugin install agy-factory@agy-factory
+
+# OpenAI Codex
+codex plugin marketplace add karimgamin2000-beep/agy-factory
+codex plugin add agy-factory@agy-factory
+
+# GitHub Copilot
+copilot plugin marketplace add karimgamin2000-beep/agy-factory
+copilot plugin install agy-factory@agy-factory
+```
+
+</details>
+
+<details>
+<summary><strong>Programmatic CLI (Lint Green, Readiness &amp; Project Onboarding)</strong></summary>
 
 Requires Node.js >= 18 (zero external dependencies) and `gh` CLI for PR delivery:
 
 ```bash
-# Recommended: initialize the project with AGENTS.md, ABOUT.md, and all agent skills
+# Initialize AGENTS.md, ABOUT.md, REVIEW.md, factory.policy.yaml, and ESLint preset
 npx github:karimgamin2000-beep/agy-factory setup-factory --harness agent --eslint
 
-# Or initialize factory files only
-npx github:karimgamin2000-beep/agy-factory init --harness agent
-
-# Update managed skills & workers later without overwriting ABOUT.md or AGENTS.md
+# Update managed skills & workers without overwriting ABOUT.md or AGENTS.md
 npx github:karimgamin2000-beep/agy-factory update
 
-# Validate, lint ("Lint Green"), and score Agent Readiness
+# Validate specs/skills, lint ("Lint Green"), and audit Agent Readiness (0-100)
 npx github:karimgamin2000-beep/agy-factory validate
 npx github:karimgamin2000-beep/agy-factory lint
 npx github:karimgamin2000-beep/agy-factory readiness
 ```
 
-## Usage
+</details>
 
-- `/setup-factory` (or `agy-factory setup-factory`): creates `AGENTS.md`, `ABOUT.md` (stack, commands, architecture), `README.md` (if missing), `REVIEW.md`, and `factory.policy.yaml`, and links `AGENTS.md` to `ABOUT.md` and `README.md`.
-- `/factory-build <request>`: creates `feat/factory-<slug>`, writes `.factory-plan.md`, codes & tests (up to 5 retries) until **Lint Green**, runs read-only Jidoka gates (`jidoka-slop-guard` & `jidoka-security-guard`), and opens a PR.
-- `/factory-retro`: audits recent commits/PRs and proposes minimal improvements to factory files.
-- `agy-factory update [--check]`: checks or refreshes managed skills/workers/inspectors from the installed `agy-factory` version without touching your project's `ABOUT.md` or `AGENTS.md`.
+## Skills Catalog (`skills/`)
+
+| Skill | Purpose | Mode |
+| :--- | :--- | :--- |
+| [`setup-factory`](./skills/setup-factory/SKILL.md) | Onboard a repo with `AGENTS.md`, `ABOUT.md`, `REVIEW.md`, and `factory.policy.yaml` | `read-write` |
+| [`factory-build`](./skills/factory-build/SKILL.md) | 5-stage Build Line (`brief -> plan -> code -> test -> PR`) with bundled workers | `orchestrator` |
+| [`factory-retro`](./skills/factory-retro/SKILL.md) | Audit recent PRs/commits and propose minimal factory improvements | `read-only` |
+| [`jidoka-slop-guard`](./skills/jidoka-slop-guard/SKILL.md) | Halt on plan drift, emojis, dead code, oversized files, or missing proof | `read-only` |
+| [`jidoka-security-guard`](./skills/jidoka-security-guard/SKILL.md) | Enforce `REVIEW.md` risk tiers, secret checks, and `ShellPlan`/`Canary` rules | `read-only` |
 
 ## Rules & Security
 
 - **Immutable Rules** (`AGENTS.md` / `factory.policy.yaml`): zero emojis, minimal code (<= 30 lines/fn, <= 200 lines/file), *why*-only comments, never edit factory files during `/factory-build`.
 - **Guardrails**: risk-tiered checks ([REVIEW.md](./REVIEW.md)) + `ShellPlan` / `Canary` enabled by default (`--no-security` to disable).
-
-## What `agy-factory` Adds Over Existing Open-Source Kits
-
-Most open-source agentic kits are tied to a single agent (e.g. Claude Code only), shipped as template repos, or rely purely on soft Markdown rules. `agy-factory` combines the best of agentic workflows and programmatic guardrails:
-
-| Capability | Typical Open-Source Kits | `agy-factory` |
-| :--- | :--- | :--- |
-| **Agent Support** | Single-harness (e.g. `.claude/` only) | **Multi-harness** (`agy`, `claude`, `codex`, `cursor`) via `--harness agent` |
-| **Distribution** | Template repo to clone | **Zero-dependency Node >= 18 CLI** (`setup-factory`, `init`, `update`) |
-| **Code Quality Gates** | Soft Markdown instructions only | **Hard guardrails**: `agy-factory lint` ("Lint Green" loop) + `--eslint` preset |
-| **Readiness Audit** | Manual guesswork | **`agy-factory readiness` (0-100)** scoring tests, lint, CI, and policy |
-| **Review & Security** | Basic review prompt | **Read-only Jidoka inspectors** (`validate`), risk-tiered [REVIEW.md](./REVIEW.md), `ShellPlan`/`Canary` |
-| **Project Onboarding** | Manual docs | **`setup-factory`** (`AGENTS.md` + `ABOUT.md` + `README.md`) & non-destructive `update` |
 
 ## License
 

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Jidoka Slop Guard"
+  short_description: "Read-only anti-slop, minimalism, and proof gate"

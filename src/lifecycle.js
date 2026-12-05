@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { CORE_DIR, REPO_ROOT, generateFactory, resolveHarnesses } from './generator.js';
+import { SKILLS_DIR, REPO_ROOT, generateFactory, resolveHarnesses } from './generator.js';
 import { generateAgyFiles } from './adapters/agy.js';
 import { generateClaudeFiles } from './adapters/claude.js';
 import { generateCodexFiles } from './adapters/codex.js';
@@ -36,7 +36,7 @@ function collectManagedFiles(harnesses, options) {
     cursor: generateCursorFiles,
   };
   for (const h of harnesses) {
-    for (const [k, v] of adapters[h](CORE_DIR, options)) {
+    for (const [k, v] of adapters[h](SKILLS_DIR, options)) {
       if (k !== 'CLAUDE.md') files.set(k, v);
     }
   }

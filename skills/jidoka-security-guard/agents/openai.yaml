@@ -1,0 +1,3 @@
+interface:
+  display_name: "Jidoka Security Guard"
+  short_description: "Read-only risk-tiered security and ShellPlan/Canary gate"

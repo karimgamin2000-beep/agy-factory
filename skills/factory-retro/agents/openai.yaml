@@ -1,0 +1,3 @@
+interface:
+  display_name: "Factory Retro"
+  short_description: "Audit recent PRs and propose minimal factory improvements"

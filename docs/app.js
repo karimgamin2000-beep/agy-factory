@@ -17,6 +17,12 @@ const I18N = {
     qsTabBuild: 'Build',
     btnCopyShort: 'Copy',
     btnCopied: 'Copied',
+    agentsEyebrow: 'Works with the AI agents you already use',
+    agentsMetaDefault:
+      'Native adapters for <code>agy</code>, <code>claude</code>, <code>codex</code>, and <code>grok-build</code> — plus any agent reading <code>AGENTS.md</code> &amp; <code>.agents/skills/</code>.',
+    agentsModeNative: 'Native adapter',
+    agentsModeStandard: 'Open standard',
+    agentsInstallPrefix: 'installs into',
     lineTitle: '5-Stage Build Line',
     lineSub:
       'Every /factory-build run moves sequentially through five isolated stages with a read-only Jidoka gate at the end.',
@@ -56,7 +62,7 @@ const I18N = {
     docsEyebrow: 'Documentation',
     docsTitle: 'AGY-FACTORY Guide',
     docsLead:
-      'Open-source software factory optimized for <strong>AI coding agents</strong> — especially <strong>Antigravity</strong> (<code>agy</code>), plus <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Cursor</strong>. One request produces a verified Pull Request ready for human merge.',
+      'Open-source software factory optimized for <strong>AI coding agents</strong> — especially <strong>Antigravity</strong> (<code>agy</code>), plus <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Grok Build</strong>. One request produces a verified Pull Request ready for human merge.',
     docsInstallTitle: 'Installation & CLI',
     docsInstallDesc:
       'Requires Node.js &ge; 18 (zero external dependencies) and <code>gh</code> CLI for Pull Request delivery.',
@@ -110,6 +116,12 @@ const I18N = {
     qsTabBuild: 'Construire',
     btnCopyShort: 'Copier',
     btnCopied: 'Copié',
+    agentsEyebrow: 'Compatible avec les agents IA que vous utilisez déjà',
+    agentsMetaDefault:
+      'Adaptateurs natifs pour <code>agy</code>, <code>claude</code>, <code>codex</code> et <code>grok-build</code> — plus tout agent lisant <code>AGENTS.md</code> et <code>.agents/skills/</code>.',
+    agentsModeNative: 'Adaptateur natif',
+    agentsModeStandard: 'Standard ouvert',
+    agentsInstallPrefix: 'installé dans',
     lineTitle: 'Chaîne de production en 5 étapes',
     lineSub:
       'Chaque exécution de /factory-build suit cinq étapes isolées, avec un contrôle Jidoka en lecture seule à la fin.',
@@ -149,7 +161,7 @@ const I18N = {
     docsEyebrow: 'Documentation',
     docsTitle: 'Guide AGY-FACTORY',
     docsLead:
-      'Usine logicielle libre optimisée pour les <strong>agents de code IA</strong> — en particulier <strong>Antigravity</strong> (<code>agy</code>), ainsi que <strong>Claude Code</strong>, <strong>Codex</strong> et <strong>Cursor</strong>. Une simple demande produit une demande de fusion vérifiée, prête pour votre validation.',
+      'Usine logicielle libre optimisée pour les <strong>agents de code IA</strong> — en particulier <strong>Antigravity</strong> (<code>agy</code>), ainsi que <strong>Claude Code</strong>, <strong>Codex</strong> et <strong>Grok Build</strong>. Une simple demande produit une demande de fusion vérifiée, prête pour votre validation.',
     docsInstallTitle: 'Installation & CLI',
     docsInstallDesc:
       'Nécessite Node.js &ge; 18 (zéro dépendance externe) et l’outil <code>gh</code> pour la création des demandes de fusion.',
@@ -189,19 +201,19 @@ const I18N = {
 
 const QUICKSTART_STEPS = {
   init: {
-    cmd: 'npx github:karimgamin2000-beep/agy-factory init --harness agent',
+    cmd: 'npx skills add karimgamin2000-beep/agy-factory',
     desc: {
-      en: 'Installs isolated workers, read-only Jidoka gates, and skills for <code>agy</code>, <code>claude</code>, <code>codex</code>, and <code>cursor</code>.',
-      fr: 'Installe les agents isolés, les contrôles Jidoka en lecture seule et les compétences pour <code>agy</code>, <code>claude</code>, <code>codex</code> et <code>cursor</code>.',
+      en: 'Installs all 5 self-contained <code>agy-factory</code> skills across <code>Antigravity</code>, <code>Claude Code</code>, <code>Codex</code>, <code>Grok Build</code>, and 20+ agents via <code>skills.sh</code>.',
+      fr: 'Installe les 5 skills autonomes <code>agy-factory</code> dans <code>Antigravity</code>, <code>Claude Code</code>, <code>Codex</code>, <code>Grok Build</code> et 20+ agents via <code>skills.sh</code>.',
     },
-    code: `<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
+    code: `<span class="t-prompt">$</span> npx skills add karimgamin2000-beep/agy-factory
 
-<span class="t-muted">agy-factory initialized for: agy, claude, codex, cursor</span>
-<span class="t-muted">Written:</span>
-  <span class="t-add">+</span> AGENTS.md · CLAUDE.md · REVIEW.md · factory.policy.yaml
-  <span class="t-add">+</span> .agents/skills/{factory-build,factory-retro}/SKILL.md
-  <span class="t-add">+</span> .agents/workers/{intake,architect,builder,verifier}.md
-  <span class="t-add">+</span> .agents/skills/{jidoka-slop-guard,jidoka-security-guard}/SKILL.md`,
+<span class="t-muted">Discovered 5 skills in karimgamin2000-beep/agy-factory:</span>
+  <span class="t-add">+</span> setup-factory         <span class="t-muted">(AGENTS.md, ABOUT.md &amp; policy)</span>
+  <span class="t-add">+</span> factory-build         <span class="t-muted">(5-stage Build Line + workers)</span>
+  <span class="t-add">+</span> factory-retro         <span class="t-muted">(PR audit &amp; retro diffs)</span>
+  <span class="t-add">+</span> jidoka-slop-guard     <span class="t-muted">(read-only anti-slop gate)</span>
+  <span class="t-add">+</span> jidoka-security-guard <span class="t-muted">(read-only REVIEW.md &amp; ShellPlan)</span>`,
   },
   validate: {
     cmd: 'npx github:karimgamin2000-beep/agy-factory validate',
@@ -316,9 +328,156 @@ const STAGES = {
   },
 };
 
+const COMPATIBLE_AGENTS = [
+  {
+    id: 'agy',
+    name: 'Antigravity',
+    native: true,
+    paths: '<code>.agents/skills/</code>, <code>.agents/workers/</code> &amp; <code>AGENTS.md</code>',
+    icon: './assets/agents/antigravity.svg',
+  },
+  {
+    id: 'claude',
+    name: 'Claude Code',
+    native: true,
+    paths: '<code>.claude/commands/</code>, <code>.claude/agents/</code> &amp; <code>CLAUDE.md</code>',
+    icon: './assets/agents/claude.svg',
+  },
+  {
+    id: 'codex',
+    name: 'OpenAI Codex',
+    native: true,
+    paths: '<code>.codex/skills/</code> &amp; <code>AGENTS.md</code>',
+    icon: './assets/agents/openai.svg',
+  },
+  {
+    id: 'grok-build',
+    name: 'Grok Build',
+    native: true,
+    paths: '<code>.grok/rules/</code> &amp; <code>AGENTS.md</code>',
+    icon: './assets/agents/grok.svg',
+  },
+  {
+    id: 'copilot',
+    name: 'GitHub Copilot',
+    native: false,
+    paths: '<code>AGENTS.md</code> &amp; <code>.agents/skills/</code>',
+    icon: './assets/agents/githubcopilot.svg',
+  },
+  {
+    id: 'vscode',
+    name: 'VS Code',
+    native: false,
+    paths: '<code>AGENTS.md</code> &amp; <code>.agents/skills/</code>',
+    icon: './assets/agents/vscode.svg',
+  },
+  {
+    id: 'devin',
+    name: 'Devin',
+    native: false,
+    paths: '<code>AGENTS.md</code> &amp; <code>.agents/skills/</code>',
+    icon: './assets/agents/devin.svg',
+  },
+  {
+    id: 'cline',
+    name: 'Cline',
+    native: false,
+    paths: '<code>AGENTS.md</code> &amp; project rules',
+    icon: './assets/agents/cline.svg',
+  },
+  {
+    id: 'opencode',
+    name: 'OpenCode',
+    native: false,
+    paths: '<code>.agents/skills/</code> &amp; <code>AGENTS.md</code>',
+    icon: './assets/agents/opencode.svg',
+  },
+];
+
 let currentLang = 'en';
 let currentStage = 'brief';
 let currentTerm = 'init';
+let selectedAgentId = null;
+let hoveredAgentId = null;
+
+function renderAgentsMeta() {
+  const metaEl = document.getElementById('agents-strip-meta');
+  if (!metaEl) return;
+  const dict = I18N[currentLang];
+  const activeId = hoveredAgentId || selectedAgentId;
+  const agent = COMPATIBLE_AGENTS.find((item) => item.id === activeId);
+  if (!agent) {
+    metaEl.innerHTML = dict.agentsMetaDefault;
+    return;
+  }
+  const modeLabel = agent.native ? dict.agentsModeNative : dict.agentsModeStandard;
+  metaEl.innerHTML = `<strong>${agent.name}</strong> &middot; ${modeLabel} &mdash; ${dict.agentsInstallPrefix} ${agent.paths}`;
+}
+
+function syncAgentSelection() {
+  document.querySelectorAll('.agent-item').forEach((btn) => {
+    const selected = btn.dataset.agent === selectedAgentId;
+    btn.classList.toggle('is-selected', selected);
+    if (btn.getAttribute('aria-pressed') !== null) {
+      btn.setAttribute('aria-pressed', String(selected));
+    }
+  });
+}
+
+function buildAgentGroup(isClone) {
+  const group = document.createElement('div');
+  group.className = 'agents-marquee-group';
+  if (isClone) group.setAttribute('aria-hidden', 'true');
+
+  COMPATIBLE_AGENTS.forEach((agent) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'agent-item';
+    btn.dataset.agent = agent.id;
+    if (isClone) {
+      btn.tabIndex = -1;
+    } else {
+      btn.setAttribute('aria-pressed', 'false');
+    }
+    const dot = agent.native ? '<span class="agent-badge-dot" aria-hidden="true"></span>' : '';
+    btn.innerHTML = `<span class="agent-icon"><img class="agent-icon-img" src="${agent.icon}" alt="" width="22" height="22" decoding="async" /></span><span>${agent.name}</span>${dot}`;
+
+    btn.addEventListener('mouseenter', () => {
+      hoveredAgentId = agent.id;
+      renderAgentsMeta();
+    });
+    btn.addEventListener('mouseleave', () => {
+      hoveredAgentId = null;
+      renderAgentsMeta();
+    });
+    btn.addEventListener('focus', () => {
+      hoveredAgentId = agent.id;
+      renderAgentsMeta();
+    });
+    btn.addEventListener('blur', () => {
+      hoveredAgentId = null;
+      renderAgentsMeta();
+    });
+    btn.addEventListener('click', () => {
+      selectedAgentId = selectedAgentId === agent.id ? null : agent.id;
+      syncAgentSelection();
+      renderAgentsMeta();
+    });
+
+    group.appendChild(btn);
+  });
+
+  return group;
+}
+
+function renderAgentsMarquee() {
+  const track = document.getElementById('agents-marquee-track');
+  if (!track) return;
+  track.innerHTML = '';
+  track.appendChild(buildAgentGroup(false));
+  track.appendChild(buildAgentGroup(true));
+  renderAgentsMeta();
+}
 
 function applyI18n(lang) {
   currentLang = lang === 'fr' ? 'fr' : 'en';
@@ -350,6 +509,7 @@ function applyI18n(lang) {
     btn.setAttribute('aria-pressed', String(active));
   });
   renderQuickStart();
+  renderAgentsMeta();
   if (document.getElementById('stage-detail')) {
     renderStageDetail();
   }
@@ -482,6 +642,7 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch {
     initialLang = 'en';
   }
+  renderAgentsMarquee();
   applyI18n(initialLang);
   setupScrollReveal();
 });

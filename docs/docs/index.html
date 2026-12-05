@@ -23,7 +23,7 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="../styles.css?v=9" />
+    <link rel="stylesheet" href="../styles.css?v=13" />
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
@@ -102,7 +102,7 @@
           <span class="docs-eyebrow" data-i18n="docsEyebrow">Documentation</span>
           <h1 data-i18n="docsTitle">AGY-FACTORY Guide</h1>
           <p class="docs-lead" data-i18n-html="docsLead">
-            Open-source software factory optimized for <strong>AI coding agents</strong> — especially <strong>Antigravity</strong> (<code>agy</code>), plus <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Cursor</strong>. One request produces a verified Pull Request ready for human merge.
+            Open-source software factory optimized for <strong>AI coding agents</strong> — especially <strong>Antigravity</strong> (<code>agy</code>), plus <strong>Claude Code</strong>, <strong>Codex</strong>, and <strong>Grok Build</strong>. One request produces a verified Pull Request ready for human merge.
           </p>
 
           <h2 id="install" data-i18n="docsInstallTitle">Installation &amp; CLI</h2>
@@ -116,7 +116,7 @@
               <button
                 type="button"
                 class="copy-btn docs-copy-btn"
-                data-copy="npx github:karimgamin2000-beep/agy-factory init --harness agent"
+                data-copy="npx skills add karimgamin2000-beep/agy-factory"
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
@@ -125,9 +125,14 @@
                 <span data-i18n="btnCopyShort">Copy</span>
               </button>
             </div>
-            <pre class="docs-code"><code><span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory init --harness agent
+            <pre class="docs-code"><code><span class="t-prompt">$</span> npx skills add karimgamin2000-beep/agy-factory
+<span class="t-muted"># Or install a single skill:</span>
+<span class="t-prompt">$</span> npx skills add karimgamin2000-beep/agy-factory --skill factory-build
 
-<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate</code></pre>
+<span class="t-muted"># Programmatic CLI (Lint Green &amp; Agent Readiness):</span>
+<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory validate
+<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory lint
+<span class="t-prompt">$</span> npx github:karimgamin2000-beep/agy-factory readiness</code></pre>
           </div>
 
           <h2 id="commands" data-i18n="docsCmdTitle">Commands &amp; Pipeline</h2>
@@ -318,6 +323,6 @@ jidoka:
       </div>
     </footer>
 
-    <script src="../app.js?v=9" defer></script>
+    <script src="../app.js?v=13" defer></script>
   </body>
 </html>

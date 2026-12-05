@@ -1,15 +1,19 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-function readCore(coreDir, relPath) {
-  return fs.readFileSync(path.join(coreDir, relPath), 'utf8');
+function readSkill(skillsDir, name) {
+  return fs.readFileSync(path.join(skillsDir, name, 'SKILL.md'), 'utf8');
 }
 
-export function generateCursorFiles(coreDir, options) {
+function readBuildRef(skillsDir, filename) {
+  return fs.readFileSync(path.join(skillsDir, 'factory-build', 'references', filename), 'utf8');
+}
+
+export function generateCursorFiles(skillsDir, options) {
   const files = new Map();
 
-  const buildLine = readCore(coreDir, 'lines/build-line.md');
-  const slopGuard = readCore(coreDir, 'inspectors/jidoka-slop-guard.md');
+  const buildLine = readBuildRef(skillsDir, 'build-line.md');
+  const slopGuard = readSkill(skillsDir, 'jidoka-slop-guard');
 
   files.set(
     '.cursor/rules/agy-factory.mdc',
@@ -22,7 +26,7 @@ export function generateCursorFiles(coreDir, options) {
   );
 
   if (options.security) {
-    const secGuard = readCore(coreDir, 'inspectors/jidoka-security-guard.md');
+    const secGuard = readSkill(skillsDir, 'jidoka-security-guard');
     files.set(
       '.cursor/rules/jidoka-security-guard.mdc',
       `---\ndescription: Jidoka Security Guard (REVIEW.md + ShellPlan/Canary)\nglobs:\nalwaysApply: true\n---\n\n${secGuard.trim()}\n`

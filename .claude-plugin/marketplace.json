@@ -1,0 +1,23 @@
+{
+  "name": "agy-factory",
+  "owner": {
+    "name": "Karim",
+    "url": "https://github.com/karimgamin2000-beep"
+  },
+  "description": "AGY-FACTORY skills for AI coding agents — build software without AI slop.",
+  "plugins": [
+    {
+      "name": "agy-factory",
+      "source": "./",
+      "description": "Harness-agnostic software factory skills: 5-stage Build Line, project onboarding, retrospectives, and read-only Jidoka slop and security gates.",
+      "category": "engineering",
+      "keywords": [
+        "software-factory",
+        "anti-slop",
+        "jidoka",
+        "skills",
+        "security"
+      ]
+    }
+  ]
+}

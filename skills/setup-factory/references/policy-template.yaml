@@ -1,0 +1,62 @@
+# agy-factory Policy Configuration
+# Defines the "No AI Slop" rules, Jidoka gates, and optional security modules.
+
+version: 1
+mantra: "Build a software factory that doesn't produce AI Slop"
+primary_harness: agy
+supported_harnesses:
+  - agy
+  - claude
+  - codex
+  - cursor
+
+anti_slop:
+  minimal_diffs: true
+  forbid_emojis: true
+  forbid_dead_code: true
+  forbid_unused_dependencies: true
+  require_execution_proof: true
+  max_function_lines: 30
+  max_file_lines: 200
+  require_lint_green: true # Hard guardrail loop (inspired by Factory-AI/eslint-plugin)
+
+factory_boundary:
+  protect_factory_files_during_build: true
+  protected_paths:
+    - AGENTS.md
+    - CLAUDE.md
+    - REVIEW.md
+    - factory.policy.yaml
+    - .agents/
+    - .claude/
+    - .codex/
+    - .cursor/
+
+git_workflow:
+  branch_prefix_feat: "feat/factory-"
+  branch_prefix_fix: "fix/factory-"
+  forbid_direct_main_commit: true
+  forbid_auto_merge: true
+
+jidoka:
+  enforce_read_only_inspectors: true
+  stop_line_on_failure: true
+  max_builder_retries: 5
+  max_review_cycles: 2
+  risk_tiered_review: true # Uses REVIEW.md
+
+security:
+  shellplan_canary:
+    enabled: true # Enabled by default; set to false to disable
+    typed_actions_only: true
+    forbid_raw_shell_concatenation: true
+    canary_leak_detection: true
+
+pipeline:
+  default_line: build-line
+  stages:
+    - brief
+    - plan
+    - code
+    - test
+    - deploy

@@ -1,0 +1,28 @@
+{
+  "name": "agy-factory",
+  "version": "0.2.0",
+  "description": "Harness-agnostic software factory skills that stop AI slop: 5-stage Build Line, isolated workers, and strictly read-only Jidoka quality and security gates.",
+  "author": {
+    "name": "Karim",
+    "url": "https://github.com/karimgamin2000-beep"
+  },
+  "homepage": "https://karimgamin2000-beep.github.io/agy-factory/",
+  "repository": "https://github.com/karimgamin2000-beep/agy-factory",
+  "license": "MIT",
+  "keywords": [
+    "software-factory",
+    "anti-slop",
+    "jidoka",
+    "skills",
+    "agents",
+    "code-review",
+    "security"
+  ],
+  "skills": [
+    "./skills/setup-factory",
+    "./skills/factory-build",
+    "./skills/factory-retro",
+    "./skills/jidoka-slop-guard",
+    "./skills/jidoka-security-guard"
+  ]
+}

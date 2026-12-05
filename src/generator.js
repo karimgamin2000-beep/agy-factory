@@ -9,6 +9,7 @@ import { generateCursorFiles } from './adapters/cursor.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = path.resolve(__dirname, '..');
 export const CORE_DIR = path.join(REPO_ROOT, 'core');
+export const SKILLS_DIR = path.join(REPO_ROOT, 'skills');
 
 export const SUPPORTED_HARNESSES = ['agy', 'claude', 'codex', 'cursor'];
 
@@ -159,7 +160,7 @@ function collectAdapterFiles(harnesses, options, files) {
     cursor: generateCursorFiles,
   };
   for (const h of harnesses) {
-    for (const [k, v] of adapters[h](CORE_DIR, options)) files.set(k, v);
+    for (const [k, v] of adapters[h](SKILLS_DIR, options)) files.set(k, v);
   }
 }
 

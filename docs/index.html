@@ -23,7 +23,7 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./styles.css?v=9" />
+    <link rel="stylesheet" href="./styles.css?v=13" />
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
@@ -179,7 +179,7 @@
             <div class="quickstart-body">
               <div class="quickstart-desc" id="qs-step-desc">
                 <p data-i18n="qsDescInit">
-                  Installs isolated workers, read-only Jidoka gates, and skills for <code>agy</code>, <code>claude</code>, <code>codex</code>, and <code>cursor</code>.
+                  Installs all 5 self-contained <code>agy-factory</code> skills (Build Line, setup, retro, and read-only Jidoka gates) across 20+ AI agents via <code>skills.sh</code>.
                 </p>
               </div>
               <div class="quickstart-terminal">
@@ -189,7 +189,7 @@
                     type="button"
                     class="copy-btn"
                     id="hero-copy-btn"
-                    data-copy="npx github:karimgamin2000-beep/agy-factory init --harness agent"
+                    data-copy="npx skills add karimgamin2000-beep/agy-factory"
                     aria-label="Copy install command"
                   >
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -203,6 +203,19 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Compatible AI Agents Marquee -->
+      <section class="agents-strip" aria-labelledby="agents-strip-title">
+        <div class="container">
+          <p id="agents-strip-title" class="agents-strip-eyebrow" data-i18n="agentsEyebrow">
+            Works with the AI agents you already use
+          </p>
+          <div class="agents-marquee" role="region" aria-label="Compatible AI coding agents">
+            <div class="agents-marquee-track" id="agents-marquee-track"></div>
+          </div>
+          <p class="agents-strip-meta" id="agents-strip-meta" aria-live="polite"></p>
         </div>
       </section>
 
@@ -379,6 +392,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=9" defer></script>
+    <script src="./app.js?v=13" defer></script>
   </body>
 </html>

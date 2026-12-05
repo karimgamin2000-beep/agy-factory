@@ -1,0 +1,3 @@
+interface:
+  display_name: "Setup Factory"
+  short_description: "Onboard a repo with AGENTS.md, ABOUT.md, and factory policy"

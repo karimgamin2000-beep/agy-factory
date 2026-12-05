@@ -43,6 +43,25 @@ html {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+  .agents-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow: visible;
+  }
+  .agents-marquee-track {
+    animation: none;
+    width: auto;
+    justify-content: center;
+  }
+  .agents-marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+    padding-right: 0;
+  }
+  .agents-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
 }
 
 body {
@@ -260,7 +279,7 @@ body {
 /* Hero */
 .hero {
   position: relative;
-  padding: 4.5rem 0 4rem;
+  padding: 4rem 0 2.75rem;
   overflow: hidden;
 }
 
@@ -539,6 +558,159 @@ body {
 .t-ok {
   color: var(--ok);
   font-weight: 600;
+}
+
+/* Compatible AI Agents Marquee */
+.agents-strip {
+  padding: 0.75rem 0 3.25rem;
+  background: var(--bg);
+}
+
+.agents-strip-eyebrow {
+  margin: 0 0 1.35rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.agents-marquee {
+  position: relative;
+  max-width: 840px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding: 0.35rem 0;
+  mask-image: linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%);
+}
+
+.agents-marquee-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: agents-marquee-scroll 32s linear infinite;
+}
+
+.agents-marquee:hover .agents-marquee-track,
+.agents-marquee:focus-within .agents-marquee-track {
+  animation-play-state: paused;
+}
+
+.agents-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  flex-shrink: 0;
+}
+
+@keyframes agents-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.agent-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.48rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--ease-expo);
+}
+
+.agent-item:hover,
+.agent-item:focus-visible {
+  color: var(--text);
+  background: var(--bg-subtle);
+  border-color: var(--border);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.agent-item:focus-visible {
+  box-shadow: 0 0 0 2px rgba(45, 90, 148, 0.25);
+}
+
+.agent-item.is-selected {
+  color: var(--accent);
+  background: var(--bg-accent-soft);
+  border-color: #d0e0f5;
+}
+
+.agent-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  transition: transform 160ms var(--ease-expo);
+}
+
+.agent-icon-img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.agent-item:hover .agent-icon,
+.agent-item.is-selected .agent-icon {
+  transform: scale(1.08);
+}
+
+.agent-badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.agents-strip-meta {
+  margin: 1rem auto 0;
+  max-width: 66ch;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  min-height: 1.6em;
+  line-height: 1.5;
+}
+
+.agents-strip-meta strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.agents-strip-meta code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.34rem;
+  border-radius: 4px;
+  color: var(--text);
 }
 
 /* Sections */
@@ -1091,6 +1263,16 @@ body {
 }
 
 @media (max-width: 620px) {
+  .agents-marquee {
+    mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+
+  .agents-marquee-group {
+    gap: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
   .quickstart-tabs {
     grid-template-columns: 1fr;
   }
