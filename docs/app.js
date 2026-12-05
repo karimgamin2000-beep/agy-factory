@@ -223,8 +223,8 @@ const QUICKSTART_STEPS = {
   init: {
     cmd: 'npx skills add karimgamin2000-beep/agy-factory',
     desc: {
-      en: 'Installs all 5 self-contained <code>agy-factory</code> skills across <code>Antigravity</code>, <code>Claude Code</code>, <code>Codex</code>, <code>Grok Build</code>, and 20+ agents via <code>skills.sh</code>.',
-      fr: 'Installe les 5 skills autonomes <code>agy-factory</code> dans <code>Antigravity</code>, <code>Claude Code</code>, <code>Codex</code>, <code>Grok Build</code> et 20+ agents via <code>skills.sh</code>.',
+      en: 'Installs all 5 self-contained <code>agy-factory</code> skills across <code>Antigravity</code>, <code>Claude Code</code>, <code>Codex</code>, <code>Grok Build</code>, and 20+ agents.',
+      fr: 'Installe les 5 skills autonomes <code>agy-factory</code> dans <code>Antigravity</code>, <code>Claude Code</code>, <code>Codex</code>, <code>Grok Build</code> et 20+ agents.',
     },
     code: `<span class="t-prompt">$</span> npx skills add karimgamin2000-beep/agy-factory
 

@@ -4,7 +4,7 @@
 
 [Version française (README.fr.md)](./README.fr.md)
 
-Open-source software factory packaged as composable **Agent Skills** (`agentskills.io` / `skills.sh`) and a zero-dependency Node >= 18 CLI — installable in one command into **Antigravity (`agy`)**, **Claude Code**, **OpenAI Codex**, **Grok Build**, **GitHub Copilot**, **Devin**, **Cline**, **OpenCode**, and 20+ coding agents.
+Open-source software factory packaged as composable **Agent Skills** (`agentskills.io`) and a zero-dependency Node >= 18 CLI — installable in one command into **Antigravity (`agy`)**, **Claude Code**, **OpenAI Codex**, **Grok Build**, **GitHub Copilot**, **Devin**, **Cline**, **OpenCode**, and 20+ coding agents.
 
 ```text
 Request -> intake -> architect -> builder -> verifier + Jidoka -> Pull Request -> Human merge

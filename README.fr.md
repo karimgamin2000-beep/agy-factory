@@ -4,7 +4,7 @@
 
 [English version (README.md)](./README.md)
 
-Usine logicielle open-source empaquetée comme **Agent Skills** (`agentskills.io` / `skills.sh`) avec un CLI Node >= 18 zéro dépendance — installable en une commande dans **Antigravity (`agy`)**, **Claude Code**, **OpenAI Codex**, **Grok Build**, **GitHub Copilot**, **Devin**, **Cline**, **OpenCode** et plus de 20 agents.
+Usine logicielle open-source empaquetée comme **Agent Skills** (`agentskills.io`) avec un CLI Node >= 18 zéro dépendance — installable en une commande dans **Antigravity (`agy`)**, **Claude Code**, **OpenAI Codex**, **Grok Build**, **GitHub Copilot**, **Devin**, **Cline**, **OpenCode** et plus de 20 agents.
 
 ```text
 Besoin -> intake  -> architect -> builder -> verifier + Jidoka -> Pull Request -> Merge humain
