@@ -14,7 +14,7 @@ Request -> intake -> architect -> builder -> verifier + Jidoka -> Pull Request -
 
 ## Quickstart (30-second setup)
 
-### 1. Install the Skills (`skills.sh` — Recommended)
+### 1. Install the Skills (Recommended)
 
 Install all 5 self-contained skills directly into any supported coding agent:
 

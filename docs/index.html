@@ -23,7 +23,7 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./styles.css?v=13" />
+    <link rel="stylesheet" href="./styles.css?v=14" />
   </head>
   <body>
     <a class="skip-link" href="#main-content" data-i18n="skipLink">Skip to main content</a>
@@ -53,6 +53,7 @@
           <nav class="main-nav" aria-label="Primary">
             <a href="#build-line" data-i18n="navBuildLine">Build Line</a>
             <a href="#architecture" data-i18n="navArchitecture">Architecture</a>
+            <a href="#partner" data-i18n="navPartner">Partner</a>
             <a href="#community" data-i18n="navCommunity">Community</a>
             <a href="./docs/" data-i18n="navDocs">Docs</a>
           </nav>
@@ -302,8 +303,78 @@
         </div>
       </section>
 
+      <!-- Featured Partner & Testimonial -->
+      <section id="partner" class="section reveal">
+        <div class="container">
+          <div class="section-head">
+            <span class="partner-eyebrow" data-i18n="partnerEyebrow">Featured Partner</span>
+            <h2 data-i18n="partnerTitle">Ecosystem Partner</h2>
+            <p class="section-sub" data-i18n="partnerSub">
+              AGY-FACTORY skills are packaged for seamless distribution on Agensi.io.
+            </p>
+          </div>
+
+          <div class="partner-card">
+            <div class="partner-brand">
+              <a
+                class="partner-logo-link"
+                href="https://agensi.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Agensi.io"
+              >
+                <span class="partner-logo-box">
+                  <img
+                    src="./assets/partners/agensi.svg"
+                    alt="Agensi.io logo"
+                    width="32"
+                    height="32"
+                    decoding="async"
+                  />
+                </span>
+                <span class="partner-name-wrap">
+                  <strong class="partner-name">Agensi.io</strong>
+                  <span class="partner-tag" data-i18n="partnerTag">AI Agent Skills Marketplace</span>
+                </span>
+              </a>
+
+              <p class="partner-stats" data-i18n="partnerStats">
+                30,000+ users and 175,000+ monthly visitors discovering agent skills across 20+ coding agents.
+              </p>
+
+              <a
+                class="partner-visit-link"
+                href="https://agensi.io"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="partnerCta"
+              >
+                <span>Explore Agensi.io</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+
+            <figure class="partner-quote">
+              <blockquote data-i18n="partnerQuote">
+                "Saw agy-factory, your harness-agnostic software factory built to avoid AI slop. Software engineers search Agensi for exactly that. We run Agensi.io, a marketplace for AI agent skills, and we like the harness you built."
+              </blockquote>
+              <figcaption class="partner-author">
+                <span class="partner-author-avatar" aria-hidden="true">JB</span>
+                <div>
+                  <strong>Joeri Brons</strong>
+                  <span>Agensi.io</span>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <!-- Community & License Grid (OpenJarvis-style 3-card layout) -->
-      <section id="community" class="section reveal">
+      <section id="community" class="section section-alt reveal">
         <div class="container">
           <div class="section-head">
             <h2 data-i18n="commTitle">Open source &amp; License</h2>
@@ -392,6 +463,6 @@
       </div>
     </footer>
 
-    <script src="./app.js?v=13" defer></script>
+    <script src="./app.js?v=14" defer></script>
   </body>
 </html>

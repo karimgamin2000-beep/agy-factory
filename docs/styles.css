@@ -895,6 +895,154 @@ body {
   color: var(--text-muted);
 }
 
+/* Featured Partner & Testimonial */
+.partner-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: var(--bg-accent-soft);
+  border: 1px solid #d0e0f5;
+}
+
+.partner-card {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.partner-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--bg-subtle);
+  border-right: 1px solid var(--border);
+}
+
+.partner-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.partner-logo-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(15, 35, 66, 0.05);
+  flex-shrink: 0;
+}
+
+.partner-name-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.partner-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.partner-tag {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+}
+
+.partner-stats {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.partner-visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.partner-visit-link:hover {
+  text-decoration: underline;
+}
+
+.partner-quote {
+  margin: 0;
+  padding: 2rem 2.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  background: var(--bg);
+}
+
+.partner-quote blockquote {
+  margin: 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.partner-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.partner-author-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--bg-accent-soft);
+  border: 1px solid #d0e0f5;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.partner-author strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.partner-author > div span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
 /* Community & License 3-Card Grid */
 .community-grid {
   display: grid;
@@ -1225,9 +1373,15 @@ body {
   .quickstart-body,
   .editorial-split,
   .stage-detail,
+  .partner-card,
   .community-grid,
   .docs-grid {
     grid-template-columns: 1fr;
+  }
+
+  .partner-brand {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
   }
 
   .quickstart-desc {

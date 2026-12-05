@@ -3,6 +3,7 @@ const I18N = {
     skipLink: 'Skip to main content',
     navBuildLine: 'Build Line',
     navArchitecture: 'Architecture',
+    navPartner: 'Partner',
     navCommunity: 'Community',
     navDocs: 'Docs',
     heroTitle: 'Software Factory, <span class="hero-italic">Without AI Slop</span>',
@@ -40,6 +41,15 @@ const I18N = {
     workerVerifier: 'Re-runs tests/lint/build, captures proof, and prepares the emoji-free PR.',
     inspSlop: 'Read-only gate halting on emojis, dead code, factory edits, or missing proof.',
     inspSec: 'Read-only gate enforcing REVIEW.md risk tiers, input hygiene, and ShellPlan/Canary.',
+    partnerEyebrow: 'Featured Partner',
+    partnerTitle: 'Ecosystem Partner',
+    partnerSub: 'AGY-FACTORY skills are packaged for seamless distribution on Agensi.io.',
+    partnerTag: 'AI Agent Skills Marketplace',
+    partnerStats:
+      '30,000+ users and 175,000+ monthly visitors discovering agent skills across 20+ coding agents.',
+    partnerCta: 'Explore Agensi.io',
+    partnerQuote:
+      '"Saw agy-factory, your harness-agnostic software factory built to avoid AI slop. Software engineers search Agensi for exactly that. We run Agensi.io, a marketplace for AI agent skills, and we like the harness you built."',
     commTitle: 'Open source & License',
     commSub:
       'AGY-FACTORY is open source and built in the open. Star the repository, explore the docs, or inspect the MIT license.',
@@ -102,6 +112,7 @@ const I18N = {
     skipLink: 'Aller au contenu principal',
     navBuildLine: 'Chaîne de build',
     navArchitecture: 'Architecture',
+    navPartner: 'Partenaire',
     navCommunity: 'Communauté',
     navDocs: 'Documentation',
     heroTitle: 'Usine Logicielle, <span class="hero-italic">Sans Dérive IA</span>',
@@ -139,6 +150,15 @@ const I18N = {
     workerVerifier: 'Relance tests/lint/build, capture les preuves et prépare la PR sans emoji.',
     inspSlop: 'Contrôle en lecture seule bloquant emojis, code mort, touche à l’usine ou preuve absente.',
     inspSec: 'Contrôle en lecture seule appliquant REVIEW.md, validation des entrées et ShellPlan/Canary.',
+    partnerEyebrow: 'Partenaire',
+    partnerTitle: 'Partenaire écosystème',
+    partnerSub: 'Les skills AGY-FACTORY sont prêts à être distribués directement sur Agensi.io.',
+    partnerTag: 'Marketplace de skills pour agents IA',
+    partnerStats:
+      'Plus de 30 000 utilisateurs et 175 000 visiteurs mensuels sur 20+ agents de code.',
+    partnerCta: 'Découvrir Agensi.io',
+    partnerQuote:
+      '« Vu agy-factory, votre usine logicielle agnostique conçue pour éviter l’AI slop. Les ingénieurs logiciels cherchent exactement cela sur Agensi. Nous gérons Agensi.io, une marketplace de skills pour agents IA, et nous aimons le harness que vous avez conçu. »',
     commTitle: 'Open source & Licence',
     commSub:
       'AGY-FACTORY est open source et développé en toute transparence. Soutenez le dépôt, lisez la documentation ou consultez la licence MIT.',

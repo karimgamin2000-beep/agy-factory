@@ -14,7 +14,7 @@ Besoin -> intake  -> architect -> builder -> verifier + Jidoka -> Pull Request -
 
 ## Démarrage rapide (30 secondes)
 
-### 1. Installer les skills (`skills.sh` — Recommandé)
+### 1. Installer les skills (Recommandé)
 
 Installe les 5 skills autonomes directement dans n'importe quel agent compatible :
 
